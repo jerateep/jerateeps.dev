@@ -40,7 +40,7 @@ export async function generateMetadata({
   // Google ตัด title ที่ ~60 อักขระ และแท็บเบราว์เซอร์สั้นกว่านั้นอีก
   // ตำแหน่งกับจำนวนปีจึงอยู่ใน description ไม่ใช่ท้าย title
   const title = `${profile.name[lang]} — Full-stack Developer`;
-  const description = `${profile.role[lang]} · ${profile.tagline[lang]}`;
+  const description = `${profile.role[lang]}. ${profile.tagline[lang]}`;
 
   return {
     metadataBase: new URL("https://jerateeps-dev.vercel.app"),
@@ -131,7 +131,7 @@ export default async function RootLayout({
         <footer className="print:hidden mt-auto border-t border-border/70">
           <div className="mx-auto max-w-3xl px-6 py-8 text-sm text-muted">
             <p>
-              © {new Date().getFullYear()} {profile.name[lang]} ·{" "}
+              © {new Date().getFullYear()} {profile.name[lang]}.{" "}
               {ui.builtWith[lang]}
             </p>
           </div>

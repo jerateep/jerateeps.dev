@@ -78,8 +78,8 @@ export const ui = {
   downloadBack: { th: "กลับหน้าหลัก", en: "Back to the main page" },
   resumePdf: { th: "ดาวน์โหลด Resume (PDF ภาษาอังกฤษ)", en: "Download resume (PDF)" },
   builtWith: {
-    th: "เขียนด้วย Next.js และ Tailwind CSS · deploy บน Vercel",
-    en: "Built with Next.js and Tailwind CSS · deployed on Vercel",
+    th: "เขียนด้วย Next.js และ Tailwind CSS และ deploy บน Vercel",
+    en: "Built with Next.js and Tailwind CSS, deployed on Vercel",
   },
   skipToContent: { th: "ข้ามไปเนื้อหาหลัก", en: "Skip to main content" },
   switchLang: { th: "English", en: "ภาษาไทย" },
