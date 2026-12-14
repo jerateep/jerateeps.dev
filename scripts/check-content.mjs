@@ -81,6 +81,8 @@ const ALLOW = [
   // โดเมนสาธารณะที่เว็บนี้ลิงก์ไปโดยตั้งใจ
   "@jerateeps.dev",
   "noreply@",
+  // เว็บไซต์องค์กรสาธารณะ (โปรเจกต์ corporate-website) — ระบุ www ตรงตัว subdomain ภายในยังโดนจับ
+  "www.gulfspacetech.com",
 ];
 
 /**

@@ -101,8 +101,8 @@ export type Education = {
 export const profile = {
   name: { th: "Jerateep Saelee", en: "Jerateep Saelee" } satisfies L,
   role: {
-    th: "Full-stack Developer (.NET) · ระบบ enterprise, integration และ automation",
-    en: "Full-stack Developer (.NET) · Enterprise Systems, Integration & Automation",
+    th: "Full-stack .NET Developer ด้านระบบ enterprise, integration และ automation",
+    en: "Full-stack .NET Developer for enterprise systems, integration and automation",
   } satisfies L,
   tagline: {
     th: "พัฒนาและดูแลระบบ back-office หลักของผู้ให้บริการดาวเทียม ทั้ง approval workflow งบประมาณ, SAP integration และ SSO กลาง พร้อม support ระบบอื่นในองค์กร งานช่วงหลังรวมถึงการ migrate ระบบอายุกว่าสิบปีขึ้น .NET 8",
@@ -300,7 +300,7 @@ export const profile = {
         portal: { th: "เว็บพอร์ทัล", en: "Web portal" },
         portalSub: { th: "ASP.NET", en: "ASP.NET" },
         queue: { th: "คิวงาน", en: "Job queue" },
-        queueSub: { th: "RabbitMQ · .NET", en: "RabbitMQ · .NET" },
+        queueSub: { th: "RabbitMQ, .NET", en: "RabbitMQ, .NET" },
         robot: { th: "Robot", en: "Robot" },
         robotSub: { th: "Power Automate", en: "Power Automate" },
         erp: { th: "SAP ECC", en: "SAP ECC" },
@@ -374,7 +374,7 @@ export const profile = {
         th: "ย้ายระบบ menu permission ของ back-office ทั้งองค์กรจาก WebForms รุ่นเก่าขึ้น .NET 8 Web API + Next.js บนฐานข้อมูลเดิม หลักสำคัญคือให้สิทธิ์ผ่าน rule ที่อิงโครงสร้างองค์กร แทนการ assign สิทธิ์รายคน",
         en: "Moved the organisation-wide back-office menu permission system from legacy WebForms to a .NET 8 Web API and Next.js front end on the same database. Access is granted by org-structure rules, not per person.",
       },
-      role: { th: "Full-stack · ออกแบบและพัฒนา", en: "Full-stack · design + build" },
+      role: { th: "Full-stack: ออกแบบและพัฒนา", en: "Full-stack: design and build" },
       confidential: true,
       year: "2025",
       flow: [
@@ -449,7 +449,7 @@ export const profile = {
         th: "Wrap SOAP web service ของ SAP เป็น REST API ที่ระบบอื่นเรียกได้ง่าย ๆ พร้อม scheduled job ที่ดึง master data ไปป้อนระบบ downstream (ทรัพย์สิน, สินค้าคงคลัง, ลูกค้า, vendor, งบประมาณ)",
         en: "Wraps SAP's SOAP services as a REST API other systems can call, plus scheduled jobs that feed master data downstream (assets, inventory, customers, vendors, budgets).",
       },
-      role: { th: "Backend · ออกแบบและพัฒนา", en: "Backend · design + build" },
+      role: { th: "Backend: ออกแบบและพัฒนา", en: "Backend: design and build" },
       confidential: true,
       year: "2025",
       flow: [
@@ -485,7 +485,7 @@ export const profile = {
         th: "ระบบยื่นและอนุมัติคำขอใช้เงินทั้งแบบมีงบ ไม่มีงบ และโอนงบข้ามรายการ generate สายอนุมัติ (approval line) อัตโนมัติจากโครงสร้างองค์กรและวงเงิน และ escalate ผู้อนุมัติขึ้นเองเมื่อเกินงบ",
         en: "Submit and approve funding requests: budgeted, non-budgeted, and budget transfers. The approver line is generated from org structure and amount, and escalates automatically when a request goes over budget.",
       },
-      role: { th: "Full-stack · พัฒนาและบำรุงรักษา", en: "Full-stack · ongoing development" },
+      role: { th: "Full-stack: พัฒนาและบำรุงรักษา", en: "Full-stack: ongoing development" },
       confidential: true,
       year: "2024–2025",
       flow: [
@@ -705,8 +705,8 @@ export const profile = {
         en: "A web app where staff open their own digital name card and anyone can save it to their contacts in a single step. Sign-in uses the corporate account, each person gets a QR code, and the data is served as the standard contact-file format that every phone understands.",
       },
       role: {
-        th: "Full-stack · ออกแบบ พัฒนา และวาง deployment",
-        en: "Full-stack · design, implementation and deployment",
+        th: "Full-stack: ออกแบบ พัฒนา และวาง deployment",
+        en: "Full-stack: design, implementation and deployment",
       },
       confidential: true,
       year: "2026",
@@ -939,8 +939,8 @@ export const profile = {
     {
       name: { th: "อังกฤษ", en: "English" },
       level: {
-        th: "อ่านและเขียนระดับใช้งานจริง (เอกสารเทคนิค อีเมล แชต) · ยังพูดสื่อสารไม่ได้",
-        en: "Reading and writing for work (technical documentation, email, chat) · not conversational in spoken English",
+        th: "อ่านและเขียนระดับใช้งานจริง (เอกสารเทคนิค อีเมล แชต) แต่ยังพูดสื่อสารไม่ได้",
+        en: "Reading and writing for work (technical documentation, email, chat); not conversational in spoken English",
       },
     },
   ],

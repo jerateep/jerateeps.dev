@@ -37,15 +37,15 @@ const TOPICS = {
   timesheet: "Timesheet",
   "sap-webservice": "SAP integration",
   sso: "SSO",
-  memory: "AI · Claude Code",
-  infra: "Azure · Entra · runbooks",
+  memory: "AI and Claude Code",
+  infra: "Azure, Entra, runbooks",
   cms: "Capacity",
   arm: "AR system",
   ams: "Asset management",
   "power-automate": "Power Automate",
   intranet: "Intranet",
   erm: "Risk management",
-  edi: "EDI · logistics",
+  edi: "EDI and logistics",
   mailcenter: "Mail center",
 };
 const MIN_LABEL = 2;

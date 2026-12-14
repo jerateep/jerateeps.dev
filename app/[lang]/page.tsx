@@ -103,7 +103,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <article key={i}>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <h3 className="text-lg font-medium">{job.role[lang]}</h3>
-                <span className="text-muted">· {job.company[lang]}</span>
+                <span className="text-muted">{job.company[lang]}</span>
               </div>
               <p className="mt-1 font-mono text-xs text-muted">
                 {job.period[lang]}
@@ -111,7 +111,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {job.previousRoles?.map((prev) => (
                 <p key={prev.period.en} className="mt-1 text-sm text-muted">
                   {ui.previously[lang]} {prev.role[lang]}{" "}
-                  <span className="font-mono text-xs">· {prev.period[lang]}</span>
+                  <span className="font-mono text-xs">({prev.period[lang]})</span>
                 </p>
               ))}
               <p className="mt-4 text-muted">{job.summary[lang]}</p>
@@ -219,7 +219,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   {project.summary[lang]}
                 </p>
                 <p className="mt-1.5 font-mono text-xs text-muted">
-                  {project.stack.join(" · ")}
+                  {project.stack.join(", ")}
                 </p>
               </li>
             ))}
@@ -308,7 +308,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   <p className="text-sm text-muted">
                     {item.degree[lang]}{" "}
                     <span className="font-mono text-xs whitespace-nowrap">
-                      · {item.period[lang]}
+                      ({item.period[lang]})
                     </span>
                   </p>
                 </div>

@@ -63,11 +63,11 @@ export default async function Resume({ params }: PageProps<"/[lang]/resume">) {
         <p className="mt-0.5 font-medium">{profile.role[lang]}</p>
         <div className="mt-1.5 space-y-0.5 text-xs text-neutral-600">
           {contactRows.map((row, i) => (
-            <p key={i}>{row.join("  ·  ")}</p>
+            <p key={i}>{row.join("  |  ")}</p>
           ))}
         </div>
         <p className="mt-1.5 text-xs">
-          <span className="font-semibold text-neutral-900">{ui.resumeCore[lang]}:</span> {profile.coreSkills.join(" · ")}
+          <span className="font-semibold text-neutral-900">{ui.resumeCore[lang]}:</span> {profile.coreSkills.join(", ")}
         </p>
       </header>
 
@@ -84,7 +84,7 @@ export default async function Resume({ params }: PageProps<"/[lang]/resume">) {
             <section key={i} className={shown.length <= 2 ? "break-inside-avoid" : ""}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 break-after-avoid">
                 <h3 className="font-semibold text-neutral-900">
-                  {job.role[lang]} <span className="font-normal text-neutral-700">· {job.company[lang]}</span>
+                  {job.role[lang]}<span className="font-normal text-neutral-700">, {job.company[lang]}</span>
                 </h3>
                 <span className="text-xs whitespace-nowrap text-neutral-600">{job.period[lang]}</span>
               </div>
@@ -101,7 +101,7 @@ export default async function Resume({ params }: PageProps<"/[lang]/resume">) {
                       <li key={j} className="break-inside-avoid">{item[lang]}</li>
                     ))}
                   </ul>
-                  <p className="mt-1 text-xs text-neutral-600">{job.stack.join(" · ")}</p>
+                  <p className="mt-1 text-xs text-neutral-600">{job.stack.join(", ")}</p>
                 </>
               )}
               {/* ผลงานเด่นทั้งหมดอยู่ที่บริษัทปัจจุบัน — วางใต้งานนี้ ไม่ใช่ท้ายประวัติงานเก่า */}
