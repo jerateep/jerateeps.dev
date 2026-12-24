@@ -53,7 +53,7 @@ export type Project = {
   /** ขึ้น Key projects ใน resume แม้จะเป็นการ์ดย่อ (compact) บนเว็บ */
   onResume?: boolean;
   /** ใช้จัดลำดับและอ้างอิงตอนแก้เนื้อหา ไม่ได้แสดงบนหน้าเว็บ */
-  year: string;
+  year?: string;
   /** ลิงก์สาธารณะเท่านั้น — ระบบภายในไม่ต้องใส่ */
   link?: string;
   confidential?: boolean;
@@ -153,40 +153,28 @@ export const profile = {
       ],
       highlights: [
         {
-          th: "Migrate ระบบ ASP.NET Web Forms ที่ใช้งานมากว่าสิบปีขึ้น .NET 8 และ Next.js บนฐานข้อมูลเดิม",
-          en: "Migrated ASP.NET Web Forms systems to .NET 8 and Next.js on the existing database.",
+          th: "ย้ายระบบ ASP.NET Web Forms ที่ใช้งานมากว่าสิบปีขึ้น .NET 8 API และ Next.js ตาม clean architecture บนฐานข้อมูลเดิม",
+          en: "Moved decade-old ASP.NET Web Forms systems to a .NET 8 API and a Next.js front end (clean architecture) on the existing database.",
         },
         {
-          th: "รับผิดชอบหลายโปรเจกต์ตั้งแต่ต้นจนจบคนเดียว ตั้งแต่เก็บ requirement, พัฒนา, ทดสอบ (เขียน test case แบบ manual ตามเงื่อนไขเอกสาร และให้ AI ช่วยเขียน unit test สำหรับ function ย่อย) จนถึง support หลังขึ้นระบบจริง",
-          en: "Delivered several projects end to end on my own: gathering requirements, development, testing (manual test cases across document conditions, AI-assisted unit tests for smaller functions) and support after go-live.",
+          th: "รับผิดชอบหลายโปรเจกต์ตั้งแต่ต้นจนจบคนเดียว ตั้งแต่เก็บ requirement, พัฒนา, ทดสอบ จนถึง support หลังขึ้นระบบจริง",
+          en: "Delivered several projects end to end on my own, from gathering requirements through development and testing to support after go-live.",
         },
         {
-          th: "พัฒนาระบบ SSO กลางบน Microsoft Entra ID (OAuth 2.0) ต่อยอดจากข้อเสนอของทีม DevOps แล้วค่อย ๆ ย้ายแอปมาใช้ ปัจจุบันมีแอปภายในราว 40 ระบบบน portal กลาง แทน login แยกของแต่ละแอป",
-          en: "Developed the central SSO on Microsoft Entra ID (OAuth 2.0), based on a DevOps team proposal, and moved apps onto it one by one; around 40 internal applications on the company portal now sign in through it.",
+          th: "พัฒนาระบบ SSO กลางบน Microsoft Entra ID (OAuth 2.0) ต่อยอดจากข้อเสนอของทีม DevOps แล้วค่อย ๆ ย้ายแอปมาใช้ ปัจจุบันมีแอปภายในราว 40 ระบบบน portal กลาง และให้สิทธิ์ตามสังกัด แผนก และตำแหน่ง แทนการ assign รายคน",
+          en: "Developed the central SSO on Microsoft Entra ID (OAuth 2.0), based on a DevOps team proposal, and moved apps onto it one by one. The company portal now lists around 40 internal applications, with access granted by business unit, department and position instead of per user.",
         },
         {
-          th: "ออกแบบ permission layer ที่ให้สิทธิ์ตามโครงสร้างองค์กร (สังกัด แผนก ตำแหน่ง) แทนการ assign สิทธิ์รายคน แก้ rule จุดเดียวมีผลกับทุกแอปที่อยู่หลัง SSO",
-          en: "Designed a permission layer that grants access by business unit, department and position instead of per user. One rule change applies to every app behind SSO.",
+          th: "ย้ายงาน automation เดิมจาก UiPath มาเขียนใหม่บน Power Automate ค่า license ลดลงกว่า 95% แล้วเพิ่ม flow ใหม่ร่วมกับ AI Builder สำหรับ document processing และเชื่อมระบบ",
+          en: "Rebuilt the existing UiPath automations on Power Automate, cutting licence costs by over 95%, then added new flows for document processing (AI Builder) and system integration.",
         },
         {
-          th: "ย้ายงาน automation เดิมจาก UiPath มาเขียนใหม่บน Power Automate ค่า license ลดลงกว่า 95% (ช่วงใช้ UiPath ก็เขียนระบบคิวงานเองแทนการซื้อ UiPath Orchestrator) แล้วต่อยอด flow ใหม่ร่วมกับ AI Builder สำหรับ document processing, เชื่อมระบบ และ workaround ข้อจำกัดของ SAP ECC6",
-          en: "Rebuilt the existing UiPath automations on Power Automate, cutting licence costs by over 95% (while on UiPath, I had written an in-house job queue instead of buying UiPath Orchestrator). Then added new flows with AI Builder for document processing, system integration and SAP ECC6 workarounds.",
-        },
-        {
-          th: "พัฒนา web service และ flow สำหรับ sync ข้อมูลพนักงานจาก SQL Server เข้าสู่ Active Directory เพื่อทำ user provisioning และ deprovisioning แบบอัตโนมัติ",
-          en: "Implemented a web service and flow that syncs employee data into on-premises Active Directory, automating user provisioning and deprovisioning.",
+          th: "ใช้ Claude Code ในงานพัฒนา ทั้งไล่หาต้นเหตุ bug จากโค้ด log และฐานข้อมูล อ่านระบบ legacy ที่ไม่มีเอกสาร และร่าง change ใน ServiceNow ให้คนตรวจ มี skill กับ knowledge base ที่ทีมใช้ร่วมกัน และ hook ตรวจรหัสผ่านก่อน commit",
+          en: "Use Claude Code to trace bugs through code, logs and data, read undocumented legacy systems, and draft ServiceNow changes for review. Set up shared skills and a knowledge base for the team, and hooks that check for secrets before each commit.",
         },
         {
           th: "กำกับงาน vendor และ outsource developer ทั้ง assign งาน, code review และตรวจรับงาน และ escalate ปัญหากับ vendor ของระบบ SAP",
           en: "Supervised vendors and outsourced developers: assigning tasks, reviewing code, accepting deliverables, and escalating issues to the SAP vendor.",
-        },
-        {
-          th: "นำ RabbitMQ มาทำ queue งาน RPA และแยก .NET API กับ Next.js ตาม clean architecture แทนโครงสร้าง monolith เดิม หลังทดลองกับงานจริงแล้วได้ผล",
-          en: "After testing both on real work, introduced RabbitMQ for RPA job queues and split old monoliths into a .NET API and a Next.js front end (clean architecture).",
-        },
-        {
-          th: "นำเครื่องมือ AI เข้ามาในกระบวนการพัฒนา ได้แก่ Claude Code พร้อม skill และ knowledge base ที่ทีมใช้ร่วมกัน ช่วย debug และ reverse-engineer ระบบ legacy",
-          en: "Brought AI tools into development (Claude Code with shared skills and a knowledge base the team now uses) to help debug and reverse-engineer legacy systems.",
         },
       ],
       stack: [
@@ -371,6 +359,23 @@ export const profile = {
         "Power Automate Desktop",
         "SAP",
       ],
+    },
+    {
+      // มีไว้สำหรับ resume หน้า /work/rpa ใช้ข้อมูลจาก systems.ts
+      slug: "rpa-portal",
+      name: { th: "ระบบสั่งและติดตามงาน RPA", en: "RPA portal and job queue" },
+      summary: {
+        th: "ระบบกลางสำหรับสั่งและติดตามงาน robot ที่ทำงานใน SAP",
+        en: "The central place to run and follow robot jobs that work in SAP.",
+      },
+      role: { th: "ออกแบบและพัฒนา", en: "Design and development" },
+      impact: [
+        {
+          th: "พนักงานสั่งงาน robot ใน SAP จากเว็บ แต่ละเครื่องมีคิว RabbitMQ ของตัวเอง แล้วตรวจเอกสารก่อนส่งเมลถึงลูกค้า โดยเขียนเองแทนการซื้อ UiPath Orchestrator",
+          en: "Staff submit SAP robot jobs on the web, RabbitMQ queues them per robot, and the documents are checked before being emailed to customers. Written in-house instead of buying UiPath Orchestrator.",
+        },
+      ],
+      stack: ["ASP.NET Core", "RabbitMQ", "Hangfire", "SQL Server", "Power Automate Desktop"],
     },
     {
       slug: "iam-rewrite",
@@ -606,6 +611,10 @@ export const profile = {
       role: {
         th: "ออกแบบและพัฒนา ทั้งฝั่ง API และฝั่ง flow",
         en: "Design and implementation, both the API and the flows",
+      },
+      resumeLine: {
+        th: "sync ข้อมูลพนักงานเข้า Active Directory เพื่อเปิดและแก้บัญชี ส่วนงานวันลาออกรวมเป็น scheduled job ชุดเดียว (disable account, ดึง license คืน, ถอดออกจาก mail group, ตั้ง mail forwarding)",
+        en: "Syncs employee data into on-premises Active Directory to create and update accounts, and runs offboarding as one scheduled job (disable account, reclaim licences, remove groups, forward mail).",
       },
       confidential: true,
       year: "2025–2026",

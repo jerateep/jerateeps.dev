@@ -30,8 +30,8 @@ export const ui = {
     en: "A node-and-link diagram showing how notes in the knowledge base connect.",
   },
   projectsLead: {
-    th: "ผลงานส่วนใหญ่เป็นระบบภายใน ดูภาพหน้าจอและ diagram ได้ที่หน้าผลงาน และยินดีลงรายละเอียดในการสัมภาษณ์",
-    en: "Most of these are internal systems, with screenshots and diagrams on the Work page. Happy to discuss details in an interview.",
+    th: "ดูภาพหน้าจอและ diagram ได้ที่ jerateeps-dev.vercel.app/th/work",
+    en: "Screenshots and diagrams: jerateeps-dev.vercel.app/en/work",
   },
   workLead: {
     th: "ระบบที่พัฒนาและดูแล แยกตามกลุ่มงาน กดชื่อระบบเพื่อดู diagram และภาพหน้าจอ",
