@@ -43,16 +43,25 @@ function labelWidth(text: string) {
 
 export type Kind = "step" | "core" | "external" | "store";
 
-/** โลโก้ผลิตภัณฑ์ที่ใช้ทั่วไป ไฟล์อยู่ใน public/icons — ห้ามใส่โลโก้บริษัทหรือคู่ค้า */
+/** โลโก้ผลิตภัณฑ์ที่ใช้ทั่วไป ไฟล์อยู่ใน public/icons (บางส่วนจาก simple-icons 12.4.0, CC0) — ห้ามใส่โลโก้บริษัทหรือคู่ค้า */
 export type Icon =
+  | "azure"
   | "dataverse"
+  | "dotnet"
   | "kubernetes"
   | "mysql"
+  | "nextjs"
+  | "outlook"
   | "power-apps"
   | "power-automate"
   | "power-pages"
   | "python"
-  | "sql-server";
+  | "rabbitmq"
+  | "sap"
+  | "sharepoint"
+  | "sql-server"
+  | "teams"
+  | "webflow";
 
 const ICON = 24;
 
@@ -254,9 +263,9 @@ export function PipelineDiagram({
           {/* กล่อง */}
           <Node c={0} r={0} tag="USER" title={s("user")} sub={s("userSub")} />
           <Node c={1} r={0} tag="WEB" title={s("portal")} sub={s("portalSub")} />
-          <Node c={2} r={0} tag="QUEUE" title={s("queue")} sub={s("queueSub")} />
+          <Node c={2} r={0} tag="QUEUE" title={s("queue")} sub={s("queueSub")} icon="rabbitmq" />
           <Node c={3} r={0} tag="RPA" title={s("robot")} sub={s("robotSub")} icon="power-automate" />
-          <Node c={4} r={0} tag="ERP" title={s("erp")} sub={s("erpSub")} kind="external" />
+          <Node c={4} r={0} tag="ERP" title={s("erp")} sub={s("erpSub")} kind="external" icon="sap" />
           <Node c={3} r={1} tag="PARSE" title={s("parser")} sub={s("parserSub")} kind="core" icon="python" />
           <Node c={2} r={1} tag="DB" title={s("store")} sub={s("storeSub")} kind="store" icon="sql-server" />
           <Node c={1} r={1} tag="RENDER" title={s("render")} sub={s("renderSub")} />

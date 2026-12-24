@@ -158,8 +158,8 @@ export const systems: System[] = [
       nodes: [
         { at: [0, 0], tag: "FILE", title: { th: "ไฟล์จากผู้ขอ", en: "Request file" }, sub: same("Excel") },
         { at: [1, 0], tag: "AI", title: same("Claude Code"), sub: { th: "ตรวจ, สั่งสคริปต์", en: "checks, runs script" }, kind: "core" },
-        { at: [2, 0], tag: "TEST", title: { th: "SAP ทดสอบ", en: "SAP test" }, sub: same("LSMW"), kind: "external" },
-        { at: [3, 0], tag: "PROD", title: { th: "SAP ใช้งานจริง", en: "SAP production" }, sub: same("LSMW"), kind: "external" },
+        { at: [2, 0], tag: "TEST", title: { th: "SAP ทดสอบ", en: "SAP test" }, sub: same("LSMW"), kind: "external", icon: "sap" },
+        { at: [3, 0], tag: "PROD", title: { th: "SAP ใช้งานจริง", en: "SAP production" }, sub: same("LSMW"), kind: "external", icon: "sap" },
         { at: [1, 1], tag: "SKILL", title: { th: "สคริปต์", en: "Scripts" }, sub: same("SAP GUI Scripting"), icon: "python" },
         { at: [2, 1], tag: "USER", title: { th: "ผู้ขอ", en: "Requester" }, sub: { th: "ยืนยันผล", en: "confirms result" } },
         { at: [3, 1], tag: "CHECK", title: { th: "เทียบกับไฟล์", en: "Compare" }, sub: { th: "ทุกรายการ", en: "every record" } },
@@ -192,7 +192,7 @@ export const systems: System[] = [
         { at: [2, 0], tag: "GATEWAY", title: same("Data gateway"), sub: same("on-premises") },
         { at: [3, 0], tag: "DB", title: { th: "ข้อมูลภายใน", en: "Internal data" }, sub: same("SQL Server"), kind: "store", icon: "sql-server" },
         { at: [0, 1], tag: "M365", title: same("Microsoft 365"), sub: same("Outlook, SharePoint"), kind: "external" },
-        { at: [1, 1], tag: "ALERT", title: same("Teams"), sub: { th: "แจ้งทีมที่ดูแล", en: "alerts the owners" }, kind: "external" },
+        { at: [1, 1], tag: "ALERT", title: same("Teams"), sub: { th: "แจ้งทีมที่ดูแล", en: "alerts the owners" }, kind: "external", icon: "teams" },
         { at: [2, 1], tag: "API", title: { th: "API ภายใน", en: "Internal APIs" }, sub: same("custom connector") },
       ],
       edges: [
@@ -218,11 +218,11 @@ export const systems: System[] = [
     ],
     diagram: {
       nodes: [
-        { at: [0, 0], tag: "M365", title: same("Outlook"), sub: { th: "ปฏิทินห้อง, ที่นั่ง", en: "room calendars" }, kind: "external" },
+        { at: [0, 0], tag: "M365", title: same("Outlook"), sub: { th: "ปฏิทินห้อง, ที่นั่ง", en: "room calendars" }, kind: "external", icon: "outlook" },
         { at: [1, 0], tag: "FLOW", title: same("Cloud flow"), sub: { th: "ทุก 2 นาที", en: "every 2 minutes" }, kind: "core", icon: "power-automate" },
         { at: [2, 0], tag: "GATEWAY", title: same("Data gateway"), sub: same("on-premises") },
         { at: [3, 0], tag: "DB", title: { th: "ระบบจอง", en: "Reservations" }, sub: same("SQL Server"), kind: "store", icon: "sql-server" },
-        { at: [1, 1], tag: "ALERT", title: same("Teams"), sub: { th: "เมื่อไม่สำเร็จ", en: "on failure" }, kind: "external" },
+        { at: [1, 1], tag: "ALERT", title: same("Teams"), sub: { th: "เมื่อไม่สำเร็จ", en: "on failure" }, kind: "external", icon: "teams" },
         { at: [3, 1], tag: "BOARD", title: { th: "จอแสดงสถานะ", en: "Room board" }, sub: { th: "ว่าง, ไม่ว่าง", en: "free or busy" } },
       ],
       edges: [
@@ -244,8 +244,8 @@ export const systems: System[] = [
     stack: ["ASP.NET Core", "Hangfire", "SOAP", "SQL Server", "SAP"],
     diagram: {
       nodes: [
-        { at: [0, 0], tag: "ERP", title: same("SAP"), sub: same("SOAP service"), kind: "external" },
-        { at: [1, 0], tag: "API", title: same("REST middleware"), sub: same("ASP.NET Core"), kind: "core" },
+        { at: [0, 0], tag: "ERP", title: same("SAP"), sub: same("SOAP service"), kind: "external", icon: "sap" },
+        { at: [1, 0], tag: "API", title: same("REST middleware"), sub: same("ASP.NET Core"), kind: "core", icon: "dotnet" },
         { at: [2, 0], tag: "DB", title: { th: "ข้อมูลกลาง", en: "Shared data" }, sub: same("SQL Server"), kind: "store", icon: "sql-server" },
         { at: [3, 0], tag: "APP", title: { th: "ระบบปลายทาง", en: "Consumers" }, sub: { th: "ทรัพย์สิน, งบ", en: "assets, budgets" } },
         { at: [1, 1], tag: "JOB", title: { th: "งานตามเวลา", en: "Scheduled jobs" }, sub: same("Hangfire") },
@@ -304,7 +304,7 @@ export const systems: System[] = [
         { at: [2, 0], tag: "USER", title: { th: "ผู้รับยืนยัน", en: "Acceptance" }, sub: { th: "ผู้ถือครองใหม่", en: "new holder" }, kind: "core" },
         { at: [3, 0], tag: "APPR", title: { th: "อนุมัติรับ", en: "Final approval" }, sub: { th: "สายอนุมัติปลายทาง", en: "receiver approval" } },
         { at: [2, 1], tag: "DB", title: { th: "ทะเบียนทรัพย์สิน", en: "Asset register" }, sub: { th: "sync รายวัน", en: "daily sync" }, kind: "store" },
-        { at: [3, 1], tag: "ERP", title: same("SAP"), sub: { th: "ลงบัญชี", en: "posting" }, kind: "external" },
+        { at: [3, 1], tag: "ERP", title: same("SAP"), sub: { th: "ลงบัญชี", en: "posting" }, kind: "external", icon: "sap" },
       ],
       edges: [
         { from: [0, 0], to: [1, 0], label: same("SUBMIT") },
@@ -331,7 +331,7 @@ export const systems: System[] = [
         { at: [3, 0], tag: "DO", title: { th: "ใบส่งของ", en: "Delivery order" }, sub: { th: "ตัดสต็อก", en: "stock deducted" } },
         { at: [0, 1], tag: "BILL", title: same("Forwarder"), sub: { th: "ตรวจบิลขนส่ง", en: "freight billing" } },
         { at: [1, 1], tag: "SHIP", title: { th: "งานขนส่ง", en: "Freight job" }, sub: { th: "ต้นทุนราย job", en: "cost per job" } },
-        { at: [2, 1], tag: "ERP", title: same("SAP"), sub: { th: "บัญชี", en: "accounting" }, kind: "external" },
+        { at: [2, 1], tag: "ERP", title: same("SAP"), sub: { th: "บัญชี", en: "accounting" }, kind: "external", icon: "sap" },
         { at: [3, 1], tag: "BILL", title: { th: "ใบแจ้งหนี้", en: "Invoice" }, sub: { th: "วางบิลลูกค้า", en: "customer billing" } },
       ],
       edges: [
@@ -367,10 +367,10 @@ export const systems: System[] = [
         { at: [1, 0], tag: "FLOW", title: same("Cloud flow"), sub: same("Power Automate"), kind: "core", icon: "power-automate" },
         { at: [2, 0], tag: "GATEWAY", title: same("Data gateway"), sub: same("custom connector") },
         { at: [3, 0], tag: "DIRECTORY", title: same("On-prem AD"), sub: { th: "ผ่าน MXNAC API", en: "via MXNAC API" }, kind: "external" },
-        { at: [0, 1], tag: "LIST", title: same("SharePoint"), sub: { th: "ข้อมูล, สถานะ", en: "records, status" }, kind: "store" },
+        { at: [0, 1], tag: "LIST", title: same("SharePoint"), sub: { th: "ข้อมูล, สถานะ", en: "records, status" }, kind: "store", icon: "sharepoint" },
         { at: [1, 1], tag: "API", title: same("Microsoft Graph"), sub: { th: "ผู้ใช้, กลุ่มเมล", en: "users, mail groups" } },
         { at: [2, 1], tag: "CLOUD", title: same("Microsoft 365"), sub: same("Entra ID, Exchange"), kind: "external" },
-        { at: [3, 1], tag: "RUNBOOK", title: same("Azure runbook"), sub: { th: "flow เป็นตัวสั่งรัน", en: "started by the flow" } },
+        { at: [3, 1], tag: "RUNBOOK", title: same("Azure runbook"), sub: { th: "flow เป็นตัวสั่งรัน", en: "started by the flow" }, icon: "azure" },
       ],
       edges: [
         { from: [0, 0], to: [1, 0], label: same("START") },
@@ -397,7 +397,7 @@ export const systems: System[] = [
     diagram: {
       nodes: [
         { at: [0, 0], tag: "FLOW", title: { th: "ระบบที่เรียก", en: "Callers" }, sub: { th: "flow, แอปภายใน", en: "flows, apps" } },
-        { at: [1, 0], tag: "API", title: same("MXNAC API"), sub: same("ASP.NET Core"), kind: "core" },
+        { at: [1, 0], tag: "API", title: same("MXNAC API"), sub: same("ASP.NET Core"), kind: "core", icon: "dotnet" },
         { at: [2, 0], tag: "AD", title: same("Directory"), sub: { th: "ในองค์กร", en: "on-premises" }, kind: "external" },
         { at: [3, 0], tag: "APP", title: { th: "ระบบที่ใช้ AD", en: "AD-based apps" }, sub: { th: "ข้อมูลตรงกัน", en: "consistent data" } },
         { at: [0, 1], tag: "HR", title: { th: "ข้อมูล HR", en: "HR data" }, sub: { th: "สังกัด, ตำแหน่ง", en: "unit, position" }, kind: "store" },
@@ -430,7 +430,7 @@ export const systems: System[] = [
       nodes: [
         { at: [0, 0], tag: "USER", title: { th: "พนักงาน", en: "Employee" }, sub: { th: "เปิดนามบัตร", en: "opens the card" } },
         { at: [1, 0], tag: "WEB", title: same("E-Name Card"), sub: same(".NET, Kubernetes"), kind: "core", icon: "kubernetes" },
-        { at: [2, 0], tag: "FILE", title: same("Blob Storage"), sub: { th: "ไฟล์ contact", en: "contact files" }, kind: "store" },
+        { at: [2, 0], tag: "FILE", title: same("Blob Storage"), sub: { th: "ไฟล์ contact", en: "contact files" }, kind: "store", icon: "azure" },
         { at: [3, 0], tag: "PHONE", title: { th: "มือถือผู้รับ", en: "Any phone" }, sub: { th: "บันทึกรายชื่อ", en: "saves contact" } },
         { at: [1, 1], tag: "SSO", title: same("Entra ID"), sub: { th: "บัญชีองค์กร", en: "work account" }, kind: "external" },
         { at: [2, 1], tag: "FLOW", title: same("Cloud flow"), sub: same("Power Automate"), icon: "power-automate" },
@@ -463,7 +463,7 @@ export const systems: System[] = [
         { at: [0, 0], tag: "TEST", title: { th: "แบบทดสอบ", en: "Online test" }, sub: same("Microsoft Forms"), kind: "external" },
         { at: [1, 0], tag: "FLOW", title: { th: "ตรวจคะแนน", en: "Scoring" }, sub: same("Power Automate"), icon: "power-automate" },
         { at: [2, 0], tag: "DB", title: { th: "ผลสอบ", en: "Results" }, sub: same("SQL Server"), kind: "store", icon: "sql-server" },
-        { at: [3, 0], tag: "WEB", title: same("Dashboard"), sub: same("Next.js, ECharts"), kind: "core" },
+        { at: [3, 0], tag: "WEB", title: same("Dashboard"), sub: same("Next.js, ECharts"), kind: "core", icon: "nextjs" },
         { at: [1, 1], tag: "MAIL", title: { th: "แจ้งผล", en: "Result mail" }, sub: { th: "ผ่าน, ไม่ผ่าน", en: "pass or fail" } },
         { at: [2, 1], tag: "HR", title: { th: "ผังองค์กร", en: "Org chart" }, sub: { th: "สายบังคับบัญชา", en: "reporting lines" }, kind: "store" },
       ],
@@ -491,9 +491,9 @@ export const systems: System[] = [
     diagram: {
       nodes: [
         { at: [0, 0], tag: "LEAD", title: { th: "ผู้แจ้งเหตุ", en: "Commander" }, sub: { th: "เลือกเหตุ, สถานที่", en: "incident, location" } },
-        { at: [1, 0], tag: "WEB", title: same("Web app"), sub: same("Next.js"), kind: "core" },
-        { at: [2, 0], tag: "API", title: same("Backend"), sub: { th: "กันแจ้งซ้ำ", en: "blocks duplicates" } },
-        { at: [3, 0], tag: "LIST", title: same("SharePoint"), sub: { th: "รายชื่อ, สถานะ", en: "members, status" }, kind: "store" },
+        { at: [1, 0], tag: "WEB", title: same("Web app"), sub: same("Next.js"), kind: "core", icon: "nextjs" },
+        { at: [2, 0], tag: "API", title: same("Backend"), sub: { th: "กันแจ้งซ้ำ", en: "blocks duplicates" }, icon: "dotnet" },
+        { at: [3, 0], tag: "LIST", title: same("SharePoint"), sub: { th: "รายชื่อ, สถานะ", en: "members, status" }, kind: "store", icon: "sharepoint" },
         { at: [1, 1], tag: "COUNT", title: { th: "ตัวนับ", en: "Live count" }, sub: { th: "ตอบแล้วกี่คน", en: "who has responded" } },
         { at: [2, 1], tag: "USER", title: { th: "พนักงาน", en: "Employees" }, sub: { th: "กดรับทราบ", en: "acknowledge" } },
         { at: [3, 1], tag: "FLOW", title: same("Power Automate"), sub: { th: "ส่งคำขอรับทราบ", en: "sends requests" }, icon: "power-automate" },
@@ -522,9 +522,9 @@ export const systems: System[] = [
     diagram: {
       nodes: [
         { at: [0, 0], tag: "USER", title: { th: "เจ้าของโครงการ", en: "Owner" }, sub: { th: "เห็นเฉพาะของตน", en: "own records only" } },
-        { at: [1, 0], tag: "WEB", title: same("Web app"), sub: same("Next.js"), kind: "core" },
-        { at: [2, 0], tag: "API", title: same("Backend"), sub: { th: "ตรวจสิทธิ์", en: "checks access" } },
-        { at: [3, 0], tag: "LIST", title: same("SharePoint"), sub: { th: "list เดิม", en: "existing list" }, kind: "store" },
+        { at: [1, 0], tag: "WEB", title: same("Web app"), sub: same("Next.js"), kind: "core", icon: "nextjs" },
+        { at: [2, 0], tag: "API", title: same("Backend"), sub: { th: "ตรวจสิทธิ์", en: "checks access" }, icon: "dotnet" },
+        { at: [3, 0], tag: "LIST", title: same("SharePoint"), sub: { th: "list เดิม", en: "existing list" }, kind: "store", icon: "sharepoint" },
         { at: [2, 1], tag: "MAIL", title: { th: "เมลแจ้ง", en: "Email" }, sub: { th: "เมื่อมีการแก้", en: "on each update" } },
         { at: [3, 1], tag: "LOG", title: { th: "ประวัติแก้ไข", en: "Change log" }, sub: { th: "ค่าเดิม, ค่าใหม่", en: "old and new" } },
       ],
@@ -547,7 +547,7 @@ export const systems: System[] = [
     stack: [".NET Framework", "SQL Server"],
     diagram: {
       nodes: [
-        { at: [0, 0], tag: "ERP", title: same("SAP"), sub: { th: "ไฟล์ลูกหนี้", en: "receivables file" }, kind: "external" },
+        { at: [0, 0], tag: "ERP", title: same("SAP"), sub: { th: "ไฟล์ลูกหนี้", en: "receivables file" }, kind: "external", icon: "sap" },
         { at: [1, 0], tag: "LOAD", title: { th: "นำเข้า, ตรวจ", en: "Import, verify" }, sub: { th: "รายเดือน", en: "monthly" } },
         { at: [2, 0], tag: "SPLIT", title: { th: "แยกสถานะหนี้", en: "Classify" }, sub: { th: "ตามอายุหนี้", en: "by age of debt" }, kind: "core" },
         { at: [3, 0], tag: "MAIL", title: { th: "เมลฝ่ายขาย", en: "Sales email" }, sub: { th: "รายผู้ดูแล", en: "per account owner" } },
@@ -605,7 +605,7 @@ export const systems: System[] = [
         { at: [3, 0], tag: "SVC", title: { th: "ระบบบริการ", en: "Services" }, sub: { th: "รับยอดชำระ", en: "receive payments" } },
         { at: [0, 1], tag: "STAFF", title: { th: "หน้า monitor", en: "Monitor" }, sub: { th: "ดูรายการ", en: "transactions" } },
         { at: [1, 1], tag: "DB", title: { th: "รายการชำระ", en: "Payments" }, sub: same("MySQL"), kind: "store", icon: "mysql" },
-        { at: [2, 1], tag: "ALERT", title: same("Teams"), sub: { th: "แจ้งเจ้าหน้าที่", en: "staff alerts" }, kind: "external" },
+        { at: [2, 1], tag: "ALERT", title: same("Teams"), sub: { th: "แจ้งเจ้าหน้าที่", en: "staff alerts" }, kind: "external", icon: "teams" },
       ],
       edges: [
         { from: [0, 0], to: [1, 0], label: same("NOTIFY") },
@@ -666,7 +666,7 @@ export const systems: System[] = [
         { at: [1, 0], tag: "APP", title: { th: "แอปจัดการ", en: "Admin app" }, sub: same("Power Apps"), icon: "power-apps" },
         { at: [2, 0], tag: "DB", title: same("Dataverse"), sub: { th: "ข่าว, เอกสาร", en: "news, documents" }, kind: "store", icon: "dataverse" },
         { at: [3, 0], tag: "WEB", title: same("Power Pages"), sub: { th: "หน้าเว็บ", en: "web pages" }, kind: "core", icon: "power-pages" },
-        { at: [2, 1], tag: "FILE", title: same("SharePoint"), sub: { th: "สำเนาไฟล์", en: "file copies" }, kind: "external" },
+        { at: [2, 1], tag: "FILE", title: same("SharePoint"), sub: { th: "สำเนาไฟล์", en: "file copies" }, kind: "external", icon: "sharepoint" },
         { at: [3, 1], tag: "USER", title: { th: "พนักงาน", en: "Employees" }, sub: { th: "บัญชีองค์กร", en: "work account" } },
       ],
       edges: [
@@ -693,8 +693,8 @@ export const systems: System[] = [
     diagram: {
       nodes: [
         { at: [0, 0], tag: "TEAM", title: { th: "เจ้าของเนื้อหา", en: "Content owner" }, sub: { th: "แก้เองได้", en: "self-service" } },
-        { at: [1, 0], tag: "CMS", title: same("Collections"), sub: { th: "ข่าว, เอกสาร", en: "news, documents" }, kind: "core" },
-        { at: [2, 0], tag: "WEB", title: same("Webflow"), sub: { th: "ไทย, อังกฤษ", en: "Thai, English" } },
+        { at: [1, 0], tag: "CMS", title: same("Collections"), sub: { th: "ข่าว, เอกสาร", en: "news, documents" }, kind: "core", icon: "webflow" },
+        { at: [2, 0], tag: "WEB", title: same("Webflow"), sub: { th: "ไทย, อังกฤษ", en: "Thai, English" }, icon: "webflow" },
         { at: [3, 0], tag: "USER", title: { th: "ผู้เข้าชม", en: "Visitors" }, sub: { th: "เว็บสาธารณะ", en: "public site" } },
       ],
       edges: [
