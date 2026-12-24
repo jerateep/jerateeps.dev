@@ -100,8 +100,8 @@ export default async function RootLayout({
             <ul className="order-last flex w-full gap-5 text-muted sm:order-none sm:w-auto">
               {[
                 ["work", `/${lang}/work`],
-                ["experience", `/${lang}#experience`],
                 ["ai", `/${lang}#ai`],
+                ["experience", `/${lang}#experience`],
                 ["contact", `/${lang}#contact`],
               ].map(([key, href]) => (
                 <li key={key}>

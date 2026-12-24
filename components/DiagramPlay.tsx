@@ -31,7 +31,7 @@ export function DiagramPlay({ label, children }: { label: string; children: Reac
       <button
         type="button"
         onClick={() => setRun((n) => n + 1)}
-        className="mt-2 text-sm text-muted underline-offset-4 hover:text-accent hover:underline motion-reduce:hidden"
+        className="mt-2 py-2 text-sm text-muted underline underline-offset-4 hover:text-accent motion-reduce:hidden"
       >
         {label}
       </button>

@@ -30,6 +30,8 @@ export type Job = {
   summary: L;
   /** ตำแหน่งก่อนหน้าในบริษัทเดียวกัน (ใหม่ → เก่า) — ให้เห็นว่าบทบาทขยับ ไม่ใช่ตำแหน่งเดิม 8 ปี */
   previousRoles?: { role: L; period: L }[];
+  /** ฉบับหนึ่งบรรทัดต่อข้อ สำหรับหน้าแรก (highlights ใช้ในหน้า resume) */
+  short?: L[];
   highlights: L[];
   stack: string[];
   /** resume PDF แสดง bullet แค่กี่ข้อแรก (0 = บรรทัดตำแหน่งอย่างเดียว) — งานเก่าที่ไม่เกี่ยวกับสายที่สมัคร */
@@ -108,6 +110,18 @@ export const profile = {
     },
   ] satisfies L[],
 
+  /** ฉบับหน้าแรก — about ด้านบนใช้ในหน้า resume */
+  aboutShort: [
+    {
+      th: "งานส่วนใหญ่คือการ modernize ระบบ legacy โดยตรวจ behavior จริงของระบบเทียบกับฐานข้อมูลก่อนแก้ทุกครั้ง เพื่อไม่ให้กระทบ business process เดิม",
+      en: "Most of my work is modernising legacy systems. Before changing anything, I check how the system really behaves against the database, so the business process stays the same.",
+    },
+    {
+      th: "ชอบลองเครื่องมือใหม่ แล้วแบ่งปันตัวที่ใช้ได้ผลจริงให้ทีม เช่น Claude Code พร้อม skill และ knowledge base ที่ใช้ร่วมกัน",
+      en: "I like trying new tools and sharing the ones that work with the team, such as Claude Code with shared skills and a knowledge base.",
+    },
+  ] satisfies L[],
+
   /** เรียงจากใหม่ → เก่า */
   experience: [
     {
@@ -130,6 +144,13 @@ export const profile = {
         th: "รับผิดชอบระบบ back-office หลัก และ support ระบบอื่นทั่วองค์กร ครอบคลุมงาน back-office, approval workflow, access management และ SAP integration ทั้งดูแลระบบ legacy บน Web Forms, พัฒนาระบบใหม่บน ASP.NET Core และงาน automation ทั้งฝั่ง server และ RPA",
         en: "Own the core back-office systems and support many others across back-office, approvals, access management and SAP integration. The work covers legacy Web Forms support, new builds on ASP.NET Core, and automation on both the server and RPA side.",
       },
+      short: [
+        { th: "ย้ายระบบ Web Forms อายุกว่าสิบปีขึ้น .NET 8 และ Next.js", en: "Moved decade-old Web Forms systems to .NET 8 and Next.js" },
+        { th: "พัฒนา SSO กลางบน Microsoft Entra ID และให้สิทธิ์ตามโครงสร้างองค์กร", en: "Built the central SSO on Microsoft Entra ID, with access granted by org structure" },
+        { th: "เชื่อม SAP กับระบบภายใน และออกเอกสารจาก SAP อัตโนมัติ", en: "Connected SAP to internal systems and automated its documents" },
+        { th: "ย้ายงาน UiPath มาเป็น Power Automate ลดค่า license กว่า 95%", en: "Moved UiPath automations to Power Automate, cutting licence costs by over 95%" },
+        { th: "กำกับงาน vendor และ outsource developer รวมถึง code review", en: "Supervised vendors and outsourced developers, including code review" },
+      ],
       highlights: [
         {
           th: "Migrate ระบบ ASP.NET Web Forms ที่ใช้งานมากว่าสิบปีขึ้น .NET 8 และ Next.js บนฐานข้อมูลเดิม",

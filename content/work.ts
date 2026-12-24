@@ -15,6 +15,8 @@ export type WorkItem = {
   home?: boolean;
   /** ภาพที่ใช้ในหน้าแรก ถ้าไม่ใช่ภาพแรกของระบบ */
   cover?: string;
+  /** ภาพกว้างที่ควรเริ่มครอปจากซ้าย */
+  coverLeft?: boolean;
 };
 
 export const workGroups: { id: string; title: L; items: WorkItem[] }[] = [
@@ -22,7 +24,7 @@ export const workGroups: { id: string; title: L; items: WorkItem[] }[] = [
     id: "sap",
     title: { th: "SAP และเอกสาร", en: "SAP and documents" },
     items: [
-      { slug: "sap-document", project: "sap-doc-pipeline", home: true, line: { th: "ออกใบแจ้งหนี้ ใบลดหนี้ และใบเสร็จจาก SAP อัตโนมัติ", en: "Issues invoices, credit notes and receipts from SAP automatically" } },
+      { slug: "sap-document", project: "sap-doc-pipeline", home: true, coverLeft: true, line: { th: "ออกใบแจ้งหนี้ ใบลดหนี้ และใบเสร็จจาก SAP อัตโนมัติ", en: "Issues invoices, credit notes and receipts from SAP automatically" } },
       { slug: "rpa", home: true, line: { th: "สั่งและติดตามงาน robot ที่ทำงานใน SAP", en: "Submits and tracks robot jobs that run in SAP" } },
       { slug: "sap-webservice", project: "sap-middleware", line: { th: "REST API กลางระหว่าง SAP กับระบบอื่น", en: "Shared REST API between SAP and other systems" } },
       { slug: "sap-lsmw", line: { th: "โหลด master data จำนวนมากเข้า SAP พร้อมตรวจผล", en: "Bulk-loads master data into SAP and checks the result" } },
@@ -34,7 +36,7 @@ export const workGroups: { id: string; title: L; items: WorkItem[] }[] = [
     items: [
       { slug: "iam", project: "iam-rewrite", home: true, line: { th: "ให้สิทธิ์เมนูตามโครงสร้างองค์กร พร้อมรายงานสำหรับ audit", en: "Grants menu access by org structure, with audit reports" } },
       { slug: "sso", project: "sso-platform", line: { th: "หน้า sign-in กลางด้วยบัญชี Microsoft Entra", en: "Shared sign-in with Microsoft Entra accounts" } },
-      { slug: "account-lifecycle", project: "identity-automation", home: true, line: { th: "เปิด แก้ และปิดบัญชีพนักงานอัตโนมัติ", en: "Opens, updates and closes staff accounts automatically" } },
+      { slug: "account-lifecycle", project: "identity-automation", home: true, cover: "flow-resign.webp", line: { th: "เปิด แก้ และปิดบัญชีพนักงานอัตโนมัติ", en: "Opens, updates and closes staff accounts automatically" } },
       { slug: "mxnac", line: { th: "API จัดการบัญชีใน Active Directory", en: "API for managing Active Directory accounts" } },
     ],
   },
@@ -42,7 +44,7 @@ export const workGroups: { id: string; title: L; items: WorkItem[] }[] = [
     id: "business",
     title: { th: "ระบบงานภายใน", en: "Business systems" },
     items: [
-      { slug: "memo-online", project: "budget-request", home: true, line: { th: "ขออนุมัติงบประมาณ ตรวจยอดคงเหลือตั้งแต่ตอนกรอก", en: "Budget approval that checks the balance as the form is filled in" } },
+      { slug: "memo-online", project: "budget-request", home: true, cover: "memo-list.webp", line: { th: "ขออนุมัติงบประมาณ ตรวจยอดคงเหลือตั้งแต่ตอนกรอก", en: "Budget approval that checks the balance as the form is filled in" } },
       { slug: "timesheet", line: { th: "แบ่งสัดส่วนงานรายเดือนของแต่ละหน่วยงาน", en: "Splits each unit's monthly work by product and country" } },
       { slug: "ams", project: "asset-management", line: { th: "ทรัพย์สินองค์กร ทั้งย้าย โอน ยืม และคืน", en: "Company assets: moves, transfers, loans and returns" } },
       { slug: "edi", project: "logistics-inventory", line: { th: "คลังสินค้าและขนส่ง จนถึงวางบิลและปิดเดือน", en: "Warehouse and logistics, through to billing and month end" } },
@@ -67,7 +69,7 @@ export const workGroups: { id: string; title: L; items: WorkItem[] }[] = [
     id: "web",
     title: { th: "เว็บไซต์", en: "Websites" },
     items: [
-      { slug: "corporate-website", project: "corporate-website", home: true, cover: "site-services.webp", line: { th: "เว็บบริษัทสองภาษาบน Webflow ย้ายมาจาก WordPress", en: "Bilingual company site on Webflow, moved from WordPress" } },
+      { slug: "corporate-website", project: "corporate-website", home: true, cover: "site-sections.webp", line: { th: "เว็บบริษัทสองภาษาบน Webflow ย้ายมาจาก WordPress", en: "Bilingual company site on Webflow, moved from WordPress" } },
       { slug: "intranet", project: "employee-intranet", line: { th: "เว็บภายในสำหรับพนักงานบน Power Pages", en: "Staff site on Power Pages" } },
       { slug: "e-name-card", project: "e-name-card", line: { th: "นามบัตรดิจิทัล สแกน QR แล้วบันทึกได้ทันที", en: "Digital name cards saved by scanning a QR code" } },
     ],

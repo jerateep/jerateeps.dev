@@ -65,7 +65,7 @@ export function KnowledgeGraph({
           </g>
           {/* ขอบสีพื้นรอบตัวอักษร (paint-order) ให้ป้ายอ่านออกแม้วางทับเส้นและจุด */}
           <g
-            className="fill-muted stroke-bg font-sans"
+            className="hidden fill-muted stroke-bg font-sans md:block"
             fontSize={12}
             fontWeight={500}
             letterSpacing={0.3}
@@ -81,6 +81,8 @@ export function KnowledgeGraph({
           </g>
         </svg>
       </div>
+      {/* ป้ายในภาพเล็กเกินอ่านบนมือถือ จึงบอกเป็นข้อความแทน */}
+      <p className="mt-2 text-sm text-muted md:hidden">{labels.map((l) => l.text).join(", ")}</p>
       <figcaption className="mt-2 text-xs text-muted">{caption}</figcaption>
     </figure>
   );

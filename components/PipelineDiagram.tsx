@@ -24,15 +24,23 @@ export const W = 176; // ความกว้างกล่อง
 export const H = 72;
 export const COL = [24, 296, 568, 840, 1112]; // ห่างกัน 272 → ช่องระหว่างกล่อง 96 พอสำหรับป้าย ~10 ตัวอักษร
 export const ROW = [36, 200];
-const VIEW_W = 1312;
-const LEGEND_Y = 304;
-const VIEW_H = 352;
+/** จอแคบ: สลับแกนของตาราง คอลัมน์กลายเป็นแถว เส้นตรงจึงยังตรงเหมือนเดิม */
+export const TALL_ROW = [36, 160, 284, 408, 532];
 
 const LABEL_PX = 12.5;
 const GAP = 8; // ระยะห่างป้ายจากเส้น
 
-const cx = (c: number) => COL[c] + W / 2;
-const cy = (r: number) => ROW[r] + H / 2;
+type XY = { x: number; y: number };
+
+/** จุดเริ่มและจุดจบของเส้น จากขอบกล่อง a ไปขอบกล่อง b (อยู่แถวหรือคอลัมน์เดียวกัน) */
+export function between(a: XY, b: XY): { from: [number, number]; to: [number, number] } {
+  if (a.y === b.y) {
+    const y = a.y + H / 2;
+    return b.x > a.x ? { from: [a.x + W, y], to: [b.x, y] } : { from: [a.x, y], to: [b.x + W, y] };
+  }
+  const x = a.x + W / 2;
+  return b.y > a.y ? { from: [x, a.y + H], to: [x, b.y] } : { from: [x, a.y], to: [x, b.y + H] };
+}
 
 /** ประมาณความกว้างป้าย — สระบน/ล่างของไทยไม่กินที่ */
 function labelWidth(text: string) {
@@ -194,7 +202,7 @@ export function Edge({
         className={accent ? "stroke-accent" : "stroke-muted"}
         strokeWidth={accent ? 1.6 : 1.1}
         strokeDasharray={dashed ? "5 4" : undefined}
-        markerEnd={accent ? "url(#pd-arrow-accent)" : `url(#${arrow})`}
+        markerEnd={`url(#${arrow}${accent ? "-accent" : ""})`}
       />
       <line
         x1={from[0]}
@@ -214,23 +222,51 @@ export function Edge({
   );
 }
 
-export function PipelineDiagram({
-  t,
-  lang,
-  caption,
-  scrollHint,
-  className = "lg:-mx-10 xl:-mx-28",
-}: {
-  t: Dict;
-  lang: Locale;
-  caption?: string;
-  scrollHint?: string;
-  /** ค่าเริ่มต้นหักล้าง padding ของการ์ดใบเด่นบนหน้าแรก */
-  className?: string;
-}) {
+/** ตำแหน่งบนตาราง [คอลัมน์, แถว] */
+type At = readonly [number, number];
+
+const NODES: { at: At; tag: string; key: string; kind?: Kind; icon?: Icon }[] = [
+  { at: [0, 0], tag: "USER", key: "user" },
+  { at: [1, 0], tag: "WEB", key: "portal" },
+  { at: [2, 0], tag: "QUEUE", key: "queue", icon: "rabbitmq" },
+  { at: [3, 0], tag: "RPA", key: "robot", icon: "power-automate" },
+  { at: [4, 0], tag: "ERP", key: "erp", kind: "external", icon: "sap" },
+  { at: [3, 1], tag: "PARSE", key: "parser", kind: "core", icon: "python" },
+  { at: [2, 1], tag: "DB", key: "store", kind: "store", icon: "sql-server" },
+  { at: [1, 1], tag: "RENDER", key: "render" },
+  { at: [0, 1], tag: "EXT", key: "partner", kind: "external" },
+];
+
+/** เรียงตามลำดับการทำงาน จุดวิ่งเล่นตามลำดับนี้ */
+const EDGES: { from: At; to: At; key: string; accent?: boolean; dashed?: boolean }[] = [
+  { from: [0, 0], to: [1, 0], key: "eSubmit" },
+  { from: [1, 0], to: [2, 0], key: "eEnqueue" },
+  { from: [2, 0], to: [3, 0], key: "eTrigger" },
+  { from: [3, 0], to: [4, 0], key: "ePull", dashed: true },
+  { from: [3, 0], to: [3, 1], key: "eHandoff" },
+  { from: [3, 1], to: [2, 1], key: "eParse", accent: true },
+  { from: [2, 1], to: [1, 1], key: "eLoad" },
+  { from: [1, 1], to: [0, 1], key: "eUpload", dashed: true },
+  { from: [1, 1], to: [1, 0], key: "ePreview" },
+];
+
+/** แผนภาพของ SAP Document — แนวนอนบนจอกว้าง แนวตั้งบนจอแคบ จึงไม่ต้องเลื่อนข้าง */
+export function PipelineDiagram({ t, lang, title }: { t: Dict; lang: Locale; title: string }) {
+  return (
+    <div className="rounded-lg border border-border bg-bg">
+      <Drawing t={t} lang={lang} title={title} className="mx-auto block max-w-[496px] lg:hidden" tall />
+      <Drawing t={t} lang={lang} title={title} className="hidden lg:block" />
+    </div>
+  );
+}
+
+function Drawing({ t, lang, title, className, tall }: { t: Dict; lang: Locale; title: string; className: string; tall?: boolean }) {
   const s = (key: string) => t[key]?.[lang] ?? "";
-  const right = (c: number) => COL[c] + W;
-  const left = (c: number) => COL[c];
+  const arrow = tall ? "pd-arrow-tall" : "pd-arrow";
+  const pos = ([c, r]: At) => (tall ? { x: COL[r], y: TALL_ROW[c] } : { x: COL[c], y: ROW[r] });
+  const legendY = tall ? TALL_ROW[4] + H + 28 : 304;
+  const viewW = tall ? COL[1] + W + 24 : COL[4] + W + 24;
+  const viewH = legendY + (tall ? 98 : 48);
 
   const legend: { kind: Kind | "flow" | "call"; label: string }[] = [
     { kind: "step", label: s("lgStep") },
@@ -241,98 +277,78 @@ export function PipelineDiagram({
   ];
 
   return (
-    <figure className={`mt-6 ${className}`}>
-      {/* fade ขอบขวาบอกว่ายังมีต่อ — scrollbar บน macOS เป็น overlay จึงไม่เห็น affordance */}
-      <div className="overflow-x-auto rounded-lg border border-border bg-bg [mask-image:linear-gradient(to_right,#000_92%,transparent)] xl:[mask-image:none]">
-        <svg
-          viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-          width="100%"
-          role="img"
-          aria-labelledby="pipeline-title pipeline-desc"
-          className="block min-w-[760px]"
-        >
-          <title id="pipeline-title">{caption}</title>
-          <desc id="pipeline-desc">
-            {[s("user"), s("portal"), s("queue"), s("robot"), s("erp"), s("parser"), s("store"), s("render"), s("partner")].join(" → ")}
-          </desc>
-          <defs>
-            <marker id="pd-arrow" viewBox="0 0 10 10" refX={9} refY={5} markerWidth={7} markerHeight={7} orient="auto">
-              <path d="M0,0 L10,5 L0,10 z" className="fill-muted" />
-            </marker>
-            <marker id="pd-arrow-accent" viewBox="0 0 10 10" refX={9} refY={5} markerWidth={7} markerHeight={7} orient="auto">
-              <path d="M0,0 L10,5 L0,10 z" className="fill-accent" />
-            </marker>
-          </defs>
+    <svg
+      viewBox={tall ? `14 24 ${viewW - 28} ${viewH - 24}` : `0 0 ${viewW} ${viewH}`}
+      width="100%"
+      role="img"
+      aria-label={title}
+      className={className}
+    >
+      <desc>
+        {["user", "portal", "queue", "robot", "erp", "parser", "store", "render", "partner"].map(s).join(" → ")}
+      </desc>
+      <defs>
+        {[arrow, `${arrow}-accent`].map((id) => (
+          <marker key={id} id={id} viewBox="0 0 10 10" refX={9} refY={5} markerWidth={7} markerHeight={7} orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" className={id === arrow ? "fill-muted" : "fill-accent"} />
+          </marker>
+        ))}
+      </defs>
 
-          {/* เส้นก่อน — แถวบนไหลขวา แถวล่างไหลซ้าย */}
-          <Edge delay={0.0} from={[right(0), cy(0)]} to={[left(1), cy(0)]} label={s("eSubmit")} />
-          <Edge delay={0.5} from={[right(1), cy(0)]} to={[left(2), cy(0)]} label={s("eEnqueue")} />
-          <Edge delay={1.0} from={[right(2), cy(0)]} to={[left(3), cy(0)]} label={s("eTrigger")} />
-          <Edge delay={1.5} from={[right(3), cy(0)]} to={[left(4), cy(0)]} label={s("ePull")} dashed />
-          <Edge delay={2.0} from={[cx(3), ROW[0] + H]} to={[cx(3), ROW[1]]} label={s("eHandoff")} />
-          <Edge delay={2.5} from={[left(3), cy(1)]} to={[right(2), cy(1)]} label={s("eParse")} accent />
-          <Edge delay={3.0} from={[left(2), cy(1)]} to={[right(1), cy(1)]} label={s("eLoad")} />
-          <Edge delay={3.5} from={[left(1), cy(1)]} to={[right(0), cy(1)]} label={s("eUpload")} dashed />
-          <Edge delay={4.0} from={[cx(1), ROW[1]]} to={[cx(1), ROW[0] + H]} label={s("ePreview")} />
+      {/* เส้นก่อน กล่องจึงอยู่บนสุด */}
+      {EDGES.map(({ from, to, key, accent, dashed }, i) => {
+        const a = pos(from);
+        const b = pos(to);
+        return (
+          <Edge key={key} {...between(a, b)} label={s(key)} accent={accent} dashed={dashed} arrow={arrow} delay={i * 0.5} />
+        );
+      })}
+      {NODES.map((n) => (
+        <Node key={n.key} {...pos(n.at)} tag={n.tag} title={s(n.key)} sub={s(`${n.key}Sub`)} kind={n.kind} icon={n.icon} />
+      ))}
 
-          {/* กล่อง */}
-          <Node x={COL[0]} y={ROW[0]} tag="USER" title={s("user")} sub={s("userSub")} />
-          <Node x={COL[1]} y={ROW[0]} tag="WEB" title={s("portal")} sub={s("portalSub")} />
-          <Node x={COL[2]} y={ROW[0]} tag="QUEUE" title={s("queue")} sub={s("queueSub")} icon="rabbitmq" />
-          <Node x={COL[3]} y={ROW[0]} tag="RPA" title={s("robot")} sub={s("robotSub")} icon="power-automate" />
-          <Node x={COL[4]} y={ROW[0]} tag="ERP" title={s("erp")} sub={s("erpSub")} kind="external" icon="sap" />
-          <Node x={COL[3]} y={ROW[1]} tag="PARSE" title={s("parser")} sub={s("parserSub")} kind="core" icon="python" />
-          <Node x={COL[2]} y={ROW[1]} tag="DB" title={s("store")} sub={s("storeSub")} kind="store" icon="sql-server" />
-          <Node x={COL[1]} y={ROW[1]} tag="RENDER" title={s("render")} sub={s("renderSub")} />
-          <Node x={COL[0]} y={ROW[1]} tag="EXT" title={s("partner")} sub={s("partnerSub")} kind="external" />
-
-          {/* legend แถบล่าง ไม่ลอยในพื้นที่แผนภาพ */}
-          <line x1={24} x2={VIEW_W - 24} y1={LEGEND_Y} y2={LEGEND_Y} className="stroke-border" strokeWidth={1} />
-          {legend.map((item, i) => {
-            const x = 24 + i * 220;
-            const y = LEGEND_Y + 24;
-            return (
-              <g key={item.kind}>
-                {item.kind === "flow" || item.kind === "call" ? (
-                  <line
-                    x1={x}
-                    x2={x + 28}
-                    y1={y}
-                    y2={y}
-                    className="stroke-muted"
-                    strokeWidth={1.1}
-                    strokeDasharray={item.kind === "call" ? "5 4" : undefined}
-                    markerEnd="url(#pd-arrow)"
-                  />
-                ) : (
-                  <rect
-                    x={x}
-                    y={y - 7}
-                    width={28}
-                    height={14}
-                    rx={3}
-                    className={
-                      item.kind === "core"
-                        ? "fill-accent-soft stroke-accent"
-                        : item.kind === "external"
-                          ? "fill-bg stroke-muted"
-                          : "fill-surface stroke-border"
-                    }
-                    strokeWidth={1.2}
-                    strokeDasharray={item.kind === "external" ? "5 4" : undefined}
-                  />
-                )}
-                <text x={x + 38} y={y + 5} fontSize={13.5} className="fill-muted">
-                  {item.label}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-      <figcaption className="mt-2 flex flex-wrap gap-x-3 text-xs text-muted">
-        {scrollHint && <span className="xl:hidden">{scrollHint}</span>}
-      </figcaption>
-    </figure>
+      {/* legend แถบล่าง ไม่ลอยในพื้นที่แผนภาพ */}
+      <line x1={24} x2={viewW - 24} y1={legendY} y2={legendY} className="stroke-border" strokeWidth={1} />
+      {legend.map((item, i) => {
+        const x = tall ? COL[i % 2] : 24 + i * 220;
+        const y = legendY + 24 + (tall ? Math.floor(i / 2) * 26 : 0);
+        return (
+          <g key={item.kind}>
+            {item.kind === "flow" || item.kind === "call" ? (
+              <line
+                x1={x}
+                x2={x + 28}
+                y1={y}
+                y2={y}
+                className="stroke-muted"
+                strokeWidth={1.1}
+                strokeDasharray={item.kind === "call" ? "5 4" : undefined}
+                markerEnd={`url(#${arrow})`}
+              />
+            ) : (
+              <rect
+                x={x}
+                y={y - 7}
+                width={28}
+                height={14}
+                rx={3}
+                className={
+                  item.kind === "core"
+                    ? "fill-accent-soft stroke-accent"
+                    : item.kind === "external"
+                      ? "fill-bg stroke-muted"
+                      : "fill-surface stroke-border"
+                }
+                strokeWidth={1.2}
+                strokeDasharray={item.kind === "external" ? "5 4" : undefined}
+              />
+            )}
+            <text x={x + 38} y={y + 5} fontSize={13.5} className="fill-muted">
+              {item.label}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
   );
 }

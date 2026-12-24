@@ -45,13 +45,13 @@ export const ui = {
   workUses: { th: "ใช้ทำอะไรบ้าง", en: "What I use it for" },
   workHow: { th: "การทำงาน", en: "How it works" },
   workNotes: { th: "รายละเอียด", en: "Details" },
-  workResult: { th: "ผลที่ได้", en: "Results" },
   workShots: { th: "ภาพหน้าจอ", en: "Screenshots" },
   workGraph: { th: "คลังความรู้", en: "Knowledge base" },
   workNext: { th: "ระบบถัดไป", en: "Next" },
   factStack: { th: "เทคโนโลยี", en: "Technology" },
   replay: { th: "เล่นลำดับการทำงานอีกครั้ง", en: "Replay the sequence" },
   openImage: { th: "เปิดภาพขนาดเต็ม", en: "Open full size" },
+  resumeAll: { th: "ดูประสบการณ์ฉบับเต็ม", en: "See full experience" },
   aiAll: { th: "ดูวิธีทำงานกับ AI ทั้งหมด", en: "See how I work with AI" },
   education: { th: "การศึกษา", en: "Education" },
   // เป็นคอร์สและ badge ที่เรียนเพื่อประเมินว่าเอามาใช้กับงานได้ไหม ไม่ใช่ certification ที่สอบ — ห้ามเรียกว่าใบรับรอง
@@ -68,7 +68,6 @@ export const ui = {
   },
   verifyAt: { th: "ตรวจสอบได้ที่", en: "Verify at" },
   languages: { th: "ภาษา", en: "Languages" },
-  scrollHint: { th: "เลื่อนแนวนอนเพื่อดูภาพทั้งหมด", en: "Scroll horizontally to view the full diagram." },
   contactLead: {
     th: "ติดต่อทางอีเมลหรือ LinkedIn ได้เลย",
     en: "Email or LinkedIn is the best way to reach me.",

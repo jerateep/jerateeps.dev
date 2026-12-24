@@ -884,7 +884,7 @@ export const systems: System[] = [
     ],
     shots: [
       { file: "site-home.webp", width: 1440, height: 900, caption: { th: "หน้าแรก", en: "Home page" } },
-      { file: "site-services.webp", width: 1440, height: 900, caption: { th: "ส่วนทางเข้าเนื้อหาหลักของหน้าแรก", en: "Main content links further down the home page" } },
+      { file: "site-sections.webp", width: 1440, height: 872, caption: { th: "ส่วนทางเข้าเนื้อหาหลักของหน้าแรก", en: "Main content links further down the home page" } },
     ],
     diagram: {
       nodes: [

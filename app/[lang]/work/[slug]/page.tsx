@@ -51,6 +51,7 @@ export default async function WorkDetail({ params }: PageProps<"/[lang]/work/[sl
   const group = workGroups.find((g) => g.items.some((item) => item.slug === slug));
   const project = profile.projects.find((p) => p.slug === workItems[index]?.project);
   const pipeline = profile.projects.find((p) => p.slug === system.pipelineOf)?.diagram;
+  const details = system.notes ?? project?.impact;
   const next = workItems[(index + 1) % workItems.length];
 
   return (
@@ -92,29 +93,9 @@ export default async function WorkDetail({ params }: PageProps<"/[lang]/work/[sl
           <DiagramPlay label={ui.replay[lang]}>
             {system.diagram && <FlowDiagram flow={system.diagram} lang={lang} title={`${system.name} diagram`} />}
             {pipeline && (
-              <PipelineDiagram t={pipeline} lang={lang} caption={ui.workHow[lang]} scrollHint={ui.scrollHint[lang]} className="" />
+              <PipelineDiagram t={pipeline} lang={lang} title={`${system.name} diagram`} />
             )}
           </DiagramPlay>
-        </Block>
-      )}
-
-      {system.notes && (
-        <Block title={ui.workNotes[lang]}>
-          <ul className="max-w-[68ch] list-disc space-y-2 pl-5 text-muted">
-            {system.notes.map((note) => (
-              <li key={note.en}>{note[lang]}</li>
-            ))}
-          </ul>
-        </Block>
-      )}
-
-      {project && (
-        <Block title={ui.workResult[lang]}>
-          <ul className="max-w-[68ch] list-disc space-y-2 pl-5 text-muted">
-            {project.impact.map((item) => (
-              <li key={item.en}>{item[lang]}</li>
-            ))}
-          </ul>
         </Block>
       )}
 
@@ -137,13 +118,24 @@ export default async function WorkDetail({ params }: PageProps<"/[lang]/work/[sl
                     height={shot.height}
                     sizes={(system.shots?.length ?? 0) > 1 && !shot.wide ? "(min-width: 1024px) 476px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 976px, 100vw"}
                     alt={`${system.name}: ${shot.caption[lang]}`}
-                    className="h-auto w-full"
+                    // ภาพแนวตั้งครอปให้สูงเท่ากันในแถว กดดูภาพเต็มได้
+                    className={`w-full ${(system.shots?.length ?? 0) > 1 && shot.height > shot.width ? "aspect-[4/3] object-cover object-top" : "h-auto"}`}
                   />
                 </a>
                 <figcaption className="mt-2 text-sm text-muted">{shot.caption[lang]}</figcaption>
               </figure>
             ))}
           </div>
+        </Block>
+      )}
+
+      {details && (
+        <Block title={ui.workNotes[lang]}>
+          <ul className="max-w-[68ch] list-disc space-y-2 pl-5 text-muted">
+            {details.map((item) => (
+              <li key={item.en}>{item[lang]}</li>
+            ))}
+          </ul>
         </Block>
       )}
 
