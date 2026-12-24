@@ -5,6 +5,7 @@ import Link from "next/link";
 import "../globals.css";
 import { locales, profile, type Locale } from "@/content/profile";
 import { ui } from "@/content/ui";
+import { LangSwitch } from "@/components/LangSwitch";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -91,42 +92,28 @@ export default async function RootLayout({
         </a>
 
         <header className="print:hidden sticky top-0 z-40 border-b border-border/70 bg-bg/80 backdrop-blur">
-          <nav className="mx-auto flex max-w-3xl items-center gap-6 px-6 py-4 text-sm">
-            <Link
-              href={`/${lang}`}
-              className="shrink-0 font-mono text-xs text-accent sm:text-sm"
-            >
+          <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3 text-sm sm:flex-nowrap sm:gap-x-6">
+            <Link href={`/${lang}`} className="mr-auto shrink-0 font-mono text-accent">
               jerateeps.dev
             </Link>
-            {/* จอแคบเลื่อนแถวเมนูแทนการซ่อน — หน้ายาวหลายพัน px ถ้าไม่มีทางกระโดดคือต้องสกรอลล์ทั้งหน้า */}
-            <ul className="-mx-1 flex flex-1 items-center gap-4 overflow-x-auto px-1 text-muted [mask-image:linear-gradient(to_right,#000_calc(100%-20px),transparent)] [scrollbar-width:none] sm:ml-auto sm:flex-none sm:gap-5 sm:overflow-visible sm:[mask-image:none]">
-              {(
-                ["about", "experience", "projects", "ai", "contact"] as const
-              ).map(
-                (key) => (
-                  <li key={key}>
-                    <a href={`/${lang}#${key}`} className="whitespace-nowrap transition-colors hover:text-fg">
-                      {ui.nav[key][lang]}
-                    </a>
-                  </li>
-                ),
-              )}
-              <li>
-                <Link href={`/${lang}/work`} className="whitespace-nowrap transition-colors hover:text-fg">
-                  {ui.nav.gallery[lang]}
-                </Link>
-              </li>
+            {/* จอแคบเมนูลงบรรทัดที่สอง เห็นครบทุกข้อโดยไม่ต้องเลื่อน */}
+            <ul className="order-last flex w-full gap-5 text-muted sm:order-none sm:w-auto">
+              {[
+                ["work", `/${lang}/work`],
+                ["experience", `/${lang}#experience`],
+                ["ai", `/${lang}#ai`],
+                ["contact", `/${lang}#contact`],
+              ].map(([key, href]) => (
+                <li key={key}>
+                  <Link href={href} className="whitespace-nowrap transition-colors hover:text-fg">
+                    {ui.nav[key as keyof typeof ui.nav][lang]}
+                  </Link>
+                </li>
+              ))}
             </ul>
-            {/* <a> ไม่ใช่ <Link>: [lang] คือ root layout — client navigation ต้อง re-render <html>/<head> ทั้งก้อน
-                (script ใน head ไม่รันซ้ำ + scroll-smooth เลื่อนค้าง) ทำให้ดูเหมือนกดไม่ติด; หน้าเป็น static โหลดเต็มหน้าก็เร็ว */}
-            <a
-              href={`/${other}`}
-              hrefLang={other}
-              aria-label={ui.switchLangLabel[lang]}
-              className="shrink-0 rounded-full border border-border px-3 py-1 text-muted transition-colors hover:border-accent hover:text-accent"
-            >
+            <LangSwitch to={other} label={ui.switchLangLabel[lang]}>
               {ui.switchLang[lang]}
-            </a>
+            </LangSwitch>
             <ThemeToggle toDark={ui.themeToDark[lang]} toLight={ui.themeToLight[lang]} />
           </nav>
         </header>
@@ -134,7 +121,7 @@ export default async function RootLayout({
         {children}
 
         <footer className="print:hidden mt-auto border-t border-border/70">
-          <div className="mx-auto max-w-3xl px-6 py-8 text-sm text-muted">
+          <div className="mx-auto max-w-5xl px-6 py-8 text-sm text-muted">
             <p>
               © {new Date().getFullYear()} {profile.name[lang]}.{" "}
               {ui.builtWith[lang]}

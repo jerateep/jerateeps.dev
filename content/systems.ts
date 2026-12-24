@@ -25,6 +25,8 @@ export type System = {
   /** เทคโนโลยีที่ใช้จริงในระบบ — ตรวจกับโค้ดหรือ flow ก่อนใส่ */
   stack: string[];
   notes?: L[];
+  /** ตาราง "ใช้ทำอะไรบ้าง" */
+  uses?: { name: L; text: L }[];
   /** ไฟล์ใน public/work ; wide = กินเต็มแถว */
   shots?: { file: string; width: number; height: number; caption: L; wide?: boolean }[];
   diagram?: Flow;
@@ -104,6 +106,18 @@ export const systems: System[] = [
       en: "How I work with Claude Code day to day. Knowledge about each system lives in Obsidian, and repeated work is written as skills. Hooks hand over that knowledge at the start, check the work before commit and push, and prompt for new findings to be written back.",
     },
     stack: ["Claude Code", "Obsidian", "Hooks", "Skills", "Subagents", "MCP", "Python", "PowerShell", "Ollama", "Git"],
+    uses: [
+      { name: { th: "หา bug", en: "Finding bugs" }, text: { th: "ไล่จากอาการไปหาต้นเหตุผ่านโค้ด log และฐานข้อมูล เช่น เว็บที่ใช้เวลากว่าหนึ่งนาทีกว่าจะเปิดติด หรือเลขอ้างอิงที่หายไปเพราะโค้ดลบแล้วสร้างแถวใหม่", en: "Tracing a symptom to its cause through code, logs and data, such as a web app that took over a minute to start, or reference numbers lost because code deleted and re-created rows" } },
+      { name: { th: "ServiceNow", en: "ServiceNow" }, text: { th: "ร่างเอกสาร change จากสิ่งที่แก้จริง แล้วเปิดเป็น draft ให้คนตรวจ", en: "Drafting change records from what was actually changed, then opening them for a person to review" } },
+      { name: { th: "อ่านระบบเก่า", en: "Reading legacy systems" }, text: { th: "ไล่โค้ดและฐานข้อมูลของระบบที่ไม่มีเอกสาร แล้วเขียนเป็นคู่มือส่งต่อ", en: "Working through the code and database of undocumented systems and writing handover manuals" } },
+      { name: { th: "พัฒนาและย้ายระบบ", en: "Building and migrating" }, text: { th: "วางแผน เขียนโค้ด และ build ให้ผ่าน เช่น Crisis Response กับ Key Initiative Update ที่เปลี่ยนจาก Power Apps มาเป็นเว็บ", en: "Planning, writing code and getting the build to pass, as with Crisis Response and Key Initiative Update, which moved from Power Apps to the web" } },
+      { name: { th: "ทดสอบและ review", en: "Testing and review" }, text: { th: "เปิด browser ไล่หน้าจอจริงพร้อมเก็บภาพ และตรวจความปลอดภัยของโค้ดก่อน push", en: "Walking through real screens in a browser with screenshots, and reviewing code security before a push" } },
+      { name: { th: "ฐานข้อมูล", en: "Databases" }, text: { th: "หาว่าข้อมูลผิดที่ขั้นไหน ไล่สายอนุมัติของเอกสาร และเขียนสคริปต์แก้ข้อมูลให้คนตรวจก่อนรัน", en: "Finding where data went wrong, following a document's approval line and writing repair scripts for a person to check before running" } },
+      { name: { th: "SAP", en: "SAP" }, text: { th: "ตรวจไฟล์ก่อนโหลดเข้า LSMW หาสาเหตุเมื่อ post เอกสารไม่ผ่าน และแปลงเอกสารที่พิมพ์จาก SAP เป็นข้อมูล", en: "Checking files before an LSMW load, finding why a document will not post, and turning SAP print output into data" } },
+      { name: { th: "Power Automate", en: "Power Automate" }, text: { th: "เปิดดู flow และผลการรันผ่าน MCP หาจุดที่พัง แล้วแก้ action", en: "Reading flows and run results over MCP, finding the step that failed and correcting it" } },
+      { name: { th: "เว็บบริษัท", en: "Company website" }, text: { th: "ย้ายเนื้อหา แก้หน้าเว็บ และตรวจ SEO บน Webflow ผ่าน MCP", en: "Moving content, editing pages and checking SEO on Webflow over MCP" } },
+      { name: { th: "เอกสารและสรุปงาน", en: "Documents and summaries" }, text: { th: "ทำสไลด์ คู่มือ และ diagram รวมถึงสรุปงานรายสัปดาห์จาก commit", en: "Preparing slides, manuals and diagrams, and summarising the week from commits" } },
+    ],
     notes: [
       { th: "เริ่มงาน: hook รันสคริปต์ Python อ่านคลังใน Obsidian แล้วส่งรายชื่อโน้ตของระบบนั้น กติกาที่เคยตกลงไว้ และงานที่ค้างจากรอบก่อนให้ Claude", en: "Starting: a hook runs a Python script over the Obsidian vault and gives Claude the notes for that system, the rules agreed earlier and anything left unfinished last time." },
       { th: "ความรู้: โน้ตแยกโฟลเดอร์ตามระบบ เก็บเหตุผลของการออกแบบ ปัญหาที่เคยเจอ และเรื่องที่โค้ดกับ git ไม่ได้บอก", en: "Knowledge: notes sit in one folder per system and keep design reasons, past problems and whatever the code and git history do not show." },
@@ -136,6 +150,38 @@ export const systems: System[] = [
         { from: [2, 1], to: [1, 1], label: same("READ") },
         { from: [0, 1], to: [1, 1], label: same("LIST") },
         { from: [1, 1], to: [1, 0], label: same("CONTEXT") },
+      ],
+    },
+  },
+  {
+    slug: "servicenow-change",
+    name: "ServiceNow Change",
+    summary: {
+      th: "ให้ AI ร่างเอกสาร change จากโค้ดที่แก้จริง แล้วเปิดเป็น draft ใน ServiceNow ผ่าน API กลาง คนเป็นผู้ตรวจและส่งเองทุกฉบับ",
+      en: "AI drafts a change record from the code that was actually changed and opens it in ServiceNow through a shared API. A person reviews and submits every one.",
+    },
+    stack: ["Claude Code", "Skills", "ServiceNow API", ".NET 8", "Docker", "GitLab CI"],
+    notes: [
+      { th: "Skill อ่าน git diff แล้วเขียนรายการไฟล์ สคริปต์ฐานข้อมูล แผนขึ้นระบบ แผนถอยกลับ และแผนทดสอบ", en: "A skill reads the git diff and writes the file list, database scripts, and the implementation, backout and test plans." },
+      { th: "ก่อนเปิดเอกสารจะไล่ checklist ถ้าข้อมูลยังไม่ครบจะหยุดถามแทนการเดา", en: "It goes through a checklist first, and stops to ask when something is missing instead of guessing." },
+      { th: "API กลางเก็บบัญชี ServiceNow ไว้ฝั่ง server ผู้ใช้แต่ละคนมี key ของตัวเอง จึงแชร์ skill ให้ทีมได้โดยไม่ต้องแจกรหัสผ่าน", en: "The shared API keeps the ServiceNow account on the server and each person has their own key, so the skill can be shared without handing out a password." },
+      { th: "ค้น change เดิม แก้ draft และแนบผลทดสอบได้จากที่เดียวกัน", en: "The same place can search earlier changes, edit a draft and attach test results." },
+    ],
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "CODE", title: same("Git diff"), sub: { th: "สิ่งที่แก้จริง", en: "what changed" } },
+        { at: [1, 0], tag: "AI", title: same("Claude Code"), sub: { th: "ร่างตาม skill", en: "follows a skill" }, kind: "core" },
+        { at: [2, 0], tag: "API", title: { th: "API กลาง", en: "Shared API" }, sub: same(".NET 8"), icon: "dotnet" },
+        { at: [3, 0], tag: "ITSM", title: same("ServiceNow"), sub: { th: "change แบบ draft", en: "draft change" }, kind: "external" },
+        { at: [1, 1], tag: "CHECK", title: same("Checklist"), sub: { th: "ข้อมูลครบหรือยัง", en: "anything missing" } },
+        { at: [3, 1], tag: "PERSON", title: { th: "คนตรวจ", en: "Reviewer" }, sub: { th: "แก้และส่งเอง", en: "edits, submits" } },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("READ") },
+        { from: [1, 1], to: [1, 0], label: same("CONFIRM") },
+        { from: [1, 0], to: [2, 0], label: same("DRAFT") },
+        { from: [2, 0], to: [3, 0], label: same("CREATE") },
+        { from: [3, 0], to: [3, 1], label: same("REVIEW") },
       ],
     },
   },

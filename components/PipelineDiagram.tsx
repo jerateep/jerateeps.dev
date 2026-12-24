@@ -31,8 +31,8 @@ const VIEW_H = 352;
 const LABEL_PX = 12.5;
 const GAP = 8; // ระยะห่างป้ายจากเส้น
 
-export const cx = (c: number) => COL[c] + W / 2;
-export const cy = (r: number) => ROW[r] + H / 2;
+const cx = (c: number) => COL[c] + W / 2;
+const cy = (r: number) => ROW[r] + H / 2;
 
 /** ประมาณความกว้างป้าย — สระบน/ล่างของไทยไม่กินที่ */
 function labelWidth(text: string) {
@@ -66,24 +66,22 @@ export type Icon =
 const ICON = 24;
 
 export function Node({
-  c,
-  r,
+  x,
+  y,
   tag,
   title,
   sub,
   kind = "step",
   icon,
 }: {
-  c: number;
-  r: number;
+  x: number;
+  y: number;
   tag: string;
   title: string;
   sub: string;
   kind?: Kind;
   icon?: Icon;
 }) {
-  const x = COL[c];
-  const y = ROW[r];
   const box =
     kind === "core"
       ? "fill-accent-soft stroke-accent"
@@ -168,12 +166,20 @@ export function Edge({
   label,
   accent,
   dashed,
+  arrow = "pd-arrow",
+  delay = 0,
+  duration = 0.5,
 }: {
   from: [number, number];
   to: [number, number];
   label?: string;
   accent?: boolean;
   dashed?: boolean;
+  /** id ของหัวลูกศร — SVG ที่ถูกซ่อนให้ยืมหัวลูกศรไม่ได้ แต่ละแผนภาพจึงใช้ของตัวเอง */
+  arrow?: string;
+  /** จังหวะของจุดวิ่ง (วินาที) */
+  delay?: number;
+  duration?: number;
 }) {
   const horizontal = from[1] === to[1];
   const mx = (from[0] + to[0]) / 2;
@@ -188,7 +194,16 @@ export function Edge({
         className={accent ? "stroke-accent" : "stroke-muted"}
         strokeWidth={accent ? 1.6 : 1.1}
         strokeDasharray={dashed ? "5 4" : undefined}
-        markerEnd={accent ? "url(#pd-arrow-accent)" : "url(#pd-arrow)"}
+        markerEnd={accent ? "url(#pd-arrow-accent)" : `url(#${arrow})`}
+      />
+      <line
+        x1={from[0]}
+        y1={from[1]}
+        x2={to[0]}
+        y2={to[1]}
+        pathLength={1}
+        className="flow-dot stroke-accent"
+        style={{ animationDelay: `${delay}s`, animationDuration: `${duration}s` }}
       />
       {!label ? null : horizontal ? (
         <Label x={mx} y={my} text={label} side="above" accent={accent} />
@@ -250,26 +265,26 @@ export function PipelineDiagram({
           </defs>
 
           {/* เส้นก่อน — แถวบนไหลขวา แถวล่างไหลซ้าย */}
-          <Edge from={[right(0), cy(0)]} to={[left(1), cy(0)]} label={s("eSubmit")} />
-          <Edge from={[right(1), cy(0)]} to={[left(2), cy(0)]} label={s("eEnqueue")} />
-          <Edge from={[right(2), cy(0)]} to={[left(3), cy(0)]} label={s("eTrigger")} />
-          <Edge from={[right(3), cy(0)]} to={[left(4), cy(0)]} label={s("ePull")} dashed />
-          <Edge from={[cx(3), ROW[0] + H]} to={[cx(3), ROW[1]]} label={s("eHandoff")} />
-          <Edge from={[left(3), cy(1)]} to={[right(2), cy(1)]} label={s("eParse")} accent />
-          <Edge from={[left(2), cy(1)]} to={[right(1), cy(1)]} label={s("eLoad")} />
-          <Edge from={[left(1), cy(1)]} to={[right(0), cy(1)]} label={s("eUpload")} dashed />
-          <Edge from={[cx(1), ROW[1]]} to={[cx(1), ROW[0] + H]} label={s("ePreview")} />
+          <Edge delay={0.0} from={[right(0), cy(0)]} to={[left(1), cy(0)]} label={s("eSubmit")} />
+          <Edge delay={0.5} from={[right(1), cy(0)]} to={[left(2), cy(0)]} label={s("eEnqueue")} />
+          <Edge delay={1.0} from={[right(2), cy(0)]} to={[left(3), cy(0)]} label={s("eTrigger")} />
+          <Edge delay={1.5} from={[right(3), cy(0)]} to={[left(4), cy(0)]} label={s("ePull")} dashed />
+          <Edge delay={2.0} from={[cx(3), ROW[0] + H]} to={[cx(3), ROW[1]]} label={s("eHandoff")} />
+          <Edge delay={2.5} from={[left(3), cy(1)]} to={[right(2), cy(1)]} label={s("eParse")} accent />
+          <Edge delay={3.0} from={[left(2), cy(1)]} to={[right(1), cy(1)]} label={s("eLoad")} />
+          <Edge delay={3.5} from={[left(1), cy(1)]} to={[right(0), cy(1)]} label={s("eUpload")} dashed />
+          <Edge delay={4.0} from={[cx(1), ROW[1]]} to={[cx(1), ROW[0] + H]} label={s("ePreview")} />
 
           {/* กล่อง */}
-          <Node c={0} r={0} tag="USER" title={s("user")} sub={s("userSub")} />
-          <Node c={1} r={0} tag="WEB" title={s("portal")} sub={s("portalSub")} />
-          <Node c={2} r={0} tag="QUEUE" title={s("queue")} sub={s("queueSub")} icon="rabbitmq" />
-          <Node c={3} r={0} tag="RPA" title={s("robot")} sub={s("robotSub")} icon="power-automate" />
-          <Node c={4} r={0} tag="ERP" title={s("erp")} sub={s("erpSub")} kind="external" icon="sap" />
-          <Node c={3} r={1} tag="PARSE" title={s("parser")} sub={s("parserSub")} kind="core" icon="python" />
-          <Node c={2} r={1} tag="DB" title={s("store")} sub={s("storeSub")} kind="store" icon="sql-server" />
-          <Node c={1} r={1} tag="RENDER" title={s("render")} sub={s("renderSub")} />
-          <Node c={0} r={1} tag="EXT" title={s("partner")} sub={s("partnerSub")} kind="external" />
+          <Node x={COL[0]} y={ROW[0]} tag="USER" title={s("user")} sub={s("userSub")} />
+          <Node x={COL[1]} y={ROW[0]} tag="WEB" title={s("portal")} sub={s("portalSub")} />
+          <Node x={COL[2]} y={ROW[0]} tag="QUEUE" title={s("queue")} sub={s("queueSub")} icon="rabbitmq" />
+          <Node x={COL[3]} y={ROW[0]} tag="RPA" title={s("robot")} sub={s("robotSub")} icon="power-automate" />
+          <Node x={COL[4]} y={ROW[0]} tag="ERP" title={s("erp")} sub={s("erpSub")} kind="external" icon="sap" />
+          <Node x={COL[3]} y={ROW[1]} tag="PARSE" title={s("parser")} sub={s("parserSub")} kind="core" icon="python" />
+          <Node x={COL[2]} y={ROW[1]} tag="DB" title={s("store")} sub={s("storeSub")} kind="store" icon="sql-server" />
+          <Node x={COL[1]} y={ROW[1]} tag="RENDER" title={s("render")} sub={s("renderSub")} />
+          <Node x={COL[0]} y={ROW[1]} tag="EXT" title={s("partner")} sub={s("partnerSub")} kind="external" />
 
           {/* legend แถบล่าง ไม่ลอยในพื้นที่แผนภาพ */}
           <line x1={24} x2={VIEW_W - 24} y1={LEGEND_Y} y2={LEGEND_Y} className="stroke-border" strokeWidth={1} />

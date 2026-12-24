@@ -78,19 +78,6 @@ export type Group = {
   items: string[];
 };
 
-/** กลุ่มระบบที่เคยดูแล — โชว์ความกว้าง ไม่ลงรายละเอียด */
-export type DomainGroup = {
-  title: L;
-  items: L[];
-};
-
-/** วิธีทำงาน 1 อย่าง: ทำอะไร → ได้ผลอะไร */
-export type Practice = {
-  title: L;
-  body: L;
-  result: L;
-};
-
 export type Education = {
   school: L;
   degree: L;
@@ -834,46 +821,6 @@ export const profile = {
     },
   ] satisfies Project[],
 
-  /** ความกว้างของงาน — ชื่อกลาง ๆ ทั้งหมด ไม่มีชื่อระบบภายใน */
-  domains: [
-    {
-      title: { th: "Back-office และอนุมัติ", en: "Back-office & approvals" },
-      items: [
-        { th: "ระบบขออนุมัติงบประมาณ ทั้งแบบมีงบ ไม่มีงบ และการโอนงบ", en: "Funding requests (budgeted, non-budgeted, transfers)" },
-        { th: "ระบบเบิกค่าใช้จ่ายและเงินยืมทดรองของพนักงาน", en: "Employee expenses and cash advances" },
-        { th: "การวิเคราะห์อายุลูกหนี้และสถานะความเสี่ยงของลูกหนี้", en: "Receivable ageing and risk-status analysis" },
-        { th: "Approval portal กลางที่ทุกระบบ integrate เข้ามา", en: "Central approval portal integrated with every system" },
-      ],
-    },
-    {
-      title: { th: "ปฏิบัติการและ supply chain", en: "Operations & supply chain" },
-      items: [
-        { th: "ระบบจัดการทรัพย์สิน ครอบคลุมการย้าย โอน ยืม และคืน", en: "Asset management: movement, transfer, borrow, return" },
-        { th: "ระบบงานขนส่งและ job costing ของ forwarder", en: "Logistics jobs and forwarder job costing" },
-        { th: "ระบบจัดสรร capacity ดาวเทียมและคำขอใช้บริการ", en: "Satellite capacity allocation and service requests" },
-        { th: "ระบบบริหารความเสี่ยงองค์กร", en: "Enterprise risk management" },
-      ],
-    },
-    {
-      title: { th: "แพลตฟอร์มกลาง", en: "Shared platforms" },
-      items: [
-        { th: "ระบบ single sign-on และการมอบอำนาจอนุมัติ", en: "Single sign-on and approval delegation" },
-        { th: "ระบบ menu permission และ audit ตามมาตรฐาน ISO", en: "Menu permissions and ISO-aligned audit" },
-        { th: "Mail queue กลางพร้อม delivery tracking", en: "Central mail queue with delivery tracking" },
-        { th: "Middleware จองปฏิทินและจัดการ mailbox บน Microsoft 365", en: "Calendar booking and mailbox management middleware on Microsoft 365" },
-      ],
-    },
-    {
-      title: { th: "เว็บและ low-code", en: "Web & low-code" },
-      items: [
-        { th: "เว็บไซต์องค์กรสองภาษาบนแพลตฟอร์ม Webflow", en: "Bilingual corporate website on Webflow" },
-        { th: "ระบบอินทราเน็ตพนักงานบน Dataverse และ Power Pages", en: "Employee intranet on Dataverse + Power Pages" },
-        { th: "แอปพลิเคชันจัดการข้อมูลบน SharePoint ผ่าน Microsoft Graph", en: "SharePoint data-management applications via Microsoft Graph" },
-        { th: "Cloud flow ที่ integrate form ฐานข้อมูล และระบบอีเมล", en: "Cloud flows integrating forms, databases and mail" },
-      ],
-    },
-  ] satisfies DomainGroup[],
-
   education: [
     {
       school: {
@@ -944,97 +891,6 @@ export const profile = {
       },
     },
   ],
-
-  /**
-   * AI ในกระบวนการทำงานจริง — เล่าเป็น "ทำอะไร → ได้ผลอะไร"
-   * เขียนเฉพาะสิ่งที่ใช้อยู่จริงและอธิบายได้ตอนสัมภาษณ์ ไม่ใส่คำสวยที่พิสูจน์ไม่ได้
-   */
-  aiPractice: [
-    {
-      title: {
-        th: "Knowledge base และ playbook รายระบบ",
-        en: "A knowledge base and per-system playbooks",
-      },
-      body: {
-        th: "สิ่งที่ git history ไม่ได้บอก เช่น เหตุผลของการออกแบบ ข้อควรระวัง และข้อเท็จจริงเรื่องฐานข้อมูลและการ deploy จะบันทึกแยกตามระบบลง knowledge base กลาง และทำเป็น playbook ที่เครื่องมือ AI โหลดเองเมื่อเข้าหัวข้อนั้น เช่น webservice contract, โครงสร้าง permission และเงื่อนไขของ approval workflow",
-        en: "Design rationale, pitfalls, and database and deployment facts that version history doesn't record go into per-system notes in a central knowledge base. Playbooks the AI tooling loads when a topic comes up cover webservice contracts, permission structures and approval-flow rules.",
-      },
-      result: {
-        th: "คำถามว่าระบบทำงานอย่างไรตอบได้ในระดับนาทีแทนครึ่งวัน และคำตอบอ้างอิง behavior จริงของระบบ ไม่ใช่ pattern ทั่วไปที่ฟังดูถูกแต่ผิดบริบท",
-        en: "Questions about how a system works take minutes instead of half a day, and answers rest on documented behaviour rather than plausible general patterns.",
-      },
-    },
-    {
-      title: {
-        th: "skill สำหรับงานที่ทำซ้ำ แชร์ให้ทีมใช้",
-        en: "Skills for repeatable work, shared with the team",
-      },
-      body: {
-        th: "เขียนงานที่ทำบ่อยและพลาดง่ายเป็น skill ให้ AI ทำตามขั้นตอนเดิมทุกครั้ง เช่น ตั้งชื่อ branch และ commit ตามมาตรฐาน deploy ขึ้น server ผ่าน FTP โดย backup ไฟล์เดิมก่อน, test หน้าเว็บผ่าน browser จริงพร้อมเก็บ evidence และ draft เอกสาร change ตัวที่ลองจนใช้ได้แล้วแชร์ให้คนในทีมใช้ต่อ",
-        en: "Frequent, error-prone work is written up as skills the AI follows the same way every time: branch and commit conventions, FTP deploys that back up the current files first, real-browser tests that capture evidence, and change-record drafting. The ones that prove themselves are shared with the team.",
-      },
-      result: {
-        th: "ขั้นตอนประจำทำเหมือนกันทุกครั้งไม่ว่าใครเป็นคนสั่ง และคนในทีมเริ่มงานเหล่านี้ได้โดยไม่ต้องจำขั้นตอนเอง",
-        en: "Routine steps run the same way whoever triggers them, and teammates can pick them up without memorising the procedure.",
-      },
-    },
-    {
-      title: {
-        th: "ใช้ hook เป็น gate แทนการอาศัยความจำ",
-        en: "Hooks as gates instead of memory",
-      },
-      body: {
-        th: "ย้ายกฎที่เคยต้องจำเองไปเป็น hook ที่ทำงาน ณ จุดที่เกี่ยวข้อง ได้แก่ security scan ตามเกณฑ์เดียวกับ quality gate ขององค์กรก่อน push, บันทึกความรู้ลง knowledge base ทุกครั้งที่ commit และเตือนให้หยุดถามก่อนเมื่องานแตะเงิน approval workflow หรือกำลังจะสรุป behavior ของระบบ legacy โดยยังไม่ได้อ่าน source code",
-        en: "Rules that used to rely on memory now run as hooks at the point they matter: a security scan against the organisation's quality-gate criteria before every push, knowledge captured at every commit, and a prompt to stop and ask when work touches money or approvals, or is about to assume legacy behaviour without reading the source.",
-      },
-      result: {
-        th: "จับ bug ได้ก่อนส่งมอบ แทนที่จะไปเจอตอน review หรือหลัง deploy",
-        en: "Defects are caught before delivery rather than at review or after deployment.",
-      },
-    },
-    {
-      title: {
-        th: "ต่อ AI เข้ากับแพลตฟอร์มผ่าน MCP",
-        en: "Connecting AI to the platforms over MCP",
-      },
-      body: {
-        th: "ต่อเครื่องมือ AI เข้ากับแพลตฟอร์มที่ใช้งานจริงผ่าน MCP ทั้ง Power Automate, Webflow, browser สำหรับ test และ Microsoft docs ทำให้ตรวจ flow แก้ content เว็บ และ test หน้าจอได้จากที่เดียว โดยคนยังเป็นผู้อนุมัติทุกการเปลี่ยนแปลง",
-        en: "The AI tooling is connected over MCP to the platforms in daily use (Power Automate, Webflow, a browser for testing, and Microsoft's documentation). Flows can be inspected, site content changed and screens tested from one place, and a person approves every change.",
-      },
-      result: {
-        th: "งานที่เคยต้องสลับเข้าหลายหน้าจอทำได้ในรอบเดียว และแก้ไขได้สะดวกขึ้นมาก",
-        en: "Work that meant hopping between several consoles now happens in one pass, and changes are far easier to make.",
-      },
-    },
-    {
-      title: {
-        th: "แบ่งงานระหว่างเครื่องมือกับผู้ตัดสินใจ",
-        en: "Tooling covers breadth, judgement stays human",
-      },
-      body: {
-        th: "มอบงานที่ใช้เวลามากแต่ไม่ต้องใช้วิจารณญาณ เช่น อ่านไฟล์จำนวนมาก เทียบ environment dev กับ production และ draft เอกสาร ให้เครื่องมือทำแบบ parallel ส่วน design decision และงานที่เกี่ยวข้องกับข้อมูลจริง จะตรวจสอบด้วยตนเองทุกครั้ง",
-        en: "Time-consuming work that needs little judgement, such as reviewing large numbers of files, comparing dev against production and drafting documentation, runs in parallel. I review design decisions and anything touching production data myself first.",
-      },
-      result: {
-        th: "งาน reverse-engineering ที่เดิมใช้เวลาหลายวัน เสร็จภายใน session เดียว โดยยังคงมีผู้รับผิดชอบผลลัพธ์",
-        en: "Reverse-engineering that previously took days is completed within a single working session, with a person remaining accountable for the result.",
-      },
-    },
-    {
-      title: {
-        th: "ต่อ AI เข้ากับระบบที่ใช้ทำงาน",
-        en: "Connecting AI to the systems I work in",
-      },
-      body: {
-        th: "ทุก release ขึ้น production ต้องเปิดเอกสาร change ในระบบ ITSM ทุกครั้ง ซึ่งเดิมเป็นงานเขียนซ้ำ ๆ จึงต่อ API ของระบบนั้นเข้ากับกระบวนการ แล้วให้ AI ประกอบเนื้อหาจากสิ่งที่แก้จริง ทั้งรายการไฟล์ database script, implementation plan, rollback plan และ test plan ก่อนเปิดเป็น draft รอคนตรวจ",
-        en: "Every production release needs a change record in the ITSM system, which was repetitive writing. The system API is now part of the process: AI drafts the record from the changes made (file list, database steps, implementation, backout and test plans) and opens it as a draft for a person to review.",
-      },
-      result: {
-        th: "เอกสาร change ตรงกับสิ่งที่แก้จริงเสมอ เพราะสร้างจาก diff ไม่ใช่จากความจำ และคนยังเป็นผู้ตรวจและกดส่งเองทุกฉบับ",
-        en: "The change record matches what changed because it is generated from the diff, not from memory. A person still reviews and submits every one.",
-      },
-    },
-  ] satisfies Practice[],
 
   /**
    * ทักษะแกนหลัก — หน้าเว็บจะเน้นให้เด่นกว่าตัวอื่น

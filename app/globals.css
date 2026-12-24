@@ -147,3 +147,30 @@ body {
     background: #fff;
   }
 }
+
+/* จุดวิ่งในแผนภาพ — เส้นประยาว 0 ปลายมนจะเห็นเป็นจุด แล้วเลื่อน offset ไปตามเส้น เล่นรอบเดียวเมื่อ DiagramPlay สั่ง */
+.flow-dot {
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 0 2;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-run] .flow-dot {
+    animation: flow-dot linear;
+  }
+}
+@keyframes flow-dot {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  99% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}

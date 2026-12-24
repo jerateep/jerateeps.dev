@@ -1,12 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { locales, profile, type Locale } from "@/content/profile";
+import { systems } from "@/content/systems";
 import { ui } from "@/content/ui";
-import { PipelineDiagram } from "@/components/PipelineDiagram";
-import { KnowledgeGraph } from "@/components/KnowledgeGraph";
+import { workItems } from "@/content/work";
 import { OrbitHero } from "@/components/OrbitHero";
-import { MiniFlow } from "@/components/MiniFlow";
-import { Tag } from "@/components/Tag";
 import learn from "@/content/learn.json";
 
 const isLocale = (value: string): value is Locale =>
@@ -22,11 +21,9 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-20 border-t border-border/70 py-14">
-      <h2 className="section-label mb-8 text-accent">
-        {title}
-      </h2>
-      {children}
+    <section id={id} className="scroll-mt-20 gap-8 border-t border-border/70 py-14 lg:grid lg:grid-cols-[12rem_1fr]">
+      <h2 className="mb-6 text-lg font-semibold">{title}</h2>
+      <div className="min-w-0">{children}</div>
     </section>
   );
 }
@@ -36,7 +33,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
 
   return (
-    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-3xl px-6">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-6">
       {/* Hero */}
       <section className="relative py-20 sm:py-28">
         {/* ของตกแต่ง อยู่ในกรอบ hero พอดี (ไม่ล้นใต้ navbar หรือเลยเส้นคั่น) ซ่อนบนจอแคบเพราะจะทับข้อความ */}
@@ -51,35 +48,71 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           {profile.tagline[lang]}
         </p>
         <p className="mt-6 text-sm text-muted">{profile.location[lang]}</p>
-        <a
-          href={profile.links.find((l) => l.href.startsWith("mailto:"))?.href}
-          className="mt-6 inline-block rounded-lg bg-accent px-4 py-2 text-sm text-bg transition-opacity hover:opacity-90"
-        >
-          {ui.contactCta[lang]}
-        </a>
-        <a
-          href={profile.links.find((l) => l.label === "LinkedIn")?.href}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="mt-6 ml-3 inline-block rounded-lg border border-border px-4 py-2 text-sm transition-colors hover:border-accent/50"
-        >
-          LinkedIn ↗
-        </a>
-        <a
-          href={`/${lang}/download`}
-          className="mt-6 ml-3 inline-block rounded-lg border border-border px-4 py-2 text-sm transition-colors hover:border-accent/50"
-        >
-          {ui.resumePdf[lang]} ↓
-        </a>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={profile.links.find((l) => l.href.startsWith("mailto:"))?.href}
+            className="inline-block rounded-lg bg-accent px-4 py-2 text-sm text-bg transition-opacity hover:opacity-90"
+          >
+            {ui.contactCta[lang]}
+          </a>
+          <a
+            href={profile.links.find((l) => l.label === "LinkedIn")?.href}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-block rounded-lg border border-border px-4 py-2 text-sm transition-colors hover:border-accent/50"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            href={`/${lang}/download`}
+            className="inline-block rounded-lg border border-border px-4 py-2 text-sm transition-colors hover:border-accent/50"
+          >
+            {ui.resumePdf[lang]} ↓
+          </a>
+        </div>
       </section>
 
       {/* About */}
       <Section id="about" title={ui.sections.about[lang]}>
-        <div className="space-y-4 text-muted">
+        <div className="max-w-[68ch] space-y-4 text-muted">
           {profile.about.map((paragraph, i) => (
             <p key={i}>{paragraph[lang]}</p>
           ))}
         </div>
+      </Section>
+
+      {/* ผลงาน — คัดมาบางส่วน ภาพขนาดเท่ากันทุกใบ รายการเต็มอยู่หน้า /work */}
+      <Section id="projects" title={ui.sections.projects[lang]}>
+        <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
+          {workItems
+            .filter((item) => item.home)
+            .map((item) => {
+              const system = systems.find((s) => s.slug === item.slug);
+              const shot = system?.shots?.find((s) => s.file === item.cover) ?? system?.shots?.[0];
+              return (
+                system &&
+                shot && (
+                  <li key={item.slug}>
+                    <Link href={`/${lang}/work/${item.slug}`} className="group block">
+                      <Image
+                        src={`/work/${shot.file}`}
+                        width={shot.width}
+                        height={shot.height}
+                        sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
+                        alt=""
+                        className="aspect-[16/10] w-full rounded-lg border border-border bg-surface object-cover object-top transition-colors group-hover:border-accent/60"
+                      />
+                      <h3 className="mt-3 font-medium group-hover:text-accent">{system.name}</h3>
+                      <p className="mt-0.5 text-sm text-muted">{item.line[lang]}</p>
+                    </Link>
+                  </li>
+                )
+              );
+            })}
+        </ul>
+        <Link href={`/${lang}/work`} className="mt-8 inline-block text-accent hover:underline">
+          {ui.workAll[lang]} →
+        </Link>
       </Section>
 
       {/* Experience */}
@@ -100,8 +133,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   <span className="font-mono text-xs">({prev.period[lang]})</span>
                 </p>
               ))}
-              <p className="mt-4 text-muted">{job.summary[lang]}</p>
-              <ul className="mt-4 space-y-2 text-muted">
+              <p className="mt-4 max-w-[68ch] text-muted">{job.summary[lang]}</p>
+              <ul className="mt-4 max-w-[68ch] space-y-2 text-muted">
                 {job.highlights.map((item, j) => (
                   <li key={j} className="flex gap-3">
                     <span aria-hidden className="mt-[0.62em] size-1 shrink-0 rounded-full bg-accent" />
@@ -109,161 +142,29 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   </li>
                 ))}
               </ul>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {job.stack.map((tech) => (
-                  <Tag key={tech}>{tech}</Tag>
-                ))}
-              </ul>
+              <p className="mt-4 text-sm text-muted">{job.stack.join(", ")}</p>
             </article>
-          ))}
-        </div>
-      </Section>
-
-      {/* Projects */}
-      <Section id="projects" title={ui.sections.projects[lang]}>
-        <p className="max-w-2xl text-muted">{ui.projectsLead[lang]}</p>
-        <Link
-          href={`/${lang}/work`}
-          className="mt-4 mb-8 inline-block rounded-lg border border-border px-4 py-2 text-sm transition-colors hover:border-accent/50"
-        >
-          {ui.galleryCta[lang]} →
-        </Link>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {profile.projects
-            .filter((project) => !project.compact)
-            .map((project) => (
-            <article
-              key={project.slug}
-              // min-w-0 จำเป็น: grid item ไม่ยอมหดต่ำกว่าความกว้างเนื้อหา
-              // ทำให้ svg ใน overflow-x-auto ดันทั้งหน้าให้เลื่อนแนวนอนแทน
-              className={`flex min-w-0 flex-col rounded-lg border border-border bg-surface p-5 transition-colors hover:border-accent/50 ${
-                // การ์ดที่มีแผนภาพกว้างกว่าคอลัมน์ปกติ โดยขยายทั้งใบพร้อมเส้นขอบ
-                // ถ้าให้เฉพาะแผนภาพทะลุออก มันจะยื่นเลยขอบการ์ดจนดูเหมือนหลุดกรอบ
-                // ความยาวบรรทัดข้างในคุมแยกด้วย max-w
-                project.featured
-                  ? "sm:col-span-2 lg:-mx-12 lg:px-12 xl:-mx-32 xl:px-32"
-                  : ""
-              }`}
-            >
-              <h3 className="font-medium">{project.name[lang]}</h3>
-              {/* badge รายการ์ดถูกถอดออก — ประกาศครั้งเดียวที่หัว section แทน
-                  เพราะ 8 ใน 9 ใบเป็นระบบภายใน ซ้ำทุกใบแล้วอ่านเหมือนกำแพงปิดบัง */}
-              <p className={`mt-3 text-sm text-muted ${project.featured ? "max-w-[68ch]" : ""}`}>
-                {project.summary[lang]}
-              </p>
-              {project.flow && <MiniFlow steps={project.flow} lang={lang} />}
-              {project.diagram && (
-                <PipelineDiagram
-                  t={project.diagram}
-                  lang={lang}
-                  caption={ui.diagramCaption[lang]}
-                  scrollHint={ui.scrollHint[lang]}
-                />
-              )}
-              <ul
-                className={`mt-4 space-y-1.5 text-sm text-muted ${
-                  project.featured ? "max-w-[68ch]" : ""
-                }`}
-              >
-                {project.impact.map((item, i) => (
-                  <li key={i} className="flex gap-2">
-                    <span aria-hidden className="text-accent">
-                      →
-                    </span>
-                    <span>{item[lang]}</span>
-                  </li>
-                ))}
-              </ul>
-              {/* mt-auto ดันป้ายลงก้นการ์ด ไม่ให้เหลือที่ว่างตายเมื่อ grid ยืดความสูงให้เท่ากัน */}
-              <ul className="mt-auto flex flex-wrap gap-2 pt-5">
-                {project.stack.map((tech) => (
-                  <Tag key={tech}>{tech}</Tag>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-
-        {/* ใบที่เหลือแสดงแบบย่อ — ชื่อ สรุปหนึ่งบรรทัด และ stack
-            การ์ดเต็มสิบสามใบทำให้ใบเด่นถูกกลบ และดันปุ่มติดต่อไปไกลจนไม่มีใครเลื่อนถึง */}
-        <p className="section-label mt-12 mb-4 text-muted">
-          {ui.moreProjects[lang]}
-        </p>
-        <ul className="divide-y divide-border border-y border-border">
-          {profile.projects
-            .filter((project) => project.compact)
-            .map((project) => (
-              <li key={project.slug} className="py-4">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="font-medium">{project.name[lang]}</h3>
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-accent hover:underline"
-                    >
-                      {new URL(project.link).hostname.replace(/^www\./, "")} ↗
-                    </a>
-                  )}
-                </div>
-                <p className="mt-1 max-w-[68ch] text-sm text-muted">
-                  {project.summary[lang]}
-                </p>
-                <p className="mt-1.5 font-mono text-xs text-muted">
-                  {project.stack.join(", ")}
-                </p>
-              </li>
-            ))}
-        </ul>
-      </Section>
-
-      {/* Coverage — ความกว้างของงาน */}
-      <Section id="domains" title={ui.sections.domains[lang]}>
-        <p className="text-muted">{ui.domainsLead[lang]}</p>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {profile.domains.map((domain, i) => (
-            <div key={i}>
-              <h3 className="mb-3 text-sm font-medium">{domain.title[lang]}</h3>
-              <ul className="space-y-1.5 text-sm text-muted">
-                {domain.items.map((item, j) => (
-                  <li key={j} className="flex gap-2">
-                    <span aria-hidden className="mt-[0.62em] size-1 shrink-0 rounded-full bg-muted/50" />
-                    <span>{item[lang]}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
           ))}
         </div>
       </Section>
 
       {/* AI ในกระบวนการทำงาน */}
       <Section id="ai" title={ui.sections.ai[lang]}>
-        <p className="max-w-2xl text-muted">{ui.aiLead[lang]}</p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {profile.aiPractice.map((item, i) => (
-            <article
-              key={i}
-              className="flex flex-col rounded-lg border border-border bg-surface p-5"
-            >
-              <h3 className="font-medium">{item.title[lang]}</h3>
-              <p className="mt-3 flex-1 text-sm text-muted">{item.body[lang]}</p>
-              <p className="mt-4 border-t border-border pt-4 text-sm">
-                <span className="font-mono text-xs tracking-wide text-accent uppercase">
-                  {ui.aiResultLabel[lang]}
-                </span>
-                <br />
-                <span className="text-muted">{item.result[lang]}</span>
-              </p>
-            </article>
-          ))}
-        </div>
-        {/* กราฟเป็นหลักฐานประกอบการ์ดแรก ไม่ใช่ใจความของ section — วางท้าย ให้การ์ดขึ้นก่อน */}
-        <KnowledgeGraph
-          caption={ui.graphCaption[lang]}
-          label={ui.graphLabel[lang]}
-        />
+        <p className="max-w-[68ch] text-muted">{ui.aiLead[lang]}</p>
+        <dl className="mt-6 divide-y divide-border/60 border-y border-border/60">
+          {systems
+            .find((s) => s.slug === "ai-development")
+            ?.uses?.slice(0, 6)
+            .map((use) => (
+              <div key={use.name.en} className="grid gap-x-6 gap-y-0.5 py-3.5 sm:grid-cols-[13rem_1fr]">
+                <dt className="font-medium">{use.name[lang]}</dt>
+                <dd className="text-muted">{use.text[lang]}</dd>
+              </div>
+            ))}
+        </dl>
+        <Link href={`/${lang}/work/ai-development`} className="mt-5 inline-block text-accent hover:underline">
+          {ui.aiAll[lang]} →
+        </Link>
       </Section>
 
       {/* Skills */}
@@ -275,11 +176,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 {group.title[lang]}
               </dt>
               <dd className="flex-1">
-                <ul className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <Tag key={item}>{item}</Tag>
-                  ))}
-                </ul>
+                <p className="text-muted">{group.items.join(", ")}</p>
               </dd>
             </div>
           ))}
