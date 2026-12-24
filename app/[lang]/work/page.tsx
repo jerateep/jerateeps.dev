@@ -70,7 +70,7 @@ export default async function Work({ params }: PageProps<"/[lang]/work">) {
               <div className={`mt-6 grid items-start gap-6 ${system.shots.length > 1 ? "sm:grid-cols-2" : ""}`}>
                 {system.shots.map((shot) => (
                   // max-w กันภาพเล็กถูกขยายจนแตก
-                  <figure key={shot.file} className="min-w-0" style={{ maxWidth: shot.width }}>
+                  <figure key={shot.file} className={`min-w-0 ${shot.wide ? "sm:col-span-2" : ""}`} style={{ maxWidth: shot.width }}>
                     <a
                       href={`/work/${shot.file}`}
                       target="_blank"
@@ -81,7 +81,7 @@ export default async function Work({ params }: PageProps<"/[lang]/work">) {
                         src={`/work/${shot.file}`}
                         width={shot.width}
                         height={shot.height}
-                        sizes={(system.shots?.length ?? 0) > 1 ? "(min-width: 1024px) 476px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 976px, 100vw"}
+                        sizes={(system.shots?.length ?? 0) > 1 && !shot.wide ? "(min-width: 1024px) 476px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 976px, 100vw"}
                         alt={`${system.name}: ${shot.caption[lang]}`}
                         className="h-auto w-full"
                       />

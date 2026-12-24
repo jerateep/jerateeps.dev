@@ -23,8 +23,8 @@ export type System = {
   /** เทคโนโลยีที่ใช้จริงในระบบ — ตรวจกับโค้ดหรือ flow ก่อนใส่ */
   stack: string[];
   notes?: L[];
-  /** ไฟล์ใน public/work */
-  shots?: { file: string; width: number; height: number; caption: L }[];
+  /** ไฟล์ใน public/work ; wide = กินเต็มแถว */
+  shots?: { file: string; width: number; height: number; caption: L; wide?: boolean }[];
   diagram?: Flow;
   /** ใช้แผนภาพ pipeline ของผลงานนี้ใน profile.ts แทน diagram */
   pipelineOf?: string;
@@ -33,6 +33,65 @@ export type System = {
 const same = (text: string): L => ({ th: text, en: text });
 
 export const systems: System[] = [
+  {
+    slug: "rpa",
+    name: "RPA Portal",
+    summary: {
+      th: "ระบบกลางสำหรับสั่งและติดตามงาน robot ผู้ใช้ส่งงานจากเว็บ ระบบเข้าคิวให้ robot ทำใน SAP แล้วนำเอกสารที่ได้กลับมาตรวจ แก้ไข และส่งอีเมลถึงลูกค้า",
+      en: "The central place to run and follow robot jobs. Staff submit work on the web, the portal queues it for a robot working in SAP, and the resulting documents come back to be checked, corrected and emailed to customers.",
+    },
+    stack: ["ASP.NET Core", "SQL Server", "Dapper", "RabbitMQ", "Hangfire", "Power Automate Desktop", "UiPath", "SAP GUI Scripting", "Python", "JasperReports", "Docker"],
+    notes: [
+      { th: "งานที่รันอยู่ในระบบ ได้แก่ ใบแจ้งหนี้ ใบลดหนี้ ใบเสร็จ หนังสือรับรองหักภาษี ณ ที่จ่าย อัตราแลกเปลี่ยน ราคาน้ำมัน และการพิมพ์เอกสารเบิกค่าใช้จ่าย", en: "Jobs include invoices, credit notes, receipts, withholding tax certificates, exchange rates, fuel prices and expense documents." },
+      { th: "Robot แต่ละเครื่องมีคิว RabbitMQ ของตัวเองและทำทีละงาน งานที่ล้มเหลวจะกลับเข้าคิว", en: "Each robot machine has its own RabbitMQ queue and takes one job at a time. A failed job goes back to the queue." },
+      { th: "งานตามเวลาใช้ Hangfire ส่วนงานที่คนสั่งใช้ฟอร์มที่กำหนดช่องกรอกได้จากค่าตั้ง โดยไม่ต้องเขียนหน้าใหม่", en: "Hangfire runs the scheduled jobs. Forms for submitted jobs are built from configuration, so a new job type needs no new page." },
+      { th: "ตัว robot เดิมใช้ UiPath แล้วย้ายมาเป็น Power Automate Desktop โดยผู้ใช้ยังสั่งงานจากเว็บเดิม", en: "The robots moved from UiPath to Power Automate Desktop while staff kept using the same portal." },
+    ],
+    shots: [
+      { file: "rpa-queue.webp", width: 1600, height: 1012, caption: { th: "คิวงานและสถานะของแต่ละ batch", en: "Job queue with the status of each batch" } },
+      { file: "rpa-create.webp", width: 1600, height: 748, caption: { th: "สั่งงานใหม่เป็นช่วงเลขเอกสาร ช่องกรอกมาจากค่าตั้งของงาน", en: "Submitting document ranges, with fields built from the job's configuration" } },
+      { file: "rpa-programs.webp", width: 1600, height: 870, caption: { th: "รายการงานทั้งหมด แยกงานตามเวลากับงานที่คนสั่ง", en: "All jobs, both scheduled and submitted by staff" } },
+      { file: "rpa-servers.webp", width: 1600, height: 515, caption: { th: "เครื่อง robot งานที่กำลังทำ และจำนวนคิว", en: "Robot machines, their current job and queue length" } },
+      { file: "rpa-email.webp", width: 1600, height: 1012, caption: { th: "เลือกเอกสารที่จะส่ง จัดกลุ่มตามลูกค้า", en: "Choosing documents to send, grouped by customer" } },
+      { file: "rpa-email-review.webp", width: 1600, height: 1012, caption: { th: "ตรวจอีเมลของลูกค้าแต่ละรายก่อนส่ง", en: "Reviewing each customer's email before it goes out" } },
+    ],
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "WEB", title: same("RPA Portal"), sub: same("ASP.NET Core"), kind: "core", icon: "dotnet" },
+        { at: [1, 0], tag: "QUEUE", title: same("RabbitMQ"), sub: { th: "คิวต่อ robot", en: "queue per robot" }, icon: "rabbitmq" },
+        { at: [2, 0], tag: "ROBOT", title: same("Robot"), sub: same("PA Desktop"), icon: "power-automate" },
+        { at: [3, 0], tag: "ERP", title: same("SAP"), sub: same("GUI Scripting"), kind: "external", icon: "sap" },
+        { at: [0, 1], tag: "MAIL", title: same("MailCenter"), sub: { th: "ส่งให้ลูกค้า", en: "to customers" } },
+        { at: [1, 1], tag: "TIMER", title: same("Hangfire"), sub: { th: "งานตามเวลา", en: "scheduled jobs" } },
+        { at: [2, 1], tag: "DOC", title: { th: "สร้างเอกสาร", en: "Documents" }, sub: same("Python, Jasper"), icon: "python" },
+        { at: [3, 1], tag: "DB", title: { th: "ข้อมูลเอกสาร", en: "Document data" }, sub: same("SQL Server"), kind: "store", icon: "sql-server" },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("SUBMIT") },
+        { from: [1, 0], to: [2, 0], label: same("ONE JOB") },
+        { from: [2, 0], to: [3, 0], label: same("RUN") },
+        { from: [1, 1], to: [1, 0], label: same("SCHEDULE") },
+        { from: [2, 0], to: [2, 1], label: same("TEXT") },
+        { from: [2, 1], to: [3, 1], label: same("STORE") },
+        { from: [0, 0], to: [0, 1], label: same("EMAIL") },
+      ],
+    },
+  },
+  {
+    slug: "sap-document",
+    name: "SAP Document",
+    summary: {
+      th: "Pipeline ออกใบแจ้งหนี้ ใบลดหนี้ และใบเสร็จจาก SAP อัตโนมัติ ตั้งแต่ robot ดึงข้อมูลจนถึงส่งเข้าระบบ billing ของคู่ค้า",
+      en: "Automated invoices, credit notes and receipts from SAP, from the robot that retrieves the data to delivery into partner billing systems.",
+    },
+    stack: ["Python", ".NET", "JasperReports", "RabbitMQ", "SQL Server", "Docker", "Power Automate Desktop", "SAP"],
+    shots: [
+      { file: "sapdoc-output.webp", width: 2200, height: 1040, wide: true, caption: { th: "ใบแจ้งหนี้ ใบลดหนี้ และใบเสร็จที่ render จาก template JasperReports ของระบบ ใช้บริษัทและยอดเงินสมมติ", en: "Invoice, credit note and receipt rendered from the system's JasperReports templates, with a made-up company and amounts" } },
+      { file: "sapdoc-list.webp", width: 1600, height: 819, caption: { th: "รายการเอกสารที่ดึงจาก SAP และสถานะไฟล์ PDF", en: "Documents retrieved from SAP and the state of each PDF" } },
+      { file: "sapdoc-edit.webp", width: 1600, height: 1699, caption: { th: "แก้ข้อมูลในเอกสาร แล้วดู PDF ก่อนบันทึก", en: "Correcting a document and previewing the PDF before saving" } },
+    ],
+    pipelineOf: "sap-doc-pipeline",
+  },
   {
     slug: "iam",
     name: "IAM",
@@ -126,16 +185,6 @@ export const systems: System[] = [
         { from: [2, 1], to: [3, 1], label: same("NOT PASSED") },
       ],
     },
-  },
-  {
-    slug: "sap-document",
-    name: "SAP Document",
-    summary: {
-      th: "Pipeline ออกใบแจ้งหนี้ ใบลดหนี้ และใบเสร็จจาก SAP อัตโนมัติ ตั้งแต่ robot ดึงข้อมูลจนถึงส่งเข้าระบบ billing ของคู่ค้า",
-      en: "Automated invoices, credit notes and receipts from SAP, from the robot that retrieves the data to delivery into partner billing systems.",
-    },
-    stack: ["Python", ".NET", "JasperReports", "RabbitMQ", "SQL Server", "Docker", "Power Automate Desktop", "SAP"],
-    pipelineOf: "sap-doc-pipeline",
   },
   {
     slug: "sap-lsmw",
@@ -544,7 +593,11 @@ export const systems: System[] = [
       th: "ระบบติดตามลูกหนี้รายเดือน ตั้งแต่นำเข้าข้อมูล แยกสถานะหนี้ จนถึงส่งเมลให้ฝ่ายขายและลูกค้า",
       en: "Monthly receivables follow-up, from import and classification to emails for sales and customers.",
     },
-    stack: [".NET Framework", "SQL Server"],
+    stack: ["ASP.NET Web Forms", "jQuery", "Bootstrap", "SQL Server", "MailCenter", "SAP"],
+    shots: [
+      { file: "arm-aging.webp", width: 1600, height: 1059, caption: { th: "รายงานอายุหนี้จากไฟล์ SAP จัดกลุ่มตามลูกค้า พร้อมสถานะการส่งเมล", en: "Aging report from an SAP file, grouped by customer with email status" } },
+      { file: "arm-mail.webp", width: 1600, height: 1059, caption: { th: "ตรวจเมลทวงหนี้ก่อนส่ง ตารางมาจาก invoice ที่เลือก", en: "Reviewing a reminder before sending, with the chosen invoices" } },
+    ],
     diagram: {
       nodes: [
         { at: [0, 0], tag: "ERP", title: same("SAP"), sub: { th: "ไฟล์ลูกหนี้", en: "receivables file" }, kind: "external", icon: "sap" },
@@ -621,8 +674,8 @@ export const systems: System[] = [
     slug: "mailcenter",
     name: "MailCenter",
     summary: {
-      th: "คิวอีเมลกลางที่ระบบอื่นฝากส่ง พร้อมหน้าติดตามสถานะ งานที่ทำคือเพิ่มช่องทางฝากส่งผ่าน HTTP และตัวส่งบน Power Automate",
-      en: "A shared email queue other systems send through, with a status page. My part was the HTTP intake and a Power Automate sender.",
+      th: "คิวอีเมลกลางที่ไม่มีหน้าเว็บให้ผู้ใช้ ระบบอื่น insert เมลลงคิว แล้ว batch คอยอ่านไปส่ง งานที่ทำคือเพิ่มช่องทางฝากส่งผ่าน HTTP และตัวส่งบน Power Automate",
+      en: "A shared email queue that runs in the background. Other systems insert mail into it, and a batch job reads the queue and sends. My part was the HTTP intake and a Power Automate sender.",
     },
     stack: ["SQL Server", "Power Automate", "On-premises data gateway", "AWS SES", "Outlook"],
     shots: [
@@ -630,21 +683,21 @@ export const systems: System[] = [
     ],
     diagram: {
       nodes: [
-        { at: [0, 0], tag: "APP", title: { th: "ระบบงาน", en: "Applications" }, sub: { th: "ฝากส่งเมล", en: "submit mail" } },
+        { at: [0, 0], tag: "APP", title: { th: "ระบบงาน", en: "Applications" }, sub: { th: "insert ลงคิว", en: "insert mail" } },
         { at: [1, 0], tag: "QUEUE", title: { th: "คิวเมล", en: "Mail queue" }, sub: same("SQL Server"), kind: "core", icon: "sql-server" },
-        { at: [2, 0], tag: "SEND", title: { th: "ตัวส่ง", en: "Sender" }, sub: { th: "ทำงานตามรอบ", en: "runs on schedule" } },
+        { at: [2, 0], tag: "BATCH", title: { th: "Batch ส่งเมล", en: "Send batch" }, sub: { th: "อ่านคิวตามรอบ", en: "reads on schedule" } },
         { at: [3, 0], tag: "USER", title: { th: "ผู้รับ", en: "Recipients" }, sub: { th: "เมล, ไฟล์แนบ", en: "mail, attachments" } },
         { at: [0, 1], tag: "APP", title: { th: "ระบบอื่น", en: "Other systems" }, sub: { th: "เรียกผ่าน HTTP", en: "over HTTP" } },
         { at: [1, 1], tag: "HTTP", title: same("HTTP flow"), sub: same("Power Automate"), icon: "power-automate" },
-        { at: [2, 1], tag: "WEB", title: { th: "ติดตามสถานะ", en: "Monitor" }, sub: { th: "ยกเลิกได้", en: "can cancel" } },
+        { at: [3, 1], tag: "BOUNCE", title: { th: "เมลตีกลับ", en: "Bounce flow" }, sub: same("Power Automate"), icon: "power-automate" },
       ],
       edges: [
-        { from: [0, 0], to: [1, 0], label: same("ENQUEUE") },
-        { from: [1, 0], to: [2, 0], label: same("PICK UP") },
+        { from: [0, 0], to: [1, 0], label: same("INSERT") },
+        { from: [1, 0], to: [2, 0], label: same("READ") },
         { from: [2, 0], to: [3, 0], label: same("SEND") },
         { from: [0, 1], to: [1, 1], label: same("CALL") },
-        { from: [1, 1], to: [1, 0], label: same("ENQUEUE") },
-        { from: [2, 0], to: [2, 1], label: same("STATUS") },
+        { from: [1, 1], to: [1, 0], label: same("INSERT") },
+        { from: [3, 0], to: [3, 1], label: same("BOUNCE"), dashed: true },
       ],
     },
   },

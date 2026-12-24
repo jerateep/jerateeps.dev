@@ -42,8 +42,8 @@ export const ui = {
   galleryCta: { th: "ดูภาพหน้าจอและ diagram", en: "See screenshots and diagrams" },
   galleryTitle: { th: "ภาพหน้าจอและ diagram ของระบบ", en: "Screenshots and diagrams" },
   galleryLead: {
-    th: "จัดกลุ่มตามระบบ ปิดโลโก้ ข้อมูลส่วนบุคคล และข้อมูลภายในแล้ว ภาพ IAM, Memo Online, SSO, Ethics Dashboard, Crisis Response และ Key Initiative เป็นหน้าจอจริงของระบบที่ใส่ข้อมูลสมมติ ภาพ flow มาจาก Power Automate ที่ใช้งานจริงหรือชุดพัฒนา ส่วน diagram เป็นภาพเชิง concept",
-    en: "Grouped by system. Logos, personal data and internal details are covered. The IAM, Memo Online, SSO, Ethics Dashboard, Crisis Response and Key Initiative shots show the real interface filled with made-up data. Flow shots come from live or development Power Automate environments, and the diagrams are conceptual.",
+    th: "จัดกลุ่มตามระบบ ปิดโลโก้ ข้อมูลส่วนบุคคล และข้อมูลภายในแล้ว ภาพ RPA Portal, SAP Document, IAM, Memo Online, SSO, Ethics Dashboard, Crisis Response, Key Initiative และ ARM เป็นหน้าจอจริงของระบบที่ใส่ข้อมูลสมมติ ภาพ flow มาจาก Power Automate ที่ใช้งานจริงหรือชุดพัฒนา ส่วน diagram เป็นภาพเชิง concept",
+    en: "Grouped by system. Logos, personal data and internal details are covered. The RPA Portal, SAP Document, IAM, Memo Online, SSO, Ethics Dashboard, Crisis Response, Key Initiative and ARM shots show the real interface filled with made-up data. Flow shots come from live or development Power Automate environments, and the diagrams are conceptual.",
   },
   galleryStack: { th: "เทคโนโลยีที่ใช้", en: "Built with" },
   galleryJump: { th: "ไปยังระบบ", en: "Jump to a system" },
