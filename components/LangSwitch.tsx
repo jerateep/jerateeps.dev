@@ -9,7 +9,9 @@ import type { Locale } from "@/content/profile";
  * (script ใน head ไม่รันซ้ำ + scroll-smooth เลื่อนค้าง) ทำให้ดูเหมือนกดไม่ติด; หน้าเป็น static โหลดเต็มหน้าก็เร็ว
  */
 export function LangSwitch({ to, label, children }: { to: Locale; label: string; children: string }) {
-  const rest = usePathname().split("/").slice(2).join("/");
+  const path = usePathname().split("/").slice(2).join("/");
+  // หน้า resume มีเฉพาะภาษาอังกฤษ จึงกลับไปหน้าแรกแทน
+  const rest = path === "resume" ? "" : path;
   return (
     <a
       href={rest ? `/${to}/${rest}` : `/${to}`}

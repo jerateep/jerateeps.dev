@@ -164,10 +164,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </article>
           ))}
         </div>
-        {/* resume มีเฉพาะภาษาอังกฤษ และใช้ <a> เพราะข้ามภาษา (ดู LangSwitch) */}
-        <a href="/en/resume" className="mt-6 inline-block text-accent hover:underline">
-          {ui.resumeAll[lang]} →
-        </a>
+        {/* resume มีเฉพาะภาษาอังกฤษ เปิดแท็บใหม่จึงโหลดเต็มหน้า ไม่ติดปัญหาข้ามภาษา (ดู LangSwitch) */}
+        <Link href="/en/resume" target="_blank" className="mt-6 inline-block text-accent hover:underline">
+          {ui.resumeAll[lang]} ↗
+        </Link>
       </Section>
 
       {/* Skills */}
