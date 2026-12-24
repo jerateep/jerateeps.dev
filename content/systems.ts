@@ -20,6 +20,9 @@ export type System = {
   slug: string;
   name: string;
   summary: L;
+  /** เทคโนโลยีที่ใช้จริงในระบบ — ตรวจกับโค้ดหรือ flow ก่อนใส่ */
+  stack: string[];
+  notes?: L[];
   /** ไฟล์ใน public/work */
   shots?: { file: string; width: number; height: number; caption: L }[];
   diagram?: Flow;
@@ -37,6 +40,7 @@ export const systems: System[] = [
       th: "ระบบกำหนดสิทธิ์เมนูของ back-office ให้สิทธิ์ผ่าน rule ตามโครงสร้างองค์กรแทนการ assign รายคน",
       en: "Menu permissions for the back-office systems, granted by org-structure rules instead of person by person.",
     },
+    stack: [".NET 8", "Dapper", "SQL Server", "Next.js", "HeroUI"],
     shots: [
       { file: "iam-matrix.webp", width: 1600, height: 1000, caption: { th: "Report matrix ของ rule และเมนู ใช้ตอน audit สิทธิ์", en: "Rule-by-menu matrix, used in access audits" } },
       { file: "iam-rule.webp", width: 1600, height: 1000, caption: { th: "แก้เงื่อนไขของ rule และ permission group ที่ได้รับ", en: "Editing a rule's conditions and the groups it grants" } },
@@ -66,6 +70,7 @@ export const systems: System[] = [
       th: "หน้า sign-in กลางของระบบ back-office ใช้บัญชี Microsoft Entra แล้วพาเข้าระบบปลายทางพร้อมสิทธิ์เมนูของแต่ละคน",
       en: "The shared sign-in for the back-office systems. It uses Microsoft Entra accounts and opens each system with that person's menu permissions.",
     },
+    stack: [".NET 6", "Entity Framework Core", "Microsoft Entra ID", "Microsoft Graph", "SOAP", "SQL Server"],
     shots: [
       { file: "sso-login.webp", width: 1600, height: 706, caption: { th: "หน้า sign-in ก่อนเข้าระบบปลายทาง", en: "Sign-in page shown before the target system opens" } },
       { file: "sso-home.webp", width: 1600, height: 706, caption: { th: "หน้ารวมระบบ รายการในภาพเป็นตัวอย่าง", en: "System launcher, with an example list" } },
@@ -95,8 +100,9 @@ export const systems: System[] = [
       th: "ระบบขออนุมัติงบประมาณ ตรวจงบคงเหลือตั้งแต่ตอนกรอก และสร้างสายอนุมัติให้อัตโนมัติ (ภาพจากเวอร์ชันที่เขียนใหม่ด้วย Next.js)",
       en: "Budget requests and approval. It checks the remaining budget as the form is filled in and builds the approval line automatically. Shots are from the Next.js rewrite.",
     },
+    stack: [".NET 10", "Dapper", "Next.js", "SQL Server"],
     shots: [
-      { file: "memo-check.webp", width: 1600, height: 1248, caption: { th: "ตรวจงบทีละบรรทัด และบอกทันทีว่าพอหรือขาดเท่าไร", en: "Each line is checked against the budget, showing any shortfall" } },
+      { file: "memo-check.webp", width: 1600, height: 1249, caption: { th: "ตรวจงบทีละบรรทัด และบอกทันทีว่าพอหรือขาดเท่าไร", en: "Each line is checked against the budget, showing any shortfall" } },
       { file: "memo-list.webp", width: 1600, height: 1000, caption: { th: "รายการ memo และสถานะ", en: "Memo list with status" } },
       { file: "memo-approval.webp", width: 1600, height: 476, caption: { th: "สายอนุมัติที่ระบบสร้างให้", en: "The generated approval line" } },
     ],
@@ -128,7 +134,45 @@ export const systems: System[] = [
       th: "Pipeline ออกใบแจ้งหนี้ ใบลดหนี้ และใบเสร็จจาก SAP อัตโนมัติ ตั้งแต่ robot ดึงข้อมูลจนถึงส่งเข้าระบบ billing ของคู่ค้า",
       en: "Automated invoices, credit notes and receipts from SAP, from the robot that retrieves the data to delivery into partner billing systems.",
     },
+    stack: ["Python", ".NET", "JasperReports", "RabbitMQ", "SQL Server", "Docker", "Power Automate Desktop", "SAP"],
     pipelineOf: "sap-doc-pipeline",
+  },
+  {
+    slug: "sap-lsmw",
+    name: "SAP Master Data (LSMW)",
+    summary: {
+      th: "สร้าง profit center และ cost center จำนวนมากใน SAP ผ่าน LSMW โดยใช้ Claude Code ช่วยตรวจไฟล์ โหลดข้อมูล และตรวจผล",
+      en: "Bulk creation of profit centers and cost centers in SAP through LSMW, with Claude Code helping to check files, load data and verify the result.",
+    },
+    stack: ["SAP", "LSMW", "SAP GUI Scripting", "Python", "VBScript", "Claude Code"],
+    notes: [
+      { th: "ให้ AI อ่านคู่มือเดิมและไล่ปัญหาจากการโหลดจริง จนพบเงื่อนไขที่คู่มือไม่ได้บอก เช่น วันที่ผิดรูปแบบถูกตัดทิ้งโดยไม่มี error", en: "AI read the existing manual and traced problems from real loads, which surfaced rules the manual left out, such as badly formatted dates being cut without an error." },
+      { th: "เก็บขั้นตอนที่ใช้ได้จริงไว้เป็นสคริปต์และ skill เพื่อให้รอบถัดไปทำตามลำดับเดิม", en: "The steps that worked were saved as scripts and a reusable skill, so the next batch follows the same order." },
+      { th: "ตรวจรูปแบบไฟล์และรหัสซ้ำก่อนโหลด แล้วเทียบทุกรายการใน SAP กับไฟล์หลังโหลด", en: "Files are checked for format and duplicates before loading, and every record in SAP is compared with the file afterwards." },
+      { th: "คนเป็นผู้ login ผู้ขอยืนยันผลในระบบทดสอบ และต้องอนุมัติก่อนโหลดเข้า production ทุกครั้ง", en: "A person signs in, the requester confirms the test result, and every production load needs approval." },
+    ],
+    shots: [
+      { file: "lsmw-check.webp", width: 1474, height: 532, caption: { th: "ผลตรวจไฟล์ก่อนโหลด ใช้ข้อมูลสมมติ", en: "File check before loading, run on made-up data" } },
+    ],
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "FILE", title: { th: "ไฟล์จากผู้ขอ", en: "Request file" }, sub: same("Excel") },
+        { at: [1, 0], tag: "AI", title: same("Claude Code"), sub: { th: "ตรวจ, สั่งสคริปต์", en: "checks, runs script" }, kind: "core" },
+        { at: [2, 0], tag: "TEST", title: { th: "SAP ทดสอบ", en: "SAP test" }, sub: same("LSMW"), kind: "external" },
+        { at: [3, 0], tag: "PROD", title: { th: "SAP ใช้งานจริง", en: "SAP production" }, sub: same("LSMW"), kind: "external" },
+        { at: [1, 1], tag: "SKILL", title: { th: "สคริปต์", en: "Scripts" }, sub: same("SAP GUI Scripting"), icon: "python" },
+        { at: [2, 1], tag: "USER", title: { th: "ผู้ขอ", en: "Requester" }, sub: { th: "ยืนยันผล", en: "confirms result" } },
+        { at: [3, 1], tag: "CHECK", title: { th: "เทียบกับไฟล์", en: "Compare" }, sub: { th: "ทุกรายการ", en: "every record" } },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("CHECK") },
+        { from: [1, 0], to: [2, 0], label: same("LOAD") },
+        { from: [2, 0], to: [3, 0], label: same("APPROVED") },
+        { from: [1, 1], to: [1, 0], label: same("USE") },
+        { from: [2, 0], to: [2, 1], label: same("REVIEW") },
+        { from: [3, 0], to: [3, 1], label: same("VERIFY") },
+      ],
+    },
   },
   {
     slug: "power-automate",
@@ -137,26 +181,56 @@ export const systems: System[] = [
       th: "ชุด cloud flow ที่เชื่อมระบบภายในเข้าด้วยกัน ทั้ง sync ข้อมูลตามรอบ รับคำขอจากระบบอื่น และแจ้งเตือนเมื่อทำงานไม่สำเร็จ",
       en: "Cloud flows that connect internal systems: scheduled syncs, requests from other systems, and alerts when a run fails.",
     },
+    stack: ["Power Automate", "On-premises data gateway", "Custom connector", "Desktop flow", "SharePoint", "Outlook", "Teams", "SQL Server"],
     shots: [
-      { file: "flow-room-sync.webp", width: 896, height: 1357, caption: { th: "Sync การจองห้องประชุมจาก Outlook เข้าระบบจอง", en: "Syncs meeting-room bookings from Outlook into the reservation system" } },
-      { file: "flow-vcard.webp", width: 740, height: 1470, caption: { th: "สร้างไฟล์ vCard ของนามบัตรดิจิทัล", en: "Creates the vCard files behind the digital name cards" } },
       { file: "flow-exchange-rate.webp", width: 1176, height: 1031, caption: { th: "สั่ง desktop flow ดึงอัตราแลกเปลี่ยน และแจ้งเข้า Teams เมื่อไม่สำเร็จ", en: "Runs a desktop flow for exchange rates and posts to Teams on failure" } },
     ],
     diagram: {
       nodes: [
         { at: [0, 0], tag: "START", title: { th: "ตัวเริ่มงาน", en: "Trigger" }, sub: { th: "ตั้งเวลา, HTTP", en: "schedule, HTTP" } },
         { at: [1, 0], tag: "FLOW", title: same("Cloud flow"), sub: same("Power Automate"), kind: "core", icon: "power-automate" },
-        { at: [2, 0], tag: "DATA", title: { th: "ระบบภายใน", en: "Internal apps" }, sub: same("SQL Server"), kind: "store", icon: "sql-server" },
-        { at: [3, 0], tag: "APP", title: { th: "ผู้ใช้งาน", en: "Users" }, sub: { th: "เห็นข้อมูลล่าสุด", en: "see current data" } },
+        { at: [2, 0], tag: "GATEWAY", title: same("Data gateway"), sub: same("on-premises") },
+        { at: [3, 0], tag: "DB", title: { th: "ข้อมูลภายใน", en: "Internal data" }, sub: same("SQL Server"), kind: "store", icon: "sql-server" },
         { at: [0, 1], tag: "M365", title: same("Microsoft 365"), sub: same("Outlook, SharePoint"), kind: "external" },
         { at: [1, 1], tag: "ALERT", title: same("Teams"), sub: { th: "แจ้งทีมที่ดูแล", en: "alerts the owners" }, kind: "external" },
+        { at: [2, 1], tag: "API", title: { th: "API ภายใน", en: "Internal APIs" }, sub: same("custom connector") },
       ],
       edges: [
         { from: [0, 0], to: [1, 0], label: same("RUN") },
-        { from: [1, 0], to: [2, 0], label: same("WRITE") },
-        { from: [2, 0], to: [3, 0], label: same("SHOW") },
+        { from: [1, 0], to: [2, 0], label: same("CONNECT") },
+        { from: [2, 0], to: [3, 0], label: same("READ/WRITE") },
         { from: [0, 1], to: [0, 0], label: same("EVENT") },
         { from: [1, 0], to: [1, 1], label: same("ON ERROR"), dashed: true },
+        { from: [2, 0], to: [2, 1], label: same("CALL") },
+      ],
+    },
+  },
+  {
+    slug: "room-reservation",
+    name: "Room Reservation Sync",
+    summary: {
+      th: "พนักงานจองห้องประชุมและที่นั่งใน Outlook แล้ว flow ดึงการจองเข้าระบบจองกลาง เพื่อให้จอหน้าห้องแสดงสถานะล่าสุด",
+      en: "Staff book meeting rooms and desks in Outlook. A flow copies the bookings into the reservation system so the room boards stay current.",
+    },
+    stack: ["Power Automate", "Outlook", "On-premises data gateway", "SQL Server", "Teams"],
+    shots: [
+      { file: "flow-room-sync.webp", width: 1176, height: 1023, caption: { th: "Flow ที่ใช้งานจริง อ่านปฏิทินห้องจาก Outlook และแจ้งเข้า Teams เมื่อขั้นตอนใดไม่สำเร็จ", en: "The live flow: reads room calendars from Outlook and posts to Teams when a step fails" } },
+    ],
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "M365", title: same("Outlook"), sub: { th: "ปฏิทินห้อง, ที่นั่ง", en: "room calendars" }, kind: "external" },
+        { at: [1, 0], tag: "FLOW", title: same("Cloud flow"), sub: { th: "ทุก 2 นาที", en: "every 2 minutes" }, kind: "core", icon: "power-automate" },
+        { at: [2, 0], tag: "GATEWAY", title: same("Data gateway"), sub: same("on-premises") },
+        { at: [3, 0], tag: "DB", title: { th: "ระบบจอง", en: "Reservations" }, sub: same("SQL Server"), kind: "store", icon: "sql-server" },
+        { at: [1, 1], tag: "ALERT", title: same("Teams"), sub: { th: "เมื่อไม่สำเร็จ", en: "on failure" }, kind: "external" },
+        { at: [3, 1], tag: "BOARD", title: { th: "จอแสดงสถานะ", en: "Room board" }, sub: { th: "ว่าง, ไม่ว่าง", en: "free or busy" } },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("READ") },
+        { from: [1, 0], to: [2, 0], label: same("SEND") },
+        { from: [2, 0], to: [3, 0], label: same("SAVE") },
+        { from: [1, 0], to: [1, 1], label: same("ON ERROR"), dashed: true },
+        { from: [3, 0], to: [3, 1], label: same("SHOW") },
       ],
     },
   },
@@ -167,6 +241,7 @@ export const systems: System[] = [
       th: "ตัวกลางระหว่าง SAP กับระบบ back-office เปิดเป็น REST API และมี scheduled job ดึง master data ไปให้ระบบปลายทาง",
       en: "The layer between SAP and the back-office systems: a REST API plus scheduled jobs that deliver master data to them.",
     },
+    stack: ["ASP.NET Core", "Hangfire", "SOAP", "SQL Server", "SAP"],
     diagram: {
       nodes: [
         { at: [0, 0], tag: "ERP", title: same("SAP"), sub: same("SOAP service"), kind: "external" },
@@ -192,6 +267,7 @@ export const systems: System[] = [
       th: "ระบบแบ่งสัดส่วนงานรายเดือนของแต่ละหน่วยงาน ลงถึงระดับผลิตภัณฑ์และประเทศ",
       en: "Each department splits its month of work by percentage, down to product and country.",
     },
+    stack: [".NET 8", "Dapper", "Next.js", "HeroUI", "SQL Server"],
     shots: [
       { file: "tms-chart.webp", width: 1600, height: 1220, caption: { th: "แก้สัดส่วนบนแผนผังได้โดยตรง ชื่อหน่วยงานและรายการถูกปิดไว้", en: "Percentages are edited directly on the chart. Unit and item names are covered" } },
     ],
@@ -220,6 +296,7 @@ export const systems: System[] = [
       th: "ระบบทรัพย์สินองค์กร แผนภาพเป็นขั้นตอนโอนผู้ถือครอง ซึ่งผู้รับต้องยืนยันก่อนลงบัญชี",
       en: "Corporate asset management. The diagram shows a holder transfer, where the new holder must accept before anything is posted.",
     },
+    stack: ["ASP.NET Web Forms", "SQL Server", "Oracle", "SAP", "SOAP"],
     diagram: {
       nodes: [
         { at: [0, 0], tag: "REQ", title: { th: "ขอโอน", en: "Request" }, sub: { th: "เลือกทรัพย์สิน", en: "pick assets" } },
@@ -245,6 +322,7 @@ export const systems: System[] = [
       th: "ระบบคลังสินค้าและงานขนส่ง ตั้งแต่ใบสั่งขาย เบิกสินค้า จัดส่ง จนถึงวางบิลและปิดเดือน",
       en: "Inventory and logistics, from sales order through stock issue and delivery to billing and month-end.",
     },
+    stack: ["ASP.NET", "SQL Server", "Oracle", "SAP"],
     diagram: {
       nodes: [
         { at: [0, 0], tag: "SALE", title: { th: "ใบสั่งขาย", en: "Sales order" }, sub: { th: "มีสายอนุมัติ", en: "with approval" } },
@@ -275,21 +353,33 @@ export const systems: System[] = [
       th: "เปิด แก้ และปิดบัญชีพนักงานอัตโนมัติ ตั้งแต่วันเข้างานจนถึงวันลาออก",
       en: "Creates, updates and closes employee accounts automatically, from joining to leaving.",
     },
+    stack: ["Power Automate", "Microsoft Graph", "Azure Automation runbook", "Microsoft Entra ID", "SharePoint", "On-premises data gateway", "Custom connector", "Active Directory", "Power Apps"],
+    shots: [
+      { file: "flow-create-ad.webp", width: 750, height: 1172, caption: { th: "สร้างบัญชี: เรียก custom connector ไปสร้างผู้ใช้ใน Active Directory", en: "New account: a custom connector creates the user in Active Directory" } },
+      { file: "flow-license.webp", width: 840, height: 1290, caption: { th: "หลังสร้างบัญชี: เปิด MFA, รัน runbook และกำหนด license", en: "After creation: turn on MFA, run a runbook and assign the licence" } },
+      { file: "flow-group-runbook.webp", width: 924, height: 1294, caption: { th: "สร้างกลุ่มเมลผ่าน Microsoft Graph แล้วให้ Azure runbook ตั้งค่าส่วนที่ Graph ทำไม่ได้", en: "Creates a mail group through Microsoft Graph, then Azure runbooks set what Graph cannot" } },
+      { file: "flow-group-sync.webp", width: 819, height: 1330, caption: { th: "Sync สมาชิกกลุ่มเมล: อ่านข้อมูลจาก SQL Server แล้วเทียบกับกลุ่มใน Microsoft Graph", en: "Mail-group sync: reads SQL Server and compares it with the groups in Microsoft Graph" } },
+      { file: "flow-resign.webp", width: 980, height: 1207, caption: { th: "พนักงานลาออก: ค้นหาบัญชีผ่าน Microsoft Graph และบันทึกผลกลับ", en: "Leavers: finds the account through Microsoft Graph and records the result" } },
+    ],
     diagram: {
       nodes: [
-        { at: [0, 0], tag: "HR", title: { th: "ข้อมูลพนักงาน", en: "HR data" }, sub: { th: "เข้า, ย้าย", en: "join, move" } },
-        { at: [1, 0], tag: "FLOW", title: same("Cloud flow"), sub: same("Power Automate"), icon: "power-automate" },
-        { at: [2, 0], tag: "API", title: same("Web API"), sub: { th: "สั่งงาน directory", en: "runs the changes" }, kind: "core" },
-        { at: [3, 0], tag: "AD", title: same("Directory"), sub: same("Active Directory"), kind: "external" },
-        { at: [1, 1], tag: "BATCH", title: { th: "งานลาออก", en: "Leaver job" }, sub: { th: "ทำงานรายวัน", en: "runs daily" } },
-        { at: [2, 1], tag: "DB", title: { th: "ฐานข้อมูลสิทธิ์", en: "Access data" }, sub: { th: "ปิดการใช้งาน", en: "access closed" }, kind: "store" },
+        { at: [0, 0], tag: "APP", title: { th: "คำขอจาก HR", en: "HR request" }, sub: same("Power Apps"), icon: "power-apps" },
+        { at: [1, 0], tag: "FLOW", title: same("Cloud flow"), sub: same("Power Automate"), kind: "core", icon: "power-automate" },
+        { at: [2, 0], tag: "GATEWAY", title: same("Data gateway"), sub: same("custom connector") },
+        { at: [3, 0], tag: "DIRECTORY", title: same("On-prem AD"), sub: { th: "ผ่าน MXNAC API", en: "via MXNAC API" }, kind: "external" },
+        { at: [0, 1], tag: "LIST", title: same("SharePoint"), sub: { th: "ข้อมูล, สถานะ", en: "records, status" }, kind: "store" },
+        { at: [1, 1], tag: "API", title: same("Microsoft Graph"), sub: { th: "ผู้ใช้, กลุ่มเมล", en: "users, mail groups" } },
+        { at: [2, 1], tag: "CLOUD", title: same("Microsoft 365"), sub: same("Entra ID, Exchange"), kind: "external" },
+        { at: [3, 1], tag: "RUNBOOK", title: same("Azure runbook"), sub: { th: "flow เป็นตัวสั่งรัน", en: "started by the flow" } },
       ],
       edges: [
-        { from: [0, 0], to: [1, 0], label: same("EVENT") },
+        { from: [0, 0], to: [1, 0], label: same("START") },
+        { from: [0, 0], to: [0, 1], label: same("SAVE") },
         { from: [1, 0], to: [2, 0], label: same("CALL") },
-        { from: [2, 0], to: [3, 0], label: same("APPLY"), dashed: true },
-        { from: [1, 1], to: [1, 0], label: same("LAST DAY") },
-        { from: [2, 0], to: [2, 1], label: same("UPDATE") },
+        { from: [2, 0], to: [3, 0], label: same("APPLY") },
+        { from: [1, 0], to: [1, 1], label: same("CALL") },
+        { from: [1, 1], to: [2, 1], label: same("UPDATE") },
+        { from: [3, 1], to: [2, 1], label: same("SETTINGS") },
       ],
     },
   },
@@ -300,6 +390,10 @@ export const systems: System[] = [
       th: "API สำหรับงานบัญชีพนักงานใน Active Directory ทั้งสร้าง แก้ไข ปิดบัญชี และ sync ข้อมูลจาก HR",
       en: "API for employee accounts in Active Directory: create, update, disable, and sync attributes from HR data.",
     },
+    stack: ["ASP.NET Core", "Swagger", "Active Directory", "PowerShell", "Microsoft Graph", "SQL Server"],
+    shots: [
+      { file: "mxnac-api.webp", width: 2000, height: 1416, caption: { th: "Endpoint หลักบางส่วนจาก Swagger ปิดรหัสภายในไว้", en: "Some of the main endpoints in Swagger, with internal codes covered" } },
+    ],
     diagram: {
       nodes: [
         { at: [0, 0], tag: "FLOW", title: { th: "ระบบที่เรียก", en: "Callers" }, sub: { th: "flow, แอปภายใน", en: "flows, apps" } },
@@ -327,8 +421,10 @@ export const systems: System[] = [
       th: "นามบัตรดิจิทัลของพนักงาน สแกน QR แล้วบันทึกลงรายชื่อในมือถือได้ทันที",
       en: "Digital name cards for staff. Scanning the QR code saves the contact straight to a phone.",
     },
+    stack: [".NET 9", "Azure Blob Storage", "Azure Key Vault", "Microsoft Entra ID", "Kubernetes", "Power Automate"],
     shots: [
       { file: "name-card.webp", width: 390, height: 242, caption: { th: "นามบัตรของผมเอง ปิดโลโก้ QR และข้อมูลติดต่อไว้", en: "My own card, with the logo, QR code and contact details covered" } },
+      { file: "flow-vcard.webp", width: 688, height: 1288, caption: { th: "Flow สร้างไฟล์ contact ของแต่ละคนแล้วเก็บใน Azure Blob Storage", en: "The flow that builds each contact file and stores it in Azure Blob Storage" } },
     ],
     diagram: {
       nodes: [
@@ -357,6 +453,7 @@ export const systems: System[] = [
       th: "Dashboard ติดตามผลแบบทดสอบจรรยาบรรณของพนักงาน ดูได้ตามหน่วยงานและสายบังคับบัญชา",
       en: "Dashboard for the employee code-of-conduct test, broken down by unit and reporting line.",
     },
+    stack: [".NET 8", "Next.js", "ECharts", "Microsoft Forms", "Power Automate", "SQL Server"],
     shots: [
       { file: "ethics-overview.webp", width: 1600, height: 1000, caption: { th: "ภาพรวมความคืบหน้า", en: "Overall progress" } },
       { file: "ethics-hex.webp", width: 1600, height: 1000, caption: { th: "ดูตามสายบังคับบัญชา", en: "Progress by reporting line" } },
@@ -386,6 +483,7 @@ export const systems: System[] = [
       th: "แอปแจ้งเหตุฉุกเฉินให้พนักงานกดรับทราบ ทำขึ้นใหม่จาก Power App เดิมโดยออกแบบให้ใช้บนมือถือเป็นหลัก",
       en: "Emergency alerts that employees acknowledge. A mobile-first rebuild of an existing Power App.",
     },
+    stack: [".NET 8", "Next.js", "Microsoft Graph", "SharePoint", "Microsoft Entra ID", "Power Automate", "Power BI"],
     shots: [
       { file: "crisis-alert.webp", width: 840, height: 1640, caption: { th: "เลือกสถานที่และประเภทเหตุ", en: "Choosing the location and incident type" } },
       { file: "crisis-represent.webp", width: 840, height: 1640, caption: { th: "รับทราบแทนคนที่ตอบเองไม่ได้", en: "Acknowledging for someone who cannot respond" } },
@@ -393,17 +491,19 @@ export const systems: System[] = [
     diagram: {
       nodes: [
         { at: [0, 0], tag: "LEAD", title: { th: "ผู้แจ้งเหตุ", en: "Commander" }, sub: { th: "เลือกเหตุ, สถานที่", en: "incident, location" } },
-        { at: [1, 0], tag: "APP", title: same("Web app"), sub: { th: "กันแจ้งซ้ำ", en: "blocks duplicates" }, kind: "core" },
-        { at: [2, 0], tag: "LIST", title: same("SharePoint"), sub: { th: "รายชื่อ, สถานะ", en: "members, status" }, kind: "store" },
-        { at: [3, 0], tag: "FLOW", title: same("Power Automate"), sub: { th: "ส่งคำขอรับทราบ", en: "sends requests" }, icon: "power-automate" },
+        { at: [1, 0], tag: "WEB", title: same("Web app"), sub: same("Next.js"), kind: "core" },
+        { at: [2, 0], tag: "API", title: same("Backend"), sub: { th: "กันแจ้งซ้ำ", en: "blocks duplicates" } },
+        { at: [3, 0], tag: "LIST", title: same("SharePoint"), sub: { th: "รายชื่อ, สถานะ", en: "members, status" }, kind: "store" },
         { at: [1, 1], tag: "COUNT", title: { th: "ตัวนับ", en: "Live count" }, sub: { th: "ตอบแล้วกี่คน", en: "who has responded" } },
-        { at: [3, 1], tag: "USER", title: { th: "พนักงาน", en: "Employees" }, sub: { th: "กดรับทราบ", en: "acknowledge" } },
+        { at: [2, 1], tag: "USER", title: { th: "พนักงาน", en: "Employees" }, sub: { th: "กดรับทราบ", en: "acknowledge" } },
+        { at: [3, 1], tag: "FLOW", title: same("Power Automate"), sub: { th: "ส่งคำขอรับทราบ", en: "sends requests" }, icon: "power-automate" },
       ],
       edges: [
         { from: [0, 0], to: [1, 0], label: same("ALERT") },
-        { from: [1, 0], to: [2, 0], label: same("SAVE") },
-        { from: [2, 0], to: [3, 0], label: same("TRIGGER") },
-        { from: [3, 0], to: [3, 1], label: same("SEND") },
+        { from: [1, 0], to: [2, 0], label: same("CALL") },
+        { from: [2, 0], to: [3, 0], label: same("GRAPH API") },
+        { from: [3, 0], to: [3, 1], label: same("TRIGGER") },
+        { from: [3, 1], to: [2, 1], label: same("SEND") },
         { from: [1, 0], to: [1, 1] },
       ],
     },
@@ -415,6 +515,7 @@ export const systems: System[] = [
       th: "เว็บอัปเดตความคืบหน้าของโครงการสำคัญ ทำงานบน SharePoint list เดิมผ่าน Microsoft Graph",
       en: "Progress updates for key initiatives, working on the existing SharePoint list through Microsoft Graph.",
     },
+    stack: [".NET 8", "Next.js", "Microsoft Graph", "SharePoint", "Microsoft Entra ID"],
     shots: [
       { file: "key-initiative.webp", width: 1600, height: 765, caption: { th: "รายการโครงการและความคืบหน้าล่าสุด", en: "Initiative list and latest progress" } },
     ],
@@ -423,14 +524,14 @@ export const systems: System[] = [
         { at: [0, 0], tag: "USER", title: { th: "เจ้าของโครงการ", en: "Owner" }, sub: { th: "เห็นเฉพาะของตน", en: "own records only" } },
         { at: [1, 0], tag: "WEB", title: same("Web app"), sub: same("Next.js"), kind: "core" },
         { at: [2, 0], tag: "API", title: same("Backend"), sub: { th: "ตรวจสิทธิ์", en: "checks access" } },
-        { at: [3, 0], tag: "LIST", title: same("SharePoint"), sub: same("Microsoft Graph"), kind: "store" },
+        { at: [3, 0], tag: "LIST", title: same("SharePoint"), sub: { th: "list เดิม", en: "existing list" }, kind: "store" },
         { at: [2, 1], tag: "MAIL", title: { th: "เมลแจ้ง", en: "Email" }, sub: { th: "เมื่อมีการแก้", en: "on each update" } },
         { at: [3, 1], tag: "LOG", title: { th: "ประวัติแก้ไข", en: "Change log" }, sub: { th: "ค่าเดิม, ค่าใหม่", en: "old and new" } },
       ],
       edges: [
         { from: [0, 0], to: [1, 0], label: same("UPDATE") },
         { from: [1, 0], to: [2, 0], label: same("CALL") },
-        { from: [2, 0], to: [3, 0], label: same("SAVE") },
+        { from: [2, 0], to: [3, 0], label: same("GRAPH API") },
         { from: [2, 0], to: [2, 1] },
         { from: [3, 0], to: [3, 1] },
       ],
@@ -443,6 +544,7 @@ export const systems: System[] = [
       th: "ระบบติดตามลูกหนี้รายเดือน ตั้งแต่นำเข้าข้อมูล แยกสถานะหนี้ จนถึงส่งเมลให้ฝ่ายขายและลูกค้า",
       en: "Monthly receivables follow-up, from import and classification to emails for sales and customers.",
     },
+    stack: [".NET Framework", "SQL Server"],
     diagram: {
       nodes: [
         { at: [0, 0], tag: "ERP", title: same("SAP"), sub: { th: "ไฟล์ลูกหนี้", en: "receivables file" }, kind: "external" },
@@ -468,6 +570,7 @@ export const systems: System[] = [
       th: "ทะเบียนความเสี่ยงองค์กรรายไตรมาส มีรอบทบทวน แผนจัดการ และรายงาน risk map",
       en: "Quarterly enterprise risk register with a review cycle, treatment plans and risk-map reports.",
     },
+    stack: [".NET Framework", "SQL Server"],
     diagram: {
       nodes: [
         { at: [0, 0], tag: "OWNER", title: { th: "เจ้าของ", en: "Risk owner" }, sub: { th: "ประเมิน, วางแผน", en: "assess and plan" } },
@@ -493,6 +596,7 @@ export const systems: System[] = [
       th: "API รับแจ้งการชำระเงินจากธนาคาร บันทึกรายการ แล้วส่งต่อให้ระบบบริการที่เกี่ยวข้อง พร้อมหน้า monitor สำหรับเจ้าหน้าที่",
       en: "Receives payment notifications from the bank, records them and forwards each to the right service, with a monitoring page for staff.",
     },
+    stack: ["ASP.NET Core", "Entity Framework Core", "MySQL"],
     diagram: {
       nodes: [
         { at: [0, 0], tag: "BANK", title: { th: "ธนาคาร", en: "Bank" }, sub: { th: "แจ้งชำระเงิน", en: "payment notice" }, kind: "external" },
@@ -520,6 +624,10 @@ export const systems: System[] = [
       th: "คิวอีเมลกลางที่ระบบอื่นฝากส่ง พร้อมหน้าติดตามสถานะ งานที่ทำคือเพิ่มช่องทางฝากส่งผ่าน HTTP และตัวส่งบน Power Automate",
       en: "A shared email queue other systems send through, with a status page. My part was the HTTP intake and a Power Automate sender.",
     },
+    stack: ["SQL Server", "Power Automate", "On-premises data gateway", "AWS SES", "Outlook"],
+    shots: [
+      { file: "flow-mail-bounce.webp", width: 800, height: 1390, caption: { th: "Flow รับ webhook จาก AWS SES เมื่อเมลตีกลับ แล้วแจ้งผลและบันทึกลงคิว", en: "Handles AWS SES bounce webhooks: sends a notice and writes to the queue" } },
+    ],
     diagram: {
       nodes: [
         { at: [0, 0], tag: "APP", title: { th: "ระบบงาน", en: "Applications" }, sub: { th: "ฝากส่งเมล", en: "submit mail" } },
@@ -547,6 +655,7 @@ export const systems: System[] = [
       th: "เว็บภายในสำหรับพนักงานบน Power Pages รวมข่าวสาร ปฏิทิน เอกสาร และทางเข้าระบบอื่นไว้ที่เดียว",
       en: "The staff site on Power Pages, bringing news, the calendar, documents and links to other systems into one place.",
     },
+    stack: ["Power Pages", "Dataverse", "JavaScript", "CSS"],
     shots: [
       { file: "intranet-home.webp", width: 1520, height: 622, caption: { th: "หน้าแรกและทางเข้าระบบงาน", en: "Home page and app launcher" } },
       { file: "intranet-calendar.webp", width: 1520, height: 510, caption: { th: "ปฏิทินองค์กร ปิดรายการประชุมภายในไว้", en: "Company calendar, with internal meetings covered" } },
@@ -576,6 +685,7 @@ export const systems: System[] = [
       th: "เว็บไซต์องค์กรสองภาษาที่ย้ายจาก WordPress ขึ้น Webflow โดยทีมเจ้าของเนื้อหาแก้ไขเองได้",
       en: "Bilingual corporate website moved from WordPress to Webflow, where content owners make their own changes.",
     },
+    stack: ["Webflow", "Webflow CMS", "JavaScript", "CSS", "Cloudflare"],
     shots: [
       { file: "site-home.webp", width: 1440, height: 900, caption: { th: "หน้าแรก ปิดโลโก้และชื่อบริษัทไว้", en: "Home page, with the logo and company name covered" } },
       { file: "site-services.webp", width: 1440, height: 900, caption: { th: "ส่วนทางเข้าเนื้อหาหลักของหน้าแรก", en: "Main content links further down the home page" } },

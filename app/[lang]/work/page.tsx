@@ -6,6 +6,7 @@ import { systems } from "@/content/systems";
 import { ui } from "@/content/ui";
 import { FlowDiagram } from "@/components/FlowDiagram";
 import { PipelineDiagram } from "@/components/PipelineDiagram";
+import { Tag } from "@/components/Tag";
 
 const isLocale = (value: string): value is Locale =>
   (locales as readonly string[]).includes(value);
@@ -53,6 +54,18 @@ export default async function Work({ params }: PageProps<"/[lang]/work">) {
           <section key={system.slug} id={system.slug} className="mt-14 scroll-mt-20 border-t border-border/70 pt-10">
             <h2 className="text-xl font-semibold">{system.name}</h2>
             <p className="mt-2 max-w-[68ch] text-muted">{system.summary[lang]}</p>
+            <ul aria-label={ui.galleryStack[lang]} className="mt-4 flex flex-wrap gap-2">
+              {system.stack.map((tech) => (
+                <Tag key={tech}>{tech}</Tag>
+              ))}
+            </ul>
+            {system.notes && (
+              <ul className="mt-5 max-w-[68ch] list-disc space-y-2 pl-5 text-muted">
+                {system.notes.map((note) => (
+                  <li key={note.en}>{note[lang]}</li>
+                ))}
+              </ul>
+            )}
             {system.shots && (
               <div className={`mt-6 grid items-start gap-6 ${system.shots.length > 1 ? "sm:grid-cols-2" : ""}`}>
                 {system.shots.map((shot) => (
