@@ -28,6 +28,8 @@ export type System = {
   /** ไฟล์ใน public/work ; wide = กินเต็มแถว */
   shots?: { file: string; width: number; height: number; caption: L; wide?: boolean }[];
   diagram?: Flow;
+  /** แสดงกราฟของคลังความรู้ (content/graph.json) */
+  vaultGraph?: boolean;
   /** ใช้แผนภาพ pipeline ของผลงานนี้ใน profile.ts แทน diagram */
   pipelineOf?: string;
 };
@@ -98,36 +100,42 @@ export const systems: System[] = [
     slug: "ai-development",
     name: "AI in Development",
     summary: {
-      th: "วิธีที่ใช้ AI ช่วยพัฒนาและดูแลระบบในหน้านี้ โดยเก็บความรู้ของแต่ละระบบไว้ใน second brain ให้ Claude Code อ่านก่อนเริ่มงาน และบันทึกสิ่งที่เจอกลับเข้าไปเมื่อทำเสร็จ",
-      en: "How AI helps build and maintain the systems on this page. A second brain holds what is known about each system. Claude Code reads it before starting, and new findings are written back afterwards.",
+      th: "วิธีที่ใช้ Claude Code ทำงานทุกวัน ความรู้ของแต่ละระบบอยู่ใน Obsidian งานที่ทำซ้ำเขียนเป็น skill และมี hook คอยส่งความรู้ให้ตอนเริ่ม ตรวจงานก่อน commit กับ push และเตือนให้จดสิ่งที่เจอกลับเข้าคลัง",
+      en: "How I work with Claude Code day to day. Knowledge about each system lives in Obsidian, and repeated work is written as skills. Hooks hand over that knowledge at the start, check the work before commit and push, and prompt for new findings to be written back.",
     },
-    stack: ["Claude Code", "Obsidian", "Git", "Python", "Subagents", "Skills", "Hooks", "MCP"],
+    stack: ["Claude Code", "Obsidian", "Hooks", "Skills", "Subagents", "MCP", "Python", "PowerShell", "Ollama", "Git"],
     notes: [
-      { th: "Second brain: โน้ตใน Obsidian แยกโฟลเดอร์ตามระบบ เก็บเหตุผลของการออกแบบ ปัญหาที่เคยเจอ และเรื่องที่ตัดสินใจแล้ว ซึ่งหาไม่ได้จากโค้ด", en: "Second brain: Obsidian notes in one folder per system, recording design reasons, known problems and past decisions that the code does not show." },
-      { th: "Hook: เปิดงานใหม่ สคริปต์จะส่งสารบัญความรู้ให้ AI และเมื่อ commit จะเตือนให้จดสิ่งที่ได้เรียนรู้กลับเข้า second brain", en: "Hooks: a script gives the AI the knowledge index when a session starts, and a reminder at commit time asks for new findings to be written back." },
-      { th: "Skill: งานที่ทำซ้ำเขียนเป็นขั้นตอนให้ AI ทำเหมือนกันทุกครั้ง เช่น deploy ทดสอบหน้าเว็บ และเขียนเอกสาร change", en: "Skills: repeated work is written as steps the AI follows each time, such as deploying, testing web pages and drafting change records." },
-      { th: "Agent สำหรับ EDI: แบ่งเป็น 6 บทบาทเพื่ออ่านโค้ด ASP.NET Web Forms กับ Oracle ได้แก่ ตัวกระจายงาน หาบั๊ก วิเคราะห์การย้ายระบบ ไล่ขั้นตอนธุรกิจ เขียนเอกสารเทคนิค และเขียนคู่มือผู้ใช้", en: "Agents for EDI: six roles for reading ASP.NET Web Forms and Oracle code. One routes the work, and the others look for bugs, assess migration, trace business flows, write technical documents and write user manuals." },
+      { th: "เริ่มงาน: hook รันสคริปต์ Python อ่านคลังใน Obsidian แล้วส่งรายชื่อโน้ตของระบบนั้น กติกาที่เคยตกลงไว้ และงานที่ค้างจากรอบก่อนให้ Claude", en: "Starting: a hook runs a Python script over the Obsidian vault and gives Claude the notes for that system, the rules agreed earlier and anything left unfinished last time." },
+      { th: "ความรู้: โน้ตแยกโฟลเดอร์ตามระบบ เก็บเหตุผลของการออกแบบ ปัญหาที่เคยเจอ และเรื่องที่โค้ดกับ git ไม่ได้บอก", en: "Knowledge: notes sit in one folder per system and keep design reasons, past problems and whatever the code and git history do not show." },
+      { th: "Skill: งานอย่าง deploy ทดสอบหน้าเว็บ เขียนเอกสาร change และเตรียมไฟล์ SAP LSMW เขียนเป็นขั้นตอนไว้ Claude หยิบมาใช้เมื่อเจองานแบบนั้น", en: "Skills: deploying, testing web pages, writing change records and preparing SAP LSMW files are written as steps that Claude picks up when that kind of work comes along." },
+      { th: "Agent: แยกงานให้ตัวที่มีหน้าที่เฉพาะ เช่น สำรวจฐานข้อมูล เขียนคู่มือ ตรวจความปลอดภัย และชุด 6 บทบาทสำหรับอ่านโค้ด ASP.NET Web Forms กับ Oracle ของ EDI", en: "Agents: separate roles survey databases, write manuals and review security, and a set of six reads the ASP.NET Web Forms and Oracle code behind EDI." },
+      { th: "ด่านตรวจ: hook ถามก่อน commit ถ้าเจอรหัสผ่านในโค้ด ไม่ให้ push ขึ้น GitHub จนกว่า agent จะตรวจความปลอดภัยผ่าน และทักเมื่อโค้ดที่เพิ่มเข้ามาซ่อน error แทนที่จะแก้", en: "Checks: a hook asks before a commit that seems to contain a password, blocks a push to GitHub until an agent has passed the security review, and speaks up when new code hides an error instead of fixing it." },
+      { th: "หลังจบงาน: ทุก commit มีการเตือนให้จดสิ่งที่เจอลงคลัง ส่วนสรุปรายสัปดาห์ใช้โมเดลที่รันในเครื่องผ่าน Ollama", en: "Afterwards: each commit comes with a reminder to note what was learned, and the weekly summary is written by a model running locally through Ollama." },
     ],
+    shots: [
+      { file: "ai-hooks.webp", width: 1600, height: 600, caption: { th: "Hook ตอบกลับเมื่อเจอรหัสผ่านใน commit, push ที่ยังไม่ผ่านการตรวจ และ catch ที่ว่างเปล่า", en: "Hooks responding to a password in a commit, a push that has not been reviewed and an empty catch" } },
+    ],
+    vaultGraph: true,
     diagram: {
       nodes: [
-        { at: [0, 0], tag: "DEV", title: { th: "ผู้พัฒนา", en: "Developer" }, sub: { th: "สั่งงาน, ตรวจผล", en: "asks, reviews" } },
-        { at: [1, 0], tag: "AI", title: same("Claude Code"), sub: { th: "อ่านความรู้ก่อน", en: "reads notes first" }, kind: "core" },
-        { at: [2, 0], tag: "CODE", title: { th: "โค้ดของระบบ", en: "System code" }, sub: { th: "แยกตามระบบ", en: "one per system" } },
-        { at: [3, 0], tag: "AGENT", title: same("EDI agents"), sub: { th: "6 บทบาท", en: "six roles" } },
+        { at: [0, 0], tag: "DEV", title: { th: "นักพัฒนา", en: "Developer" }, sub: { th: "สั่งงาน, ตัดสินใจ", en: "asks, decides" } },
+        { at: [1, 0], tag: "AI", title: same("Claude Code"), sub: { th: "แก้โค้ด, ใช้ agent", en: "edits, runs agents" }, kind: "core" },
+        { at: [2, 0], tag: "HOOK", title: { th: "ด่านตรวจ", en: "Checks" }, sub: same("secret, security") },
+        { at: [3, 0], tag: "GIT", title: same("Commit, push"), sub: { th: "เมื่อผ่านแล้ว", en: "once passed" } },
         { at: [0, 1], tag: "SKILL", title: same("Skills"), sub: { th: "ขั้นตอนงานซ้ำ", en: "repeatable steps" } },
-        { at: [1, 1], tag: "KNOW", title: same("Second brain"), sub: same("Obsidian"), kind: "store" },
-        { at: [2, 1], tag: "NOTE", title: { th: "สิ่งที่เรียนรู้", en: "Findings" }, sub: { th: "จดเมื่อ commit", en: "noted at commit" } },
-        { at: [3, 1], tag: "DOC", title: { th: "ผลวิเคราะห์", en: "Analysis" }, sub: { th: "บั๊ก, flow, คู่มือ", en: "bugs, flows, guides" } },
+        { at: [1, 1], tag: "HOOK", title: { th: "เริ่ม session", en: "Session start" }, sub: { th: "รวมสิ่งที่ต้องรู้", en: "gathers context" } },
+        { at: [2, 1], tag: "KNOW", title: same("Obsidian"), sub: { th: "โน้ตรายระบบ", en: "notes per system" }, kind: "store" },
+        { at: [3, 1], tag: "NOTE", title: { th: "สิ่งที่เจอ", en: "Findings" }, sub: { th: "เหตุผล, กับดัก", en: "reasons, pitfalls" } },
       ],
       edges: [
         { from: [0, 0], to: [1, 0], label: same("TASK") },
-        { from: [1, 0], to: [2, 0], label: same("EDIT") },
-        { from: [3, 0], to: [2, 0], label: same("READ") },
-        { from: [3, 0], to: [3, 1], label: same("WRITE") },
-        { from: [2, 0], to: [2, 1], label: same("COMMIT") },
-        { from: [2, 1], to: [1, 1], label: same("SAVE") },
-        { from: [1, 1], to: [1, 0], label: same("READ") },
-        { from: [0, 1], to: [1, 1] },
+        { from: [1, 0], to: [2, 0], label: same("CHANGE") },
+        { from: [2, 0], to: [3, 0], label: same("PASS") },
+        { from: [3, 0], to: [3, 1], label: same("LEARN") },
+        { from: [3, 1], to: [2, 1], label: same("SAVE") },
+        { from: [2, 1], to: [1, 1], label: same("READ") },
+        { from: [0, 1], to: [1, 1], label: same("LIST") },
+        { from: [1, 1], to: [1, 0], label: same("CONTEXT") },
       ],
     },
   },

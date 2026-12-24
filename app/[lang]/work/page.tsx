@@ -5,6 +5,7 @@ import { locales, profile, type Locale } from "@/content/profile";
 import { systems } from "@/content/systems";
 import { ui } from "@/content/ui";
 import { FlowDiagram } from "@/components/FlowDiagram";
+import { KnowledgeGraph } from "@/components/KnowledgeGraph";
 import { PipelineDiagram } from "@/components/PipelineDiagram";
 import { Tag } from "@/components/Tag";
 
@@ -108,6 +109,7 @@ export default async function Work({ params }: PageProps<"/[lang]/work">) {
                 <p className="mt-2 text-xs text-muted md:hidden">{ui.scrollHint[lang]}</p>
               </div>
             )}
+            {system.vaultGraph && <KnowledgeGraph caption={ui.graphCaption[lang]} label={ui.graphLabel[lang]} />}
             {pipeline && (
               <PipelineDiagram t={pipeline} lang={lang} caption={ui.diagramCaption[lang]} scrollHint={ui.scrollHint[lang]} className="" />
             )}
