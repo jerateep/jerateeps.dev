@@ -52,11 +52,6 @@ export default async function WorkDetail({ params }: PageProps<"/[lang]/work/[sl
   const project = profile.projects.find((p) => p.slug === workItems[index]?.project);
   const pipeline = profile.projects.find((p) => p.slug === system.pipelineOf)?.diagram;
   const next = workItems[(index + 1) % workItems.length];
-  const facts: [string, string | undefined][] = [
-    [ui.factRole[lang], (project?.role ?? system.role)?.[lang]],
-    [ui.factYear[lang], project?.year],
-    [ui.factStack[lang], system.stack.join(", ")],
-  ];
 
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-6 py-14">
@@ -72,16 +67,11 @@ export default async function WorkDetail({ params }: PageProps<"/[lang]/work/[sl
         </a>
       )}
 
-      <dl className="mt-8 divide-y divide-border/60 border-y border-border">
-        {facts.map(
-          ([label, value]) =>
-            value && (
-              <div key={label} className="grid gap-x-6 py-3 sm:grid-cols-[9rem_1fr]">
-                <dt className="text-muted">{label}</dt>
-                <dd className="max-w-[68ch]">{value}</dd>
-              </div>
-            ),
-        )}
+      <dl className="mt-8 border-y border-border">
+        <div className="grid gap-x-6 py-3 sm:grid-cols-[11rem_1fr]">
+          <dt className="text-muted">{ui.factStack[lang]}</dt>
+          <dd className="max-w-[68ch]">{system.stack.join(", ")}</dd>
+        </div>
       </dl>
 
       {system.uses && (

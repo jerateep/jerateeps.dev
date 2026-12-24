@@ -49,8 +49,6 @@ export const ui = {
   workShots: { th: "ภาพหน้าจอ", en: "Screenshots" },
   workGraph: { th: "คลังความรู้", en: "Knowledge base" },
   workNext: { th: "ระบบถัดไป", en: "Next" },
-  factRole: { th: "หน้าที่", en: "Role" },
-  factYear: { th: "ช่วงเวลา", en: "Period" },
   factStack: { th: "เทคโนโลยี", en: "Technology" },
   replay: { th: "เล่นลำดับการทำงานอีกครั้ง", en: "Replay the sequence" },
   openImage: { th: "เปิดภาพขนาดเต็ม", en: "Open full size" },

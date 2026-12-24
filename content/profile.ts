@@ -40,6 +40,7 @@ export type Project = {
   slug: string;
   name: L;
   summary: L;
+  /** ไม่ได้แสดงบนหน้าเว็บ */
   role: L;
   impact: L[];
   stack: string[];

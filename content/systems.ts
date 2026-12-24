@@ -18,8 +18,6 @@ export type Flow = {
 
 export type System = {
   slug: string;
-  /** ใส่เมื่อระบบไม่มีรายการคู่ใน profile.projects */
-  role?: L;
   name: string;
   summary: L;
   /** ลิงก์สาธารณะเท่านั้น */
@@ -40,13 +38,9 @@ export type System = {
 
 const same = (text: string): L => ({ th: text, en: text });
 
-/** หน้าที่ของระบบที่ไม่มีรายการคู่ใน profile.projects — เจ้าของยืนยันว่าพัฒนาเองทั้งหมด */
-const own: L = { th: "ออกแบบและพัฒนาเอง", en: "Designed and built it myself" };
-
 export const systems: System[] = [
   {
     slug: "rpa",
-    role: own,
     name: "RPA Portal",
     summary: {
       th: "ระบบกลางสำหรับสั่งและติดตามงาน robot ผู้ใช้ส่งงานจากเว็บ ระบบเข้าคิวให้ robot ทำใน SAP แล้วนำเอกสารที่ได้กลับมาตรวจ แก้ไข และส่งอีเมลถึงลูกค้า",
@@ -161,7 +155,6 @@ export const systems: System[] = [
   },
   {
     slug: "servicenow-change",
-    role: own,
     name: "ServiceNow Change",
     summary: {
       th: "ให้ AI ร่างเอกสาร change จากโค้ดที่แก้จริง แล้วเปิดเป็น draft ใน ServiceNow ผ่าน API กลาง คนเป็นผู้ตรวจและส่งเองทุกฉบับ",
@@ -194,7 +187,6 @@ export const systems: System[] = [
   },
   {
     slug: "backoffice-mcp",
-    role: own,
     name: "Back-office MCP Server",
     summary: {
       th: "MCP server ที่ให้ AI ค้นโครงสร้างและอ่านข้อมูลจากฐานข้อมูลภายในได้โดยแก้ไขไม่ได้ ออกแบบเองและให้ Claude ช่วยเขียนโค้ด ตอนนี้อยู่ในขั้นทดลองใช้",
@@ -324,7 +316,6 @@ export const systems: System[] = [
   },
   {
     slug: "sap-lsmw",
-    role: own,
     name: "SAP Master Data (LSMW)",
     summary: {
       th: "สร้าง profit center และ cost center จำนวนมากใน SAP ผ่าน LSMW โดยใช้ Claude Code ช่วยตรวจไฟล์ โหลดข้อมูล และตรวจผล",
@@ -397,7 +388,6 @@ export const systems: System[] = [
   },
   {
     slug: "room-reservation",
-    role: own,
     name: "Room Reservation Sync",
     summary: {
       th: "พนักงานจองห้องประชุมและที่นั่งใน Outlook แล้ว flow ดึงการจองเข้าระบบจองกลาง เพื่อให้จอหน้าห้องแสดงสถานะล่าสุด",
@@ -453,7 +443,6 @@ export const systems: System[] = [
   },
   {
     slug: "timesheet",
-    role: own,
     name: "Timesheet (TMS)",
     summary: {
       th: "ระบบแบ่งสัดส่วนงานรายเดือนของแต่ละหน่วยงาน ลงถึงระดับผลิตภัณฑ์และประเทศ",
@@ -577,7 +566,6 @@ export const systems: System[] = [
   },
   {
     slug: "mxnac",
-    role: own,
     name: "MXNAC",
     summary: {
       th: "API สำหรับงานบัญชีพนักงานใน Active Directory ทั้งสร้าง แก้ไข ปิดบัญชี และ sync ข้อมูลจาก HR",
@@ -641,7 +629,6 @@ export const systems: System[] = [
   },
   {
     slug: "ethics-dashboard",
-    role: own,
     name: "Ethics Dashboard",
     summary: {
       th: "Dashboard ติดตามผลแบบทดสอบจรรยาบรรณของพนักงาน ดูได้ตามหน่วยงานและสายบังคับบัญชา",
@@ -672,7 +659,6 @@ export const systems: System[] = [
   },
   {
     slug: "crisis-response",
-    role: own,
     name: "Crisis Response",
     summary: {
       th: "แอปแจ้งเหตุฉุกเฉินให้พนักงานกดรับทราบ ทำขึ้นใหม่จาก Power App เดิมโดยออกแบบให้ใช้บนมือถือเป็นหลัก",
@@ -705,7 +691,6 @@ export const systems: System[] = [
   },
   {
     slug: "key-initiative",
-    role: own,
     name: "Key Initiative Update",
     summary: {
       th: "เว็บอัปเดตความคืบหน้าของโครงการสำคัญ ทำงานบน SharePoint list เดิมผ่าน Microsoft Graph",
@@ -735,7 +720,6 @@ export const systems: System[] = [
   },
   {
     slug: "arm",
-    role: own,
     name: "ARM",
     summary: {
       th: "ระบบติดตามลูกหนี้รายเดือน ตั้งแต่นำเข้าข้อมูล แยกสถานะหนี้ จนถึงส่งเมลให้ฝ่ายขายและลูกค้า",
@@ -766,7 +750,6 @@ export const systems: System[] = [
   },
   {
     slug: "erm",
-    role: own,
     name: "ERM",
     summary: {
       th: "ทะเบียนความเสี่ยงองค์กรรายไตรมาส มีรอบทบทวน แผนจัดการ และรายงาน risk map",
@@ -793,7 +776,6 @@ export const systems: System[] = [
   },
   {
     slug: "express-net",
-    role: own,
     name: "Express.Net",
     summary: {
       th: "API รับแจ้งการชำระเงินจากธนาคาร บันทึกรายการ แล้วส่งต่อให้ระบบบริการที่เกี่ยวข้อง พร้อมหน้า monitor สำหรับเจ้าหน้าที่",
@@ -824,8 +806,8 @@ export const systems: System[] = [
     slug: "mailcenter",
     name: "MailCenter",
     summary: {
-      th: "คิวอีเมลกลางที่ไม่มีหน้าเว็บให้ผู้ใช้ ระบบอื่น insert เมลลงคิว แล้ว batch คอยอ่านไปส่ง งานที่ทำคือเพิ่มช่องทางฝากส่งผ่าน HTTP และตัวส่งบน Power Automate",
-      en: "A shared email queue that runs in the background. Other systems insert mail into it, and a batch job reads the queue and sends. My part was the HTTP intake and a Power Automate sender.",
+      th: "คิวอีเมลกลางที่ไม่มีหน้าเว็บให้ผู้ใช้ ระบบอื่น insert เมลลงคิว แล้ว batch คอยอ่านไปส่ง ฝากส่งผ่าน HTTP ได้ด้วย และมีตัวส่งบน Power Automate",
+      en: "A shared email queue that runs in the background. Other systems insert mail into it, and a batch job reads the queue and sends. It also accepts mail over HTTP and has a Power Automate sender.",
     },
     stack: ["SQL Server", "Power Automate", "On-premises data gateway", "AWS SES", "Outlook"],
     shots: [
