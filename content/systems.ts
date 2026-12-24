@@ -20,6 +20,8 @@ export type System = {
   slug: string;
   name: string;
   summary: L;
+  /** ลิงก์สาธารณะเท่านั้น */
+  link?: string;
   /** เทคโนโลยีที่ใช้จริงในระบบ — ตรวจกับโค้ดหรือ flow ก่อนใส่ */
   stack: string[];
   notes?: L[];
@@ -810,6 +812,7 @@ export const systems: System[] = [
   {
     slug: "corporate-website",
     name: "Corporate Website",
+    link: "https://www.gulfspacetech.com/",
     summary: {
       th: "เว็บไซต์องค์กรสองภาษาที่ย้ายจาก WordPress ขึ้น Webflow โดยทีมเจ้าของเนื้อหาแก้ไขเองได้ งานย้ายและดูแลเว็บใช้ทีม AI agent ที่ต่อกับ Webflow ผ่าน MCP",
       en: "Bilingual corporate website moved from WordPress to Webflow, where content owners make their own changes. A set of AI agents connected to Webflow over MCP helped with the migration and upkeep.",

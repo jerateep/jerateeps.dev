@@ -54,6 +54,16 @@ export default async function Work({ params }: PageProps<"/[lang]/work">) {
           <section key={system.slug} id={system.slug} className="mt-14 scroll-mt-20 border-t border-border/70 pt-10">
             <h2 className="text-xl font-semibold">{system.name}</h2>
             <p className="mt-2 max-w-[68ch] text-muted">{system.summary[lang]}</p>
+            {system.link && (
+              <a
+                href={system.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-accent hover:underline"
+              >
+                {new URL(system.link).hostname.replace(/^www\./, "")} ↗
+              </a>
+            )}
             <ul aria-label={ui.galleryStack[lang]} className="mt-4 flex flex-wrap gap-2">
               {system.stack.map((tech) => (
                 <Tag key={tech}>{tech}</Tag>
