@@ -59,6 +59,35 @@ export const systems: System[] = [
     },
   },
   {
+    slug: "sso",
+    name: "SSO",
+    summary: {
+      th: "หน้า sign-in กลางของระบบ back-office ใช้บัญชี Microsoft Entra แล้วพาเข้าระบบปลายทางพร้อมสิทธิ์เมนูของแต่ละคน",
+      en: "The shared sign-in for the back-office systems. It uses Microsoft Entra accounts and opens each system with that person's menu permissions.",
+    },
+    shots: [
+      { file: "sso-login.webp", width: 1600, height: 706, caption: { th: "หน้า sign-in ก่อนเข้าระบบปลายทาง", en: "Sign-in page shown before the target system opens" } },
+      { file: "sso-home.webp", width: 1600, height: 706, caption: { th: "หน้ารวมระบบ รายการในภาพเป็นตัวอย่าง", en: "System launcher, with an example list" } },
+    ],
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "USER", title: { th: "พนักงาน", en: "Employee" }, sub: { th: "บัญชีองค์กร", en: "work account" } },
+        { at: [1, 0], tag: "WEB", title: { th: "หน้า sign-in", en: "Sign-in page" }, sub: { th: "ทางเข้าเดียว", en: "one entry point" } },
+        { at: [2, 0], tag: "AUTH", title: same("Auth service"), sub: { th: "ตัวตนและ session", en: "identity, session" }, kind: "core" },
+        { at: [3, 0], tag: "APP", title: same("Back-office"), sub: { th: "หลายระบบ", en: "many systems" } },
+        { at: [1, 1], tag: "IDP", title: same("Entra ID"), sub: same("Microsoft 365"), kind: "external" },
+        { at: [2, 1], tag: "RULE", title: { th: "กฎสิทธิ์", en: "Access rules" }, sub: { th: "จาก IAM", en: "from IAM" }, kind: "store" },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("OPEN") },
+        { from: [1, 0], to: [2, 0], label: same("TOKEN") },
+        { from: [2, 0], to: [3, 0], label: same("SESSION") },
+        { from: [1, 0], to: [1, 1], label: same("SIGN IN"), dashed: true },
+        { from: [2, 0], to: [2, 1], label: same("RULES") },
+      ],
+    },
+  },
+  {
     slug: "memo-online",
     name: "Memo Online",
     summary: {
@@ -99,6 +128,61 @@ export const systems: System[] = [
       en: "Automated invoices, credit notes and receipts from SAP, from the robot that retrieves the data to delivery into partner billing systems.",
     },
     pipelineOf: "sap-doc-pipeline",
+  },
+  {
+    slug: "power-automate",
+    name: "Power Automate",
+    summary: {
+      th: "ชุด cloud flow ที่เชื่อมระบบภายในเข้าด้วยกัน ทั้ง sync ข้อมูลตามรอบ รับคำขอจากระบบอื่น และแจ้งเตือนเมื่อทำงานไม่สำเร็จ",
+      en: "Cloud flows that connect internal systems: scheduled syncs, requests from other systems, and alerts when a run fails.",
+    },
+    shots: [
+      { file: "flow-room-sync.webp", width: 896, height: 1357, caption: { th: "Sync การจองห้องประชุมจาก Outlook เข้าระบบจอง", en: "Syncs meeting-room bookings from Outlook into the reservation system" } },
+      { file: "flow-vcard.webp", width: 740, height: 1470, caption: { th: "สร้างไฟล์ vCard ของนามบัตรดิจิทัล", en: "Creates the vCard files behind the digital name cards" } },
+      { file: "flow-exchange-rate.webp", width: 1176, height: 1031, caption: { th: "สั่ง desktop flow ดึงอัตราแลกเปลี่ยน และแจ้งเข้า Teams เมื่อไม่สำเร็จ", en: "Runs a desktop flow for exchange rates and posts to Teams on failure" } },
+    ],
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "START", title: { th: "ตัวเริ่มงาน", en: "Trigger" }, sub: { th: "ตั้งเวลา, HTTP", en: "schedule, HTTP" } },
+        { at: [1, 0], tag: "FLOW", title: same("Cloud flow"), sub: same("try, catch"), kind: "core" },
+        { at: [2, 0], tag: "DATA", title: { th: "ระบบภายใน", en: "Internal apps" }, sub: same("SQL Server"), kind: "store" },
+        { at: [3, 0], tag: "APP", title: { th: "ผู้ใช้งาน", en: "Users" }, sub: { th: "เห็นข้อมูลล่าสุด", en: "see current data" } },
+        { at: [0, 1], tag: "M365", title: same("Microsoft 365"), sub: same("Outlook, SharePoint"), kind: "external" },
+        { at: [1, 1], tag: "ALERT", title: same("Teams"), sub: { th: "แจ้งทีมที่ดูแล", en: "alerts the owners" }, kind: "external" },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("RUN") },
+        { from: [1, 0], to: [2, 0], label: same("WRITE") },
+        { from: [2, 0], to: [3, 0], label: same("SHOW") },
+        { from: [0, 1], to: [0, 0], label: same("EVENT") },
+        { from: [1, 0], to: [1, 1], label: same("ON ERROR"), dashed: true },
+      ],
+    },
+  },
+  {
+    slug: "sap-webservice",
+    name: "SAP Webservice",
+    summary: {
+      th: "ตัวกลางระหว่าง SAP กับระบบ back-office เปิดเป็น REST API และมี scheduled job ดึง master data ไปให้ระบบปลายทาง",
+      en: "The layer between SAP and the back-office systems: a REST API plus scheduled jobs that deliver master data to them.",
+    },
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "ERP", title: same("SAP"), sub: same("SOAP service"), kind: "external" },
+        { at: [1, 0], tag: "API", title: same("REST middleware"), sub: same("ASP.NET Core"), kind: "core" },
+        { at: [2, 0], tag: "DB", title: { th: "ข้อมูลกลาง", en: "Shared data" }, sub: same("SQL Server"), kind: "store" },
+        { at: [3, 0], tag: "APP", title: { th: "ระบบปลายทาง", en: "Consumers" }, sub: { th: "ทรัพย์สิน, งบ", en: "assets, budgets" } },
+        { at: [1, 1], tag: "JOB", title: { th: "งานตามเวลา", en: "Scheduled jobs" }, sub: same("Hangfire") },
+        { at: [2, 1], tag: "MAIL", title: { th: "แจ้งเตือน", en: "Alerts" }, sub: { th: "เมื่อ sync พลาด", en: "on failed sync" } },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("SOAP") },
+        { from: [1, 0], to: [2, 0], label: same("STORE") },
+        { from: [2, 0], to: [3, 0], label: same("READ") },
+        { from: [1, 1], to: [1, 0], label: same("TRIGGER") },
+        { from: [1, 1], to: [2, 1], label: same("ON ERROR"), dashed: true },
+      ],
+    },
   },
   {
     slug: "timesheet",
@@ -209,6 +293,33 @@ export const systems: System[] = [
     },
   },
   {
+    slug: "mxnac",
+    name: "MXNAC",
+    summary: {
+      th: "API สำหรับงานบัญชีพนักงานใน Active Directory ทั้งสร้าง แก้ไข ปิดบัญชี และ sync ข้อมูลจาก HR",
+      en: "API for employee accounts in Active Directory: create, update, disable, and sync attributes from HR data.",
+    },
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "FLOW", title: { th: "ระบบที่เรียก", en: "Callers" }, sub: { th: "flow, แอปภายใน", en: "flows, apps" } },
+        { at: [1, 0], tag: "API", title: same("MXNAC API"), sub: same("ASP.NET Core"), kind: "core" },
+        { at: [2, 0], tag: "AD", title: same("Directory"), sub: { th: "ในองค์กร", en: "on-premises" }, kind: "external" },
+        { at: [3, 0], tag: "APP", title: { th: "ระบบที่ใช้ AD", en: "AD-based apps" }, sub: { th: "ข้อมูลตรงกัน", en: "consistent data" } },
+        { at: [0, 1], tag: "HR", title: { th: "ข้อมูล HR", en: "HR data" }, sub: { th: "สังกัด, ตำแหน่ง", en: "unit, position" }, kind: "store" },
+        { at: [1, 1], tag: "SYNC", title: { th: "เทียบส่วนต่าง", en: "Compare" }, sub: { th: "แก้เฉพาะที่ต่าง", en: "changes only" } },
+        { at: [2, 1], tag: "MAIL", title: { th: "เมลสรุป", en: "Summary mail" }, sub: { th: "ผลการ sync", en: "sync results" } },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("CALL") },
+        { from: [1, 0], to: [2, 0], label: same("UPDATE") },
+        { from: [2, 0], to: [3, 0], label: same("READ") },
+        { from: [0, 1], to: [1, 1], label: same("READ") },
+        { from: [1, 1], to: [1, 0], label: same("CHANGES") },
+        { from: [1, 1], to: [2, 1], label: same("REPORT"), dashed: true },
+      ],
+    },
+  },
+  {
     slug: "e-name-card",
     name: "E-Name Card",
     summary: {
@@ -235,6 +346,196 @@ export const systems: System[] = [
         { from: [1, 0], to: [1, 1], label: same("SIGN IN"), dashed: true },
         { from: [3, 1], to: [2, 1], label: same("EXPORT") },
         { from: [2, 1], to: [2, 0], label: same("WRITE") },
+      ],
+    },
+  },
+  {
+    slug: "ethics-dashboard",
+    name: "Ethics Dashboard",
+    summary: {
+      th: "Dashboard ติดตามผลแบบทดสอบจรรยาบรรณของพนักงาน ดูได้ตามหน่วยงานและสายบังคับบัญชา",
+      en: "Dashboard for the employee code-of-conduct test, broken down by unit and reporting line.",
+    },
+    shots: [
+      { file: "ethics-overview.webp", width: 1600, height: 1000, caption: { th: "ภาพรวมความคืบหน้า", en: "Overall progress" } },
+      { file: "ethics-hex.webp", width: 1600, height: 1000, caption: { th: "ดูตามสายบังคับบัญชา", en: "Progress by reporting line" } },
+    ],
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "TEST", title: { th: "แบบทดสอบ", en: "Online test" }, sub: same("Microsoft Forms"), kind: "external" },
+        { at: [1, 0], tag: "FLOW", title: { th: "ตรวจคะแนน", en: "Scoring" }, sub: same("Power Automate") },
+        { at: [2, 0], tag: "DB", title: { th: "ผลสอบ", en: "Results" }, sub: same("SQL Server"), kind: "store" },
+        { at: [3, 0], tag: "WEB", title: same("Dashboard"), sub: same("Next.js, ECharts"), kind: "core" },
+        { at: [1, 1], tag: "MAIL", title: { th: "แจ้งผล", en: "Result mail" }, sub: { th: "ผ่าน, ไม่ผ่าน", en: "pass or fail" } },
+        { at: [2, 1], tag: "HR", title: { th: "ผังองค์กร", en: "Org chart" }, sub: { th: "สายบังคับบัญชา", en: "reporting lines" }, kind: "store" },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("SUBMIT") },
+        { from: [1, 0], to: [2, 0], label: same("SAVE") },
+        { from: [2, 0], to: [3, 0], label: same("API") },
+        { from: [1, 0], to: [1, 1], label: same("NOTIFY") },
+        { from: [2, 1], to: [2, 0], label: same("JOIN") },
+      ],
+    },
+  },
+  {
+    slug: "crisis-response",
+    name: "Crisis Response",
+    summary: {
+      th: "แอปแจ้งเหตุฉุกเฉินให้พนักงานกดรับทราบ ทำขึ้นใหม่จาก Power App เดิมโดยออกแบบให้ใช้บนมือถือเป็นหลัก",
+      en: "Emergency alerts that employees acknowledge. A mobile-first rebuild of an existing Power App.",
+    },
+    shots: [
+      { file: "crisis-alert.webp", width: 840, height: 1640, caption: { th: "เลือกสถานที่และประเภทเหตุ", en: "Choosing the location and incident type" } },
+      { file: "crisis-represent.webp", width: 840, height: 1640, caption: { th: "รับทราบแทนคนที่ตอบเองไม่ได้", en: "Acknowledging for someone who cannot respond" } },
+    ],
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "LEAD", title: { th: "ผู้แจ้งเหตุ", en: "Commander" }, sub: { th: "เลือกเหตุ, สถานที่", en: "incident, location" } },
+        { at: [1, 0], tag: "APP", title: same("Web app"), sub: { th: "กันแจ้งซ้ำ", en: "blocks duplicates" }, kind: "core" },
+        { at: [2, 0], tag: "LIST", title: same("SharePoint"), sub: { th: "รายชื่อ, สถานะ", en: "members, status" }, kind: "store" },
+        { at: [3, 0], tag: "FLOW", title: same("Power Automate"), sub: { th: "ส่งคำขอรับทราบ", en: "sends requests" } },
+        { at: [1, 1], tag: "COUNT", title: { th: "ตัวนับ", en: "Live count" }, sub: { th: "ตอบแล้วกี่คน", en: "who has responded" } },
+        { at: [3, 1], tag: "USER", title: { th: "พนักงาน", en: "Employees" }, sub: { th: "กดรับทราบ", en: "acknowledge" } },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("ALERT") },
+        { from: [1, 0], to: [2, 0], label: same("SAVE") },
+        { from: [2, 0], to: [3, 0], label: same("TRIGGER") },
+        { from: [3, 0], to: [3, 1], label: same("SEND") },
+        { from: [1, 0], to: [1, 1] },
+      ],
+    },
+  },
+  {
+    slug: "key-initiative",
+    name: "Key Initiative Update",
+    summary: {
+      th: "เว็บอัปเดตความคืบหน้าของโครงการสำคัญ ทำงานบน SharePoint list เดิมผ่าน Microsoft Graph",
+      en: "Progress updates for key initiatives, working on the existing SharePoint list through Microsoft Graph.",
+    },
+    shots: [
+      { file: "key-initiative.webp", width: 1600, height: 765, caption: { th: "รายการโครงการและความคืบหน้าล่าสุด", en: "Initiative list and latest progress" } },
+    ],
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "USER", title: { th: "เจ้าของโครงการ", en: "Owner" }, sub: { th: "เห็นเฉพาะของตน", en: "own records only" } },
+        { at: [1, 0], tag: "WEB", title: same("Web app"), sub: same("Next.js"), kind: "core" },
+        { at: [2, 0], tag: "API", title: same("Backend"), sub: { th: "ตรวจสิทธิ์", en: "checks access" } },
+        { at: [3, 0], tag: "LIST", title: same("SharePoint"), sub: same("Microsoft Graph"), kind: "store" },
+        { at: [2, 1], tag: "MAIL", title: { th: "เมลแจ้ง", en: "Email" }, sub: { th: "เมื่อมีการแก้", en: "on each update" } },
+        { at: [3, 1], tag: "LOG", title: { th: "ประวัติแก้ไข", en: "Change log" }, sub: { th: "ค่าเดิม, ค่าใหม่", en: "old and new" } },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("UPDATE") },
+        { from: [1, 0], to: [2, 0], label: same("CALL") },
+        { from: [2, 0], to: [3, 0], label: same("SAVE") },
+        { from: [2, 0], to: [2, 1] },
+        { from: [3, 0], to: [3, 1] },
+      ],
+    },
+  },
+  {
+    slug: "arm",
+    name: "ARM",
+    summary: {
+      th: "ระบบติดตามลูกหนี้รายเดือน ตั้งแต่นำเข้าข้อมูล แยกสถานะหนี้ จนถึงส่งเมลให้ฝ่ายขายและลูกค้า",
+      en: "Monthly receivables follow-up, from import and classification to emails for sales and customers.",
+    },
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "ERP", title: same("SAP"), sub: { th: "ไฟล์ลูกหนี้", en: "receivables file" }, kind: "external" },
+        { at: [1, 0], tag: "LOAD", title: { th: "นำเข้า, ตรวจ", en: "Import, verify" }, sub: { th: "รายเดือน", en: "monthly" } },
+        { at: [2, 0], tag: "SPLIT", title: { th: "แยกสถานะหนี้", en: "Classify" }, sub: { th: "ตามอายุหนี้", en: "by age of debt" }, kind: "core" },
+        { at: [3, 0], tag: "MAIL", title: { th: "เมลฝ่ายขาย", en: "Sales email" }, sub: { th: "รายผู้ดูแล", en: "per account owner" } },
+        { at: [1, 1], tag: "MAIL", title: { th: "เมลทวงหนี้", en: "Reminder" }, sub: { th: "เลือกราย invoice", en: "chosen invoices" } },
+        { at: [2, 1], tag: "STATUS", title: { th: "อัปเดตสถานะ", en: "Status update" }, sub: { th: "พร้อมหมายเหตุ", en: "with remarks" } },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("IMPORT") },
+        { from: [1, 0], to: [2, 0], label: same("CHECK") },
+        { from: [2, 0], to: [3, 0], label: same("SEND") },
+        { from: [1, 0], to: [1, 1], label: same("REMIND") },
+        { from: [2, 0], to: [2, 1], label: same("REVIEW") },
+      ],
+    },
+  },
+  {
+    slug: "erm",
+    name: "ERM",
+    summary: {
+      th: "ทะเบียนความเสี่ยงองค์กรรายไตรมาส มีรอบทบทวน แผนจัดการ และรายงาน risk map",
+      en: "Quarterly enterprise risk register with a review cycle, treatment plans and risk-map reports.",
+    },
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "OWNER", title: { th: "เจ้าของ", en: "Risk owner" }, sub: { th: "ประเมิน, วางแผน", en: "assess and plan" } },
+        { at: [1, 0], tag: "RISK", title: { th: "ทะเบียน", en: "Risk register" }, sub: { th: "รายไตรมาส", en: "quarterly" }, kind: "core" },
+        { at: [2, 0], tag: "REVIEW", title: { th: "ทบทวน", en: "Review" }, sub: { th: "ผู้ดูแลหน่วยงาน", en: "administrators" } },
+        { at: [3, 0], tag: "NEXT", title: { th: "ไตรมาสถัดไป", en: "Next quarter" }, sub: { th: "ยกยอดอัตโนมัติ", en: "carried forward" } },
+        { at: [0, 1], tag: "MAIL", title: { th: "แจ้งเตือน", en: "Reminders" }, sub: { th: "ตามรอบ", en: "each period" } },
+        { at: [1, 1], tag: "REPORT", title: { th: "รายงาน", en: "Reports" }, sub: same("risk map, KRI") },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("RECORD") },
+        { from: [1, 0], to: [2, 0], label: same("SUBMIT") },
+        { from: [2, 0], to: [3, 0], label: same("APPROVE") },
+        { from: [0, 1], to: [0, 0], label: same("REMIND") },
+        { from: [1, 0], to: [1, 1] },
+      ],
+    },
+  },
+  {
+    slug: "express-net",
+    name: "Express.Net",
+    summary: {
+      th: "API รับแจ้งการชำระเงินจากธนาคาร บันทึกรายการ แล้วส่งต่อให้ระบบบริการที่เกี่ยวข้อง พร้อมหน้า monitor สำหรับเจ้าหน้าที่",
+      en: "Receives payment notifications from the bank, records them and forwards each to the right service, with a monitoring page for staff.",
+    },
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "BANK", title: { th: "ธนาคาร", en: "Bank" }, sub: { th: "แจ้งชำระเงิน", en: "payment notice" }, kind: "external" },
+        { at: [1, 0], tag: "API", title: same("Payment API"), sub: { th: "ตรวจผู้เรียก", en: "authenticated" }, kind: "core" },
+        { at: [2, 0], tag: "ROUTE", title: { th: "ส่งต่อ", en: "Forwarding" }, sub: { th: "ตามรหัสบริการ", en: "by service code" } },
+        { at: [3, 0], tag: "SVC", title: { th: "ระบบบริการ", en: "Services" }, sub: { th: "รับยอดชำระ", en: "receive payments" } },
+        { at: [0, 1], tag: "STAFF", title: { th: "หน้า monitor", en: "Monitor" }, sub: { th: "ดูรายการ", en: "transactions" } },
+        { at: [1, 1], tag: "DB", title: { th: "รายการชำระ", en: "Payments" }, sub: same("MySQL"), kind: "store" },
+        { at: [2, 1], tag: "ALERT", title: same("Teams"), sub: { th: "แจ้งเจ้าหน้าที่", en: "staff alerts" }, kind: "external" },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("NOTIFY") },
+        { from: [1, 0], to: [2, 0], label: same("ROUTE") },
+        { from: [2, 0], to: [3, 0], label: same("POST") },
+        { from: [1, 0], to: [1, 1], label: same("STORE") },
+        { from: [1, 1], to: [0, 1], label: same("VIEW") },
+        { from: [2, 0], to: [2, 1], label: same("ALERT"), dashed: true },
+      ],
+    },
+  },
+  {
+    slug: "mailcenter",
+    name: "MailCenter",
+    summary: {
+      th: "คิวอีเมลกลางที่ระบบอื่นฝากส่ง พร้อมหน้าติดตามสถานะ งานที่ทำคือเพิ่มช่องทางฝากส่งผ่าน HTTP และตัวส่งบน Power Automate",
+      en: "A shared email queue other systems send through, with a status page. My part was the HTTP intake and a Power Automate sender.",
+    },
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "APP", title: { th: "ระบบงาน", en: "Applications" }, sub: { th: "ฝากส่งเมล", en: "submit mail" } },
+        { at: [1, 0], tag: "QUEUE", title: { th: "คิวเมล", en: "Mail queue" }, sub: same("SQL Server"), kind: "core" },
+        { at: [2, 0], tag: "SEND", title: { th: "ตัวส่ง", en: "Sender" }, sub: { th: "ทำงานตามรอบ", en: "runs on schedule" } },
+        { at: [3, 0], tag: "USER", title: { th: "ผู้รับ", en: "Recipients" }, sub: { th: "เมล, ไฟล์แนบ", en: "mail, attachments" } },
+        { at: [0, 1], tag: "APP", title: { th: "ระบบอื่น", en: "Other systems" }, sub: { th: "เรียกผ่าน HTTP", en: "over HTTP" } },
+        { at: [1, 1], tag: "HTTP", title: same("HTTP flow"), sub: same("Power Automate") },
+        { at: [2, 1], tag: "WEB", title: { th: "ติดตามสถานะ", en: "Monitor" }, sub: { th: "ยกเลิกได้", en: "can cancel" } },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("ENQUEUE") },
+        { from: [1, 0], to: [2, 0], label: same("PICK UP") },
+        { from: [2, 0], to: [3, 0], label: same("SEND") },
+        { from: [0, 1], to: [1, 1], label: same("CALL") },
+        { from: [1, 1], to: [1, 0], label: same("ENQUEUE") },
+        { from: [2, 0], to: [2, 1], label: same("STATUS") },
       ],
     },
   },
