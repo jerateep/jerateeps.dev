@@ -1,3 +1,4 @@
+import type { Icon } from "../components/PipelineDiagram";
 import type { L } from "./profile";
 
 /**
@@ -10,7 +11,7 @@ import type { L } from "./profile";
 type Point = readonly [col: 0 | 1 | 2 | 3, row: 0 | 1];
 
 export type Flow = {
-  nodes: { at: Point; tag: string; title: L; sub: L; kind?: "core" | "external" | "store" }[];
+  nodes: { at: Point; tag: string; title: L; sub: L; kind?: "core" | "external" | "store"; icon?: Icon }[];
   /** เส้นตรงแนวนอนหรือแนวตั้งเท่านั้น */
   edges: { from: Point; to: Point; label?: L; dashed?: boolean }[];
 };
@@ -144,8 +145,8 @@ export const systems: System[] = [
     diagram: {
       nodes: [
         { at: [0, 0], tag: "START", title: { th: "ตัวเริ่มงาน", en: "Trigger" }, sub: { th: "ตั้งเวลา, HTTP", en: "schedule, HTTP" } },
-        { at: [1, 0], tag: "FLOW", title: same("Cloud flow"), sub: same("try, catch"), kind: "core" },
-        { at: [2, 0], tag: "DATA", title: { th: "ระบบภายใน", en: "Internal apps" }, sub: same("SQL Server"), kind: "store" },
+        { at: [1, 0], tag: "FLOW", title: same("Cloud flow"), sub: same("Power Automate"), kind: "core", icon: "power-automate" },
+        { at: [2, 0], tag: "DATA", title: { th: "ระบบภายใน", en: "Internal apps" }, sub: same("SQL Server"), kind: "store", icon: "sql-server" },
         { at: [3, 0], tag: "APP", title: { th: "ผู้ใช้งาน", en: "Users" }, sub: { th: "เห็นข้อมูลล่าสุด", en: "see current data" } },
         { at: [0, 1], tag: "M365", title: same("Microsoft 365"), sub: same("Outlook, SharePoint"), kind: "external" },
         { at: [1, 1], tag: "ALERT", title: same("Teams"), sub: { th: "แจ้งทีมที่ดูแล", en: "alerts the owners" }, kind: "external" },
@@ -170,7 +171,7 @@ export const systems: System[] = [
       nodes: [
         { at: [0, 0], tag: "ERP", title: same("SAP"), sub: same("SOAP service"), kind: "external" },
         { at: [1, 0], tag: "API", title: same("REST middleware"), sub: same("ASP.NET Core"), kind: "core" },
-        { at: [2, 0], tag: "DB", title: { th: "ข้อมูลกลาง", en: "Shared data" }, sub: same("SQL Server"), kind: "store" },
+        { at: [2, 0], tag: "DB", title: { th: "ข้อมูลกลาง", en: "Shared data" }, sub: same("SQL Server"), kind: "store", icon: "sql-server" },
         { at: [3, 0], tag: "APP", title: { th: "ระบบปลายทาง", en: "Consumers" }, sub: { th: "ทรัพย์สิน, งบ", en: "assets, budgets" } },
         { at: [1, 1], tag: "JOB", title: { th: "งานตามเวลา", en: "Scheduled jobs" }, sub: same("Hangfire") },
         { at: [2, 1], tag: "MAIL", title: { th: "แจ้งเตือน", en: "Alerts" }, sub: { th: "เมื่อ sync พลาด", en: "on failed sync" } },
@@ -199,7 +200,7 @@ export const systems: System[] = [
         { at: [0, 0], tag: "USER", title: { th: "หน่วยงาน", en: "Department" }, sub: { th: "กรอกรายเดือน", en: "monthly entry" } },
         { at: [1, 0], tag: "SPLIT", title: { th: "แบ่งสัดส่วน", en: "Allocation" }, sub: { th: "tree, chart", en: "tree, chart" }, kind: "core" },
         { at: [2, 0], tag: "API", title: { th: "ตรวจยอดรวม", en: "Validation" }, sub: { th: "ไม่เกิน 100%", en: "up to 100%" } },
-        { at: [3, 0], tag: "DB", title: { th: "ข้อมูลรายเดือน", en: "Monthly data" }, sub: same("SQL Server"), kind: "store" },
+        { at: [3, 0], tag: "DB", title: { th: "ข้อมูลรายเดือน", en: "Monthly data" }, sub: same("SQL Server"), kind: "store", icon: "sql-server" },
         { at: [2, 1], tag: "TRACK", title: { th: "ติดตามการส่ง", en: "Tracking" }, sub: { th: "รายหน่วยงาน", en: "by department" } },
         { at: [3, 1], tag: "REPORT", title: { th: "รายงาน", en: "Reports" }, sub: { th: "Excel", en: "Excel" } },
       ],
@@ -277,7 +278,7 @@ export const systems: System[] = [
     diagram: {
       nodes: [
         { at: [0, 0], tag: "HR", title: { th: "ข้อมูลพนักงาน", en: "HR data" }, sub: { th: "เข้า, ย้าย", en: "join, move" } },
-        { at: [1, 0], tag: "FLOW", title: same("Cloud flow"), sub: same("Power Automate") },
+        { at: [1, 0], tag: "FLOW", title: same("Cloud flow"), sub: same("Power Automate"), icon: "power-automate" },
         { at: [2, 0], tag: "API", title: same("Web API"), sub: { th: "สั่งงาน directory", en: "runs the changes" }, kind: "core" },
         { at: [3, 0], tag: "AD", title: same("Directory"), sub: same("Active Directory"), kind: "external" },
         { at: [1, 1], tag: "BATCH", title: { th: "งานลาออก", en: "Leaver job" }, sub: { th: "ทำงานรายวัน", en: "runs daily" } },
@@ -332,11 +333,11 @@ export const systems: System[] = [
     diagram: {
       nodes: [
         { at: [0, 0], tag: "USER", title: { th: "พนักงาน", en: "Employee" }, sub: { th: "เปิดนามบัตร", en: "opens the card" } },
-        { at: [1, 0], tag: "WEB", title: same("E-Name Card"), sub: same(".NET, Kubernetes"), kind: "core" },
+        { at: [1, 0], tag: "WEB", title: same("E-Name Card"), sub: same(".NET, Kubernetes"), kind: "core", icon: "kubernetes" },
         { at: [2, 0], tag: "FILE", title: same("Blob Storage"), sub: { th: "ไฟล์ contact", en: "contact files" }, kind: "store" },
         { at: [3, 0], tag: "PHONE", title: { th: "มือถือผู้รับ", en: "Any phone" }, sub: { th: "บันทึกรายชื่อ", en: "saves contact" } },
         { at: [1, 1], tag: "SSO", title: same("Entra ID"), sub: { th: "บัญชีองค์กร", en: "work account" }, kind: "external" },
-        { at: [2, 1], tag: "FLOW", title: same("Cloud flow"), sub: same("Power Automate") },
+        { at: [2, 1], tag: "FLOW", title: same("Cloud flow"), sub: same("Power Automate"), icon: "power-automate" },
         { at: [3, 1], tag: "HR", title: { th: "ข้อมูลพนักงาน", en: "HR data" }, sub: { th: "ชื่อ, ตำแหน่ง", en: "name, position" } },
       ],
       edges: [
@@ -363,8 +364,8 @@ export const systems: System[] = [
     diagram: {
       nodes: [
         { at: [0, 0], tag: "TEST", title: { th: "แบบทดสอบ", en: "Online test" }, sub: same("Microsoft Forms"), kind: "external" },
-        { at: [1, 0], tag: "FLOW", title: { th: "ตรวจคะแนน", en: "Scoring" }, sub: same("Power Automate") },
-        { at: [2, 0], tag: "DB", title: { th: "ผลสอบ", en: "Results" }, sub: same("SQL Server"), kind: "store" },
+        { at: [1, 0], tag: "FLOW", title: { th: "ตรวจคะแนน", en: "Scoring" }, sub: same("Power Automate"), icon: "power-automate" },
+        { at: [2, 0], tag: "DB", title: { th: "ผลสอบ", en: "Results" }, sub: same("SQL Server"), kind: "store", icon: "sql-server" },
         { at: [3, 0], tag: "WEB", title: same("Dashboard"), sub: same("Next.js, ECharts"), kind: "core" },
         { at: [1, 1], tag: "MAIL", title: { th: "แจ้งผล", en: "Result mail" }, sub: { th: "ผ่าน, ไม่ผ่าน", en: "pass or fail" } },
         { at: [2, 1], tag: "HR", title: { th: "ผังองค์กร", en: "Org chart" }, sub: { th: "สายบังคับบัญชา", en: "reporting lines" }, kind: "store" },
@@ -394,7 +395,7 @@ export const systems: System[] = [
         { at: [0, 0], tag: "LEAD", title: { th: "ผู้แจ้งเหตุ", en: "Commander" }, sub: { th: "เลือกเหตุ, สถานที่", en: "incident, location" } },
         { at: [1, 0], tag: "APP", title: same("Web app"), sub: { th: "กันแจ้งซ้ำ", en: "blocks duplicates" }, kind: "core" },
         { at: [2, 0], tag: "LIST", title: same("SharePoint"), sub: { th: "รายชื่อ, สถานะ", en: "members, status" }, kind: "store" },
-        { at: [3, 0], tag: "FLOW", title: same("Power Automate"), sub: { th: "ส่งคำขอรับทราบ", en: "sends requests" } },
+        { at: [3, 0], tag: "FLOW", title: same("Power Automate"), sub: { th: "ส่งคำขอรับทราบ", en: "sends requests" }, icon: "power-automate" },
         { at: [1, 1], tag: "COUNT", title: { th: "ตัวนับ", en: "Live count" }, sub: { th: "ตอบแล้วกี่คน", en: "who has responded" } },
         { at: [3, 1], tag: "USER", title: { th: "พนักงาน", en: "Employees" }, sub: { th: "กดรับทราบ", en: "acknowledge" } },
       ],
@@ -499,7 +500,7 @@ export const systems: System[] = [
         { at: [2, 0], tag: "ROUTE", title: { th: "ส่งต่อ", en: "Forwarding" }, sub: { th: "ตามรหัสบริการ", en: "by service code" } },
         { at: [3, 0], tag: "SVC", title: { th: "ระบบบริการ", en: "Services" }, sub: { th: "รับยอดชำระ", en: "receive payments" } },
         { at: [0, 1], tag: "STAFF", title: { th: "หน้า monitor", en: "Monitor" }, sub: { th: "ดูรายการ", en: "transactions" } },
-        { at: [1, 1], tag: "DB", title: { th: "รายการชำระ", en: "Payments" }, sub: same("MySQL"), kind: "store" },
+        { at: [1, 1], tag: "DB", title: { th: "รายการชำระ", en: "Payments" }, sub: same("MySQL"), kind: "store", icon: "mysql" },
         { at: [2, 1], tag: "ALERT", title: same("Teams"), sub: { th: "แจ้งเจ้าหน้าที่", en: "staff alerts" }, kind: "external" },
       ],
       edges: [
@@ -522,11 +523,11 @@ export const systems: System[] = [
     diagram: {
       nodes: [
         { at: [0, 0], tag: "APP", title: { th: "ระบบงาน", en: "Applications" }, sub: { th: "ฝากส่งเมล", en: "submit mail" } },
-        { at: [1, 0], tag: "QUEUE", title: { th: "คิวเมล", en: "Mail queue" }, sub: same("SQL Server"), kind: "core" },
+        { at: [1, 0], tag: "QUEUE", title: { th: "คิวเมล", en: "Mail queue" }, sub: same("SQL Server"), kind: "core", icon: "sql-server" },
         { at: [2, 0], tag: "SEND", title: { th: "ตัวส่ง", en: "Sender" }, sub: { th: "ทำงานตามรอบ", en: "runs on schedule" } },
         { at: [3, 0], tag: "USER", title: { th: "ผู้รับ", en: "Recipients" }, sub: { th: "เมล, ไฟล์แนบ", en: "mail, attachments" } },
         { at: [0, 1], tag: "APP", title: { th: "ระบบอื่น", en: "Other systems" }, sub: { th: "เรียกผ่าน HTTP", en: "over HTTP" } },
-        { at: [1, 1], tag: "HTTP", title: same("HTTP flow"), sub: same("Power Automate") },
+        { at: [1, 1], tag: "HTTP", title: same("HTTP flow"), sub: same("Power Automate"), icon: "power-automate" },
         { at: [2, 1], tag: "WEB", title: { th: "ติดตามสถานะ", en: "Monitor" }, sub: { th: "ยกเลิกได้", en: "can cancel" } },
       ],
       edges: [
@@ -553,9 +554,9 @@ export const systems: System[] = [
     diagram: {
       nodes: [
         { at: [0, 0], tag: "TEAM", title: { th: "ผู้ดูแลเนื้อหา", en: "Content team" }, sub: { th: "ไม่ต้องเขียนโค้ด", en: "no code needed" } },
-        { at: [1, 0], tag: "APP", title: { th: "แอปจัดการ", en: "Admin app" }, sub: same("Power Apps") },
-        { at: [2, 0], tag: "DB", title: same("Dataverse"), sub: { th: "ข่าว, เอกสาร", en: "news, documents" }, kind: "store" },
-        { at: [3, 0], tag: "WEB", title: same("Power Pages"), sub: { th: "หน้าเว็บ", en: "web pages" }, kind: "core" },
+        { at: [1, 0], tag: "APP", title: { th: "แอปจัดการ", en: "Admin app" }, sub: same("Power Apps"), icon: "power-apps" },
+        { at: [2, 0], tag: "DB", title: same("Dataverse"), sub: { th: "ข่าว, เอกสาร", en: "news, documents" }, kind: "store", icon: "dataverse" },
+        { at: [3, 0], tag: "WEB", title: same("Power Pages"), sub: { th: "หน้าเว็บ", en: "web pages" }, kind: "core", icon: "power-pages" },
         { at: [2, 1], tag: "FILE", title: same("SharePoint"), sub: { th: "สำเนาไฟล์", en: "file copies" }, kind: "external" },
         { at: [3, 1], tag: "USER", title: { th: "พนักงาน", en: "Employees" }, sub: { th: "บัญชีองค์กร", en: "work account" } },
       ],

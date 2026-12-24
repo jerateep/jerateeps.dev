@@ -39,7 +39,7 @@ export function FlowDiagram({ flow, lang, title }: { flow: Flow; lang: Locale; t
           );
         })}
         {flow.nodes.map((n) => (
-          <Node key={`${n.at}`} c={n.at[0]} r={n.at[1]} tag={n.tag} title={n.title[lang]} sub={n.sub[lang]} kind={n.kind} />
+          <Node key={`${n.at}`} c={n.at[0]} r={n.at[1]} tag={n.tag} title={n.title[lang]} sub={n.sub[lang]} kind={n.kind} icon={n.icon} />
         ))}
       </svg>
     </div>

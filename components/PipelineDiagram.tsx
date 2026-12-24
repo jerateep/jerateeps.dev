@@ -43,6 +43,19 @@ function labelWidth(text: string) {
 
 export type Kind = "step" | "core" | "external" | "store";
 
+/** โลโก้ผลิตภัณฑ์ที่ใช้ทั่วไป ไฟล์อยู่ใน public/icons — ห้ามใส่โลโก้บริษัทหรือคู่ค้า */
+export type Icon =
+  | "dataverse"
+  | "kubernetes"
+  | "mysql"
+  | "power-apps"
+  | "power-automate"
+  | "power-pages"
+  | "python"
+  | "sql-server";
+
+const ICON = 24;
+
 export function Node({
   c,
   r,
@@ -50,6 +63,7 @@ export function Node({
   title,
   sub,
   kind = "step",
+  icon,
 }: {
   c: number;
   r: number;
@@ -57,6 +71,7 @@ export function Node({
   title: string;
   sub: string;
   kind?: Kind;
+  icon?: Icon;
 }) {
   const x = COL[c];
   const y = ROW[r];
@@ -102,6 +117,7 @@ export function Node({
       >
         {tag}
       </text>
+      {icon && <image href={`/icons/${icon}.svg`} x={x + W - 10 - ICON} y={y + 8} width={ICON} height={ICON} />}
       <text x={x + 12} y={y + 47} fontSize={17} fontWeight={600} className="fill-fg">
         {title}
       </text>
@@ -239,10 +255,10 @@ export function PipelineDiagram({
           <Node c={0} r={0} tag="USER" title={s("user")} sub={s("userSub")} />
           <Node c={1} r={0} tag="WEB" title={s("portal")} sub={s("portalSub")} />
           <Node c={2} r={0} tag="QUEUE" title={s("queue")} sub={s("queueSub")} />
-          <Node c={3} r={0} tag="RPA" title={s("robot")} sub={s("robotSub")} />
+          <Node c={3} r={0} tag="RPA" title={s("robot")} sub={s("robotSub")} icon="power-automate" />
           <Node c={4} r={0} tag="ERP" title={s("erp")} sub={s("erpSub")} kind="external" />
-          <Node c={3} r={1} tag="PARSE" title={s("parser")} sub={s("parserSub")} kind="core" />
-          <Node c={2} r={1} tag="DB" title={s("store")} sub={s("storeSub")} kind="store" />
+          <Node c={3} r={1} tag="PARSE" title={s("parser")} sub={s("parserSub")} kind="core" icon="python" />
+          <Node c={2} r={1} tag="DB" title={s("store")} sub={s("storeSub")} kind="store" icon="sql-server" />
           <Node c={1} r={1} tag="RENDER" title={s("render")} sub={s("renderSub")} />
           <Node c={0} r={1} tag="EXT" title={s("partner")} sub={s("partnerSub")} kind="external" />
 
