@@ -86,11 +86,80 @@ export const systems: System[] = [
     },
     stack: ["Python", ".NET", "JasperReports", "RabbitMQ", "SQL Server", "Docker", "Power Automate Desktop", "SAP"],
     shots: [
-      { file: "sapdoc-output.webp", width: 2200, height: 1040, wide: true, caption: { th: "ใบแจ้งหนี้ ใบลดหนี้ และใบเสร็จที่ render จาก template JasperReports ของระบบ ใช้บริษัทและยอดเงินสมมติ", en: "Invoice, credit note and receipt rendered from the system's JasperReports templates, with a made-up company and amounts" } },
+      { file: "sapdoc-output.webp", width: 2200, height: 1040, wide: true, caption: { th: "ใบแจ้งหนี้ ใบลดหนี้ และใบเสร็จที่ render จาก template JasperReports ของระบบ", en: "Invoice, credit note and receipt rendered from the system's JasperReports templates" } },
       { file: "sapdoc-list.webp", width: 1600, height: 819, caption: { th: "รายการเอกสารที่ดึงจาก SAP และสถานะไฟล์ PDF", en: "Documents retrieved from SAP and the state of each PDF" } },
       { file: "sapdoc-edit.webp", width: 1600, height: 1699, caption: { th: "แก้ข้อมูลในเอกสาร แล้วดู PDF ก่อนบันทึก", en: "Correcting a document and previewing the PDF before saving" } },
     ],
     pipelineOf: "sap-doc-pipeline",
+  },
+  {
+    slug: "ai-development",
+    name: "AI in Development",
+    summary: {
+      th: "วิธีที่ใช้ AI ช่วยพัฒนาและดูแลระบบในหน้านี้ โดยเก็บความรู้ของแต่ละระบบไว้ใน second brain ให้ Claude Code อ่านก่อนเริ่มงาน และบันทึกสิ่งที่เจอกลับเข้าไปเมื่อทำเสร็จ",
+      en: "How AI helps build and maintain the systems on this page. A second brain holds what is known about each system. Claude Code reads it before starting, and new findings are written back afterwards.",
+    },
+    stack: ["Claude Code", "Obsidian", "Git", "Python", "Subagents", "Skills", "Hooks", "MCP"],
+    notes: [
+      { th: "Second brain: โน้ตใน Obsidian แยกโฟลเดอร์ตามระบบ เก็บเหตุผลของการออกแบบ ปัญหาที่เคยเจอ และเรื่องที่ตัดสินใจแล้ว ซึ่งหาไม่ได้จากโค้ด", en: "Second brain: Obsidian notes in one folder per system, recording design reasons, known problems and past decisions that the code does not show." },
+      { th: "Hook: เปิดงานใหม่ สคริปต์จะส่งสารบัญความรู้ให้ AI และเมื่อ commit จะเตือนให้จดสิ่งที่ได้เรียนรู้กลับเข้า second brain", en: "Hooks: a script gives the AI the knowledge index when a session starts, and a reminder at commit time asks for new findings to be written back." },
+      { th: "Skill: งานที่ทำซ้ำเขียนเป็นขั้นตอนให้ AI ทำเหมือนกันทุกครั้ง เช่น deploy ทดสอบหน้าเว็บ และเขียนเอกสาร change", en: "Skills: repeated work is written as steps the AI follows each time, such as deploying, testing web pages and drafting change records." },
+      { th: "Agent สำหรับ EDI: แบ่งเป็น 6 บทบาทเพื่ออ่านโค้ด ASP.NET Web Forms กับ Oracle ได้แก่ ตัวกระจายงาน หาบั๊ก วิเคราะห์การย้ายระบบ ไล่ขั้นตอนธุรกิจ เขียนเอกสารเทคนิค และเขียนคู่มือผู้ใช้", en: "Agents for EDI: six roles for reading ASP.NET Web Forms and Oracle code. One routes the work, and the others look for bugs, assess migration, trace business flows, write technical documents and write user manuals." },
+    ],
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "DEV", title: { th: "ผู้พัฒนา", en: "Developer" }, sub: { th: "สั่งงาน, ตรวจผล", en: "asks, reviews" } },
+        { at: [1, 0], tag: "AI", title: same("Claude Code"), sub: { th: "อ่านความรู้ก่อน", en: "reads notes first" }, kind: "core" },
+        { at: [2, 0], tag: "CODE", title: { th: "โค้ดของระบบ", en: "System code" }, sub: { th: "แยกตามระบบ", en: "one per system" } },
+        { at: [3, 0], tag: "AGENT", title: same("EDI agents"), sub: { th: "6 บทบาท", en: "six roles" } },
+        { at: [0, 1], tag: "SKILL", title: same("Skills"), sub: { th: "ขั้นตอนงานซ้ำ", en: "repeatable steps" } },
+        { at: [1, 1], tag: "KNOW", title: same("Second brain"), sub: same("Obsidian"), kind: "store" },
+        { at: [2, 1], tag: "NOTE", title: { th: "สิ่งที่เรียนรู้", en: "Findings" }, sub: { th: "จดเมื่อ commit", en: "noted at commit" } },
+        { at: [3, 1], tag: "DOC", title: { th: "ผลวิเคราะห์", en: "Analysis" }, sub: { th: "บั๊ก, flow, คู่มือ", en: "bugs, flows, guides" } },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("TASK") },
+        { from: [1, 0], to: [2, 0], label: same("EDIT") },
+        { from: [3, 0], to: [2, 0], label: same("READ") },
+        { from: [3, 0], to: [3, 1], label: same("WRITE") },
+        { from: [2, 0], to: [2, 1], label: same("COMMIT") },
+        { from: [2, 1], to: [1, 1], label: same("SAVE") },
+        { from: [1, 1], to: [1, 0], label: same("READ") },
+        { from: [0, 1], to: [1, 1] },
+      ],
+    },
+  },
+  {
+    slug: "backoffice-mcp",
+    name: "Back-office MCP Server",
+    summary: {
+      th: "MCP server ที่ให้ AI ค้นโครงสร้างและอ่านข้อมูลจากฐานข้อมูลภายในได้โดยแก้ไขไม่ได้ ออกแบบเองและให้ Claude ช่วยเขียนโค้ด ตอนนี้อยู่ในขั้นทดลองใช้",
+      en: "An MCP server that lets AI look up the structure of internal databases and read from them, without being able to change anything. I made it with Claude helping to write the code. It is at the pilot stage.",
+    },
+    stack: [".NET 10", "C#", "Model Context Protocol", "SQL Server", "ScriptDom", "SOAP", "xUnit", "Claude Code"],
+    notes: [
+      { th: "มี tool ให้ AI เรียก 7 ตัว สำหรับดูรายชื่อฐานข้อมูล ตาราง และ stored procedure อ่านโค้ด ค้นหาข้อความในโค้ด และ query ข้อมูล", en: "Seven tools let the AI list databases, tables and stored procedures, read and search their code, and run a query." },
+      { th: "ตรวจ SQL ด้วย parser ก่อนส่งไปฐานข้อมูล รับเฉพาะ SELECT คำสั่งเดียว และจำกัดจำนวนแถว เวลา และจำนวน query ที่รันพร้อมกัน", en: "A parser checks each query first. Only a single SELECT is accepted, with limits on rows, time and queries running at once." },
+      { th: "สิทธิ์แยกตามกลุ่ม tool ถ้าไม่ได้รับสิทธิ์จะมองไม่เห็น tool นั้น และทุกครั้งที่เรียกจะบันทึกว่าใครเรียกอะไร", en: "Permission is given per group of tools. Without it a tool is not even listed, and every call is logged with who made it." },
+      { th: "แบบ HTTP ใช้ SSO กับสิทธิ์จาก IAM ชุดเดียวกับระบบอื่น ส่วนโครงแยกเป็น module เพื่อเพิ่มระบบอื่นภายหลังได้", en: "The HTTP version uses the same SSO and IAM permissions as other systems. The code is split into modules so more systems can be added later." },
+    ],
+    diagram: {
+      nodes: [
+        { at: [0, 0], tag: "CLIENT", title: same("Claude Code"), sub: { th: "เรียก tool", en: "calls tools" } },
+        { at: [1, 0], tag: "MCP", title: same("MCP server"), sub: same(".NET 10"), kind: "core", icon: "dotnet" },
+        { at: [2, 0], tag: "GUARD", title: { th: "ตรวจ SQL", en: "SQL check" }, sub: { th: "SELECT เท่านั้น", en: "SELECT only" } },
+        { at: [3, 0], tag: "DB", title: { th: "ข้อมูลภายใน", en: "Internal data" }, sub: { th: "อ่านอย่างเดียว", en: "read only" }, kind: "store", icon: "sql-server" },
+        { at: [0, 1], tag: "ACCESS", title: same("SSO + IAM"), sub: { th: "key และสิทธิ์", en: "key, permissions" } },
+        { at: [1, 1], tag: "LOG", title: same("Audit log"), sub: { th: "ใครเรียกอะไร", en: "who called what" }, kind: "store" },
+      ],
+      edges: [
+        { from: [0, 0], to: [1, 0], label: same("MCP") },
+        { from: [1, 0], to: [2, 0], label: same("QUERY") },
+        { from: [2, 0], to: [3, 0], label: same("SELECT") },
+        { from: [0, 1], to: [0, 0], label: same("KEY") },
+        { from: [1, 0], to: [1, 1], label: same("RECORD") },
+      ],
+    },
   },
   {
     slug: "iam",
@@ -133,7 +202,7 @@ export const systems: System[] = [
     shots: [
       { file: "sso-login.webp", width: 1600, height: 706, caption: { th: "หน้า sign-in ก่อนเข้าระบบปลายทาง", en: "Sign-in page shown before the target system opens" } },
       { file: "sso-home.webp", width: 1600, height: 706, caption: { th: "หน้ารวมระบบ รายการในภาพเป็นตัวอย่าง", en: "System launcher, with an example list" } },
-      { file: "flow-app-list.webp", width: 1008, height: 983, caption: { th: "Flow ที่หน้ารวมระบบเรียกผ่าน HTTP อ่านรายการระบบจาก Dataverse แล้วส่งกลับเป็น JSON (ภาพจากชุดพัฒนา)", en: "The launcher calls this flow over HTTP. It reads the system list from Dataverse and returns JSON (development copy shown)" } },
+      { file: "flow-app-list.webp", width: 1008, height: 983, caption: { th: "Flow ที่หน้ารวมระบบเรียกผ่าน HTTP อ่านรายการระบบจาก Dataverse แล้วส่งกลับเป็น JSON", en: "The launcher calls this flow over HTTP. It reads the system list from Dataverse and returns JSON" } },
     ],
     diagram: {
       nodes: [
@@ -204,7 +273,7 @@ export const systems: System[] = [
       { th: "คนเป็นผู้ login ผู้ขอยืนยันผลในระบบทดสอบ และต้องอนุมัติก่อนโหลดเข้า production ทุกครั้ง", en: "A person signs in, the requester confirms the test result, and every production load needs approval." },
     ],
     shots: [
-      { file: "lsmw-check.webp", width: 1474, height: 532, caption: { th: "ผลตรวจไฟล์ก่อนโหลด ใช้ข้อมูลสมมติ", en: "File check before loading, run on made-up data" } },
+      { file: "lsmw-check.webp", width: 1474, height: 532, caption: { th: "ผลตรวจไฟล์ก่อนโหลด", en: "File check before loading" } },
     ],
     diagram: {
       nodes: [
@@ -236,6 +305,10 @@ export const systems: System[] = [
     stack: ["Power Automate", "On-premises data gateway", "Custom connector", "Desktop flow", "SharePoint", "Outlook", "Teams", "SQL Server"],
     shots: [
       { file: "flow-exchange-rate.webp", width: 1176, height: 1031, caption: { th: "สั่ง desktop flow ดึงอัตราแลกเปลี่ยน และแจ้งเข้า Teams เมื่อไม่สำเร็จ", en: "Runs a desktop flow for exchange rates and posts to Teams on failure" } },
+      { file: "flow-sap-password.webp", width: 1147, height: 1064, caption: { th: "รับรายชื่อพนักงานแล้วตอบกลับทันที จากนั้นสั่ง desktop flow ไปรีเซ็ตรหัสผ่านใน SAP", en: "Takes a list of staff, replies at once, then has a desktop flow reset their SAP passwords" } },
+      { file: "flow-org-chart.webp", width: 868, height: 1399, caption: { th: "API ผังองค์กรให้ intranet อ่านจาก SQL Server แล้วตอบกลับเป็นรายชื่อ", en: "Org chart API for the intranet, reading SQL Server and returning the staff list" } },
+      { file: "flow-teams-message.webp", width: 868, height: 1399, caption: { th: "API กลางให้ระบบอื่นส่งข้อความเข้ากลุ่ม Teams และแจ้งผู้ดูแลเมื่อส่งไม่สำเร็จ", en: "Shared API that posts messages to Teams group chats and tells the admin when one fails" } },
+      { file: "flow-sap-doc-upload.webp", width: 986, height: 1204, caption: { th: "รับเอกสาร SAP เป็น PDF กับ Excel แล้วสร้างโฟลเดอร์และเก็บไฟล์ใน SharePoint", en: "Receives SAP documents as PDF and Excel, creates the folders and files them in SharePoint" } },
     ],
     diagram: {
       nodes: [
@@ -321,7 +394,7 @@ export const systems: System[] = [
     },
     stack: [".NET 8", "Dapper", "Next.js", "HeroUI", "SQL Server"],
     shots: [
-      { file: "tms-chart.webp", width: 1600, height: 1220, caption: { th: "แก้สัดส่วนบนแผนผังได้โดยตรง ชื่อหน่วยงานและรายการถูกปิดไว้", en: "Percentages are edited directly on the chart. Unit and item names are covered" } },
+      { file: "tms-chart.webp", width: 1600, height: 1220, caption: { th: "แก้สัดส่วนบนแผนผังได้โดยตรง", en: "Percentages are edited directly on the chart" } },
     ],
     diagram: {
       nodes: [
@@ -444,7 +517,7 @@ export const systems: System[] = [
     },
     stack: ["ASP.NET Core", "Swagger", "Active Directory", "PowerShell", "Microsoft Graph", "SQL Server"],
     shots: [
-      { file: "mxnac-api.webp", width: 2000, height: 1416, caption: { th: "Endpoint หลักบางส่วนจาก Swagger ปิดรหัสภายในไว้", en: "Some of the main endpoints in Swagger, with internal codes covered" } },
+      { file: "mxnac-api.webp", width: 2000, height: 1416, caption: { th: "Endpoint หลักบางส่วนจาก Swagger", en: "Some of the main endpoints in Swagger" } },
     ],
     diagram: {
       nodes: [
@@ -475,7 +548,7 @@ export const systems: System[] = [
     },
     stack: [".NET 9", "Azure Blob Storage", "Azure Key Vault", "Microsoft Entra ID", "Kubernetes", "Power Automate"],
     shots: [
-      { file: "name-card.webp", width: 390, height: 242, caption: { th: "นามบัตรของผมเอง ปิดโลโก้ QR และข้อมูลติดต่อไว้", en: "My own card, with the logo, QR code and contact details covered" } },
+      { file: "name-card.webp", width: 390, height: 242, caption: { th: "นามบัตรดิจิทัล", en: "Digital business card" } },
       { file: "flow-vcard.webp", width: 688, height: 1288, caption: { th: "Flow สร้างไฟล์ contact ของแต่ละคนแล้วเก็บใน Azure Blob Storage", en: "The flow that builds each contact file and stores it in Azure Blob Storage" } },
     ],
     diagram: {
@@ -714,7 +787,7 @@ export const systems: System[] = [
     stack: ["Power Pages", "Dataverse", "JavaScript", "CSS"],
     shots: [
       { file: "intranet-home.webp", width: 1520, height: 622, caption: { th: "หน้าแรกและทางเข้าระบบงาน", en: "Home page and app launcher" } },
-      { file: "intranet-calendar.webp", width: 1520, height: 510, caption: { th: "ปฏิทินองค์กร ปิดรายการประชุมภายในไว้", en: "Company calendar, with internal meetings covered" } },
+      { file: "intranet-calendar.webp", width: 1520, height: 510, caption: { th: "ปฏิทินองค์กร", en: "Company calendar" } },
     ],
     diagram: {
       nodes: [
@@ -751,7 +824,7 @@ export const systems: System[] = [
       { th: "ทดลองทำ agent ใน Copilot Studio ให้ทีมสื่อสารองค์กร ใช้ Webflow MCP กับกติกาชุดเดียวกัน ยังไม่ได้เปิดให้ทั้งทีมใช้", en: "A Copilot Studio agent for the communications team, using Webflow MCP and the same rules, is at the trial stage and not yet open to the team." },
     ],
     shots: [
-      { file: "site-home.webp", width: 1440, height: 900, caption: { th: "หน้าแรก ปิดโลโก้และชื่อบริษัทไว้", en: "Home page, with the logo and company name covered" } },
+      { file: "site-home.webp", width: 1440, height: 900, caption: { th: "หน้าแรก", en: "Home page" } },
       { file: "site-services.webp", width: 1440, height: 900, caption: { th: "ส่วนทางเข้าเนื้อหาหลักของหน้าแรก", en: "Main content links further down the home page" } },
     ],
     diagram: {

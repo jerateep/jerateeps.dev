@@ -36,14 +36,14 @@ export const ui = {
     en: "A node-and-link diagram showing how notes in the knowledge base connect.",
   },
   projectsLead: {
-    th: "ผลงานส่วนใหญ่เป็นระบบภายใน หน้านี้จึงอธิบายตามหน้าที่ของระบบ ส่วนภาพหน้าจอและ diagram ที่ปิดข้อมูลภายในแล้วอยู่ในหน้าภาพระบบ และยินดีลงรายละเอียดในการสัมภาษณ์",
-    en: "Most of these are internal systems, so they are described here by function. Screenshots and diagrams, with internal details removed, are on the Screens page. Happy to discuss details in an interview.",
+    th: "ผลงานส่วนใหญ่เป็นระบบภายใน ดูภาพหน้าจอและ diagram ได้ที่หน้าภาพระบบ และยินดีลงรายละเอียดในการสัมภาษณ์",
+    en: "Most of these are internal systems, with screenshots and diagrams on the Screens page. Happy to discuss details in an interview.",
   },
   galleryCta: { th: "ดูภาพหน้าจอและ diagram", en: "See screenshots and diagrams" },
   galleryTitle: { th: "ภาพหน้าจอและ diagram ของระบบ", en: "Screenshots and diagrams" },
   galleryLead: {
-    th: "จัดกลุ่มตามระบบ ปิดโลโก้ ข้อมูลส่วนบุคคล และข้อมูลภายในแล้ว ภาพ RPA Portal, SAP Document, IAM, Memo Online, SSO, Ethics Dashboard, Crisis Response, Key Initiative และ ARM เป็นหน้าจอจริงของระบบที่ใส่ข้อมูลสมมติ ภาพ flow มาจาก Power Automate ที่ใช้งานจริงหรือชุดพัฒนา ส่วน diagram เป็นภาพเชิง concept",
-    en: "Grouped by system. Logos, personal data and internal details are covered. The RPA Portal, SAP Document, IAM, Memo Online, SSO, Ethics Dashboard, Crisis Response, Key Initiative and ARM shots show the real interface filled with made-up data. Flow shots come from live or development Power Automate environments, and the diagrams are conceptual.",
+    th: "ภาพหน้าจอ flow และ diagram จัดกลุ่มตามระบบ",
+    en: "Screens, flows and diagrams, grouped by system.",
   },
   galleryStack: { th: "เทคโนโลยีที่ใช้", en: "Built with" },
   galleryJump: { th: "ไปยังระบบ", en: "Jump to a system" },
@@ -68,8 +68,8 @@ export const ui = {
     en: "Systems I own and systems I support, all within one organisation, listed by function.",
   },
   diagramCaption: {
-    th: "ภาพรวมเชิง concept ไม่ใช่ topology จริงของระบบ",
-    en: "Conceptual overview, not the actual system topology.",
+    th: "แผนภาพการทำงานของระบบ",
+    en: "How the system works",
   },
   scrollHint: { th: "เลื่อนแนวนอนเพื่อดูภาพทั้งหมด", en: "Scroll horizontally to view the full diagram." },
   contactLead: {

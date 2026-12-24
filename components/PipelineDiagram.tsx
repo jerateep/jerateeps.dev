@@ -316,7 +316,6 @@ export function PipelineDiagram({
         </svg>
       </div>
       <figcaption className="mt-2 flex flex-wrap gap-x-3 text-xs text-muted">
-        {caption && <span>{caption}</span>}
         {scrollHint && <span className="xl:hidden">{scrollHint}</span>}
       </figcaption>
     </figure>
