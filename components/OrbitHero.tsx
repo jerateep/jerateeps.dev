@@ -361,10 +361,15 @@ export function OrbitHero({ className }: { className?: string }) {
 
         renderer.render(scene, camera);
       };
+      // วาดเฉพาะตอนอยู่ในจอ เลื่อนพ้นแล้วหยุด กลับมาแล้วหมุนต่อจากเดิม
+      const seen = new IntersectionObserver(([entry]) =>
+        renderer.setAnimationLoop(entry.isIntersecting ? frame : null),
+      );
       if (still) frame();
-      else renderer.setAnimationLoop(frame);
+      else seen.observe(el);
 
       cleanup = () => {
+        seen.disconnect();
         renderer.setAnimationLoop(null);
         ro.disconnect();
         removeEventListener("mousemove", onMouse);

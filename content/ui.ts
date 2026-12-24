@@ -51,7 +51,7 @@ export const ui = {
   factStack: { th: "เทคโนโลยี", en: "Technology" },
   replay: { th: "เล่นลำดับการทำงานอีกครั้ง", en: "Replay the sequence" },
   openImage: { th: "เปิดภาพขนาดเต็ม", en: "Open full size" },
-  resumeAll: { th: "ดูประสบการณ์ฉบับเต็ม", en: "See full experience" },
+  resumeAll: { th: "ดูประสบการณ์ฉบับเต็ม (ภาษาอังกฤษ)", en: "See full experience" },
   aiAll: { th: "ดูวิธีทำงานกับ AI ทั้งหมด", en: "See how I work with AI" },
   education: { th: "การศึกษา", en: "Education" },
   // เป็นคอร์สและ badge ที่เรียนเพื่อประเมินว่าเอามาใช้กับงานได้ไหม ไม่ใช่ certification ที่สอบ — ห้ามเรียกว่าใบรับรอง

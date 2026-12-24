@@ -265,7 +265,8 @@ const EDGES: { from: At; to: At; key: string; accent?: boolean; dashed?: boolean
 /** แผนภาพของ SAP Document — แนวนอนบนจอกว้าง แนวตั้งบนจอแคบ จึงไม่ต้องเลื่อนข้าง */
 export function PipelineDiagram({ t, lang, title }: { t: Dict; lang: Locale; title: string }) {
   return (
-    <div className="rounded-lg border border-border bg-bg">
+    // 5 คอลัมน์ กว้างกว่าแผนภาพอื่น จึงขยายเลยขอบเนื้อหาให้ตัวอักษรใกล้เคียงกัน
+    <div className="rounded-lg border border-border bg-bg xl:-mx-24">
       <Drawing t={t} lang={lang} title={title} className="mx-auto block max-w-[496px] lg:hidden" tall />
       <Drawing t={t} lang={lang} title={title} className="hidden lg:block" />
     </div>
