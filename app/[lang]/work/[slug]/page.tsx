@@ -56,7 +56,7 @@ export default async function WorkDetail({ params }: PageProps<"/[lang]/work/[sl
 
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-6 py-14">
-      <Link href={`/${lang}/work#${slug}`} className="text-sm text-muted hover:text-accent">
+      <Link href={`/${lang}/work#${slug}`} className="-my-2 inline-block py-2 text-sm text-muted hover:text-accent">
         ← {ui.nav.work[lang]}
         {group && ` / ${group.title[lang]}`}
       </Link>

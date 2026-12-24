@@ -105,7 +105,7 @@ export default async function RootLayout({
                 ["contact", `/${lang}#contact`],
               ].map(([key, href]) => (
                 <li key={key}>
-                  <Link href={href} className="whitespace-nowrap transition-colors hover:text-fg">
+                  <Link href={href} className="-mx-2 -my-2.5 inline-block px-2 py-2.5 whitespace-nowrap transition-colors hover:text-fg">
                     {ui.nav[key as keyof typeof ui.nav][lang]}
                   </Link>
                 </li>

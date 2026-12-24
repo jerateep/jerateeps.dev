@@ -155,9 +155,24 @@ body {
   stroke-dasharray: 0 2;
   opacity: 0;
 }
+/* ขอบกล่องสว่างเมื่อจุดมาถึง */
+.flow-lit {
+  opacity: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
   [data-run] .flow-dot {
     animation: flow-dot linear;
+  }
+  [data-run] .flow-lit {
+    animation: flow-lit 1.2s ease-out;
+  }
+}
+@keyframes flow-lit {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
   }
 }
 @keyframes flow-dot {

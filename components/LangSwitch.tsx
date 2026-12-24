@@ -14,6 +14,10 @@ export function LangSwitch({ to, label, children }: { to: Locale; label: string;
     <a
       href={rest ? `/${to}/${rest}` : `/${to}`}
       hrefLang={to}
+      // คงตำแหน่งเดิม เช่น /th#contact ไป /en#contact
+      onClick={(e) => {
+        e.currentTarget.hash = location.hash;
+      }}
       aria-label={label}
       className="shrink-0 rounded-full border border-border px-3 py-1 text-muted transition-colors hover:border-accent hover:text-accent"
     >

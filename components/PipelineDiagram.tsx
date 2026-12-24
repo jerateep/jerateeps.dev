@@ -49,6 +49,12 @@ function labelWidth(text: string) {
   return n * LABEL_PX * 0.62 + 12;
 }
 
+/** วินาทีที่เส้นแรกวิ่งมาถึงกล่อง at (undefined = ไม่มีเส้นเข้า) */
+export function arrival(edges: { to: readonly number[] }[], at: readonly number[], step: number) {
+  const i = edges.findIndex((e) => `${e.to}` === `${at}`);
+  return i < 0 ? undefined : (i + 1) * step;
+}
+
 export type Kind = "step" | "core" | "external" | "store";
 
 /** โลโก้ผลิตภัณฑ์ที่ใช้ทั่วไป ไฟล์อยู่ใน public/icons (บางส่วนจาก simple-icons 12.4.0, CC0) — ห้ามใส่โลโก้บริษัทหรือคู่ค้า */
@@ -81,6 +87,7 @@ export function Node({
   sub,
   kind = "step",
   icon,
+  lit,
 }: {
   x: number;
   y: number;
@@ -89,6 +96,8 @@ export function Node({
   sub: string;
   kind?: Kind;
   icon?: Icon;
+  /** วินาทีที่จุดวิ่งมาถึงกล่องนี้ครั้งแรก ขอบกล่องจะสว่างแล้วจางกลับ */
+  lit?: number;
 }) {
   const box =
     kind === "core"
@@ -139,6 +148,9 @@ export function Node({
       <text x={x + 12} y={y + 63} fontSize={13} fontFamily="var(--font-mono)" className="fill-muted">
         {sub}
       </text>
+      {lit !== undefined && (
+        <rect x={x} y={y} width={W} height={H} rx={6} fill="none" strokeWidth={2.4} className="flow-lit stroke-accent" style={{ animationDelay: `${lit}s` }} />
+      )}
     </g>
   );
 }
@@ -304,7 +316,7 @@ function Drawing({ t, lang, title, className, tall }: { t: Dict; lang: Locale; t
         );
       })}
       {NODES.map((n) => (
-        <Node key={n.key} {...pos(n.at)} tag={n.tag} title={s(n.key)} sub={s(`${n.key}Sub`)} kind={n.kind} icon={n.icon} />
+        <Node key={n.key} {...pos(n.at)} tag={n.tag} title={s(n.key)} sub={s(`${n.key}Sub`)} kind={n.kind} icon={n.icon} lit={arrival(EDGES, n.at, 0.5)} />
       ))}
 
       {/* legend แถบล่าง ไม่ลอยในพื้นที่แผนภาพ */}

@@ -123,9 +123,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Section id="ai" title={ui.sections.ai[lang]}>
         <p className="mb-6 max-w-[68ch] text-muted">{ui.aiLead[lang]}</p>
         {ai?.diagram && (
-          <DiagramPlay label={ui.replay[lang]}>
-            <FlowDiagram flow={ai.diagram} lang={lang} title={ui.sections.ai[lang]} />
-          </DiagramPlay>
+          // กินเต็มความกว้างของ section บนจอกว้าง ไม่งั้นตัวอักษรในภาพเล็กเกินไป
+          <div className="lg:-ml-56">
+            <DiagramPlay label={ui.replay[lang]}>
+              <FlowDiagram flow={ai.diagram} lang={lang} title={ui.sections.ai[lang]} />
+            </DiagramPlay>
+          </div>
         )}
         <h3 className="mt-8 font-medium">{ui.workUses[lang]}</h3>
         <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-muted sm:grid-cols-3">

@@ -1,13 +1,13 @@
 import type { Locale } from "@/content/profile";
 import type { Flow } from "@/content/systems";
-import { between, COL, Edge, H, Node, ROW, TALL_ROW, W } from "@/components/PipelineDiagram";
+import { arrival, between, COL, Edge, H, Node, ROW, TALL_ROW, W } from "@/components/PipelineDiagram";
 
 /** แผนภาพของแต่ละระบบ — กล่องและเส้นชุดเดียวกับ PipelineDiagram แต่รับตำแหน่งจากข้อมูล (ตาราง 4 × 2) */
 export function FlowDiagram({ flow, lang, title }: { flow: Flow; lang: Locale; title: string }) {
   return (
     <div className="rounded-lg border border-border bg-bg">
-      <Drawing flow={flow} lang={lang} title={title} className="mx-auto block max-w-[496px] md:hidden" tall />
-      <Drawing flow={flow} lang={lang} title={title} className="hidden md:block" />
+      <Drawing flow={flow} lang={lang} title={title} className="mx-auto block max-w-[496px] lg:hidden" tall />
+      <Drawing flow={flow} lang={lang} title={title} className="hidden lg:block" />
     </div>
   );
 }
@@ -50,7 +50,7 @@ function Drawing({ flow, lang, title, className, tall }: { flow: Flow; lang: Loc
         );
       })}
       {flow.nodes.map((n) => (
-        <Node key={`${n.at}`} {...pos(n.at)} tag={n.tag} title={n.title[lang]} sub={n.sub[lang]} kind={n.kind} icon={n.icon} />
+        <Node key={`${n.at}`} {...pos(n.at)} tag={n.tag} title={n.title[lang]} sub={n.sub[lang]} kind={n.kind} icon={n.icon} lit={arrival(flow.edges, n.at, step)} />
       ))}
     </svg>
   );
