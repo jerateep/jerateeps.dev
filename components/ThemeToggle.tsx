@@ -4,20 +4,13 @@ import { useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
-/** ธีมที่เห็นอยู่จริง: ที่เลือกเองไว้ (data-theme) หรือถ้าไม่ได้เลือก ก็ตามเครื่อง */
-const current = (): Theme =>
-  (document.documentElement.dataset.theme as Theme | undefined) ??
-  (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+/** ธีมที่เห็นอยู่จริง: ที่เลือกเองไว้ (data-theme) ถ้าไม่ได้เลือกคือ light */
+const current = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
-/** แจ้งเมื่อธีมเปลี่ยน: กดปุ่ม (event "themechange") หรือเครื่องเปลี่ยนธีมเอง */
+/** แจ้งเมื่อกดปุ่มเปลี่ยนธีม */
 const subscribe = (onChange: () => void) => {
-  const media = matchMedia("(prefers-color-scheme: dark)");
   addEventListener("themechange", onChange);
-  media.addEventListener("change", onChange);
-  return () => {
-    removeEventListener("themechange", onChange);
-    media.removeEventListener("change", onChange);
-  };
+  return () => removeEventListener("themechange", onChange);
 };
 
 /**
@@ -25,7 +18,7 @@ const subscribe = (onChange: () => void) => {
  * (inline script ใน layout ตั้งค่าเดิมให้ก่อนหน้าแรกวาด จึงไม่กระพริบ)
  */
 export function ThemeToggle({ toDark, toLight }: { toDark: string; toLight: string }) {
-  // รู้ธีมได้หลัง mount เท่านั้น (server ไม่รู้ว่าเครื่องคนดูตั้งอะไร) — ก่อนนั้นวาดปุ่มเปล่าขนาดเท่ากัน
+  // รู้ธีมได้หลัง mount เท่านั้น (server ไม่รู้ว่าคนดูเคยเลือกอะไรไว้) — ก่อนนั้นวาดปุ่มเปล่าขนาดเท่ากัน
   const theme = useSyncExternalStore<Theme | null>(subscribe, current, () => null);
 
   const flip = () => {

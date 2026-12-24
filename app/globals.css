@@ -12,22 +12,7 @@
   color-scheme: light;
 }
 
-/*
- * ค่าเริ่มต้นตามเครื่องของคนดู แต่ปุ่มสลับธีมเขียน data-theme ทับได้ (components/ThemeToggle.tsx)
- * ชุดสีมืดจึงต้องมีสองที่: ตามเครื่อง (ถ้าไม่ได้เลือก light เอง) และตอนเลือก dark เอง
- */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0c0d0f;
-    --surface: #131519;
-    --border: #24272d;
-    --fg: #e9eaec;
-    --muted: #9298a2;
-    --accent: #5eead4;
-    --accent-soft: #10241f;
-    color-scheme: dark;
-  }
-}
+/* เริ่มที่ light เสมอ ไม่ตามเครื่อง — ชุดมืดใช้เมื่อคนดูกดปุ่มสลับเอง (components/ThemeToggle.tsx) */
 :root[data-theme="dark"] {
   --bg: #0c0d0f;
   --surface: #131519;

@@ -8,7 +8,7 @@ import { ui } from "@/content/ui";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Analytics } from "@vercel/analytics/next";
 
-// ตั้ง data-theme ก่อนหน้าแรกวาด ไม่งั้นคนที่เลือกธีมเองจะเห็นธีมตามเครื่องแวบหนึ่งก่อน (flash)
+// ตั้ง data-theme ก่อนหน้าแรกวาด ไม่งั้นคนที่เลือกธีมเองจะเห็น light แวบหนึ่งก่อน (flash)
 // สตริงคงที่ ไม่มีข้อมูลจากผู้ใช้ปน จึงใส่เป็น inline script ได้
 const themeInit = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
