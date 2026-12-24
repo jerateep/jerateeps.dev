@@ -105,12 +105,17 @@ export default async function RootLayout({
               ).map(
                 (key) => (
                   <li key={key}>
-                    <a href={`#${key}`} className="whitespace-nowrap transition-colors hover:text-fg">
+                    <a href={`/${lang}#${key}`} className="whitespace-nowrap transition-colors hover:text-fg">
                       {ui.nav[key][lang]}
                     </a>
                   </li>
                 ),
               )}
+              <li>
+                <Link href={`/${lang}/work`} className="whitespace-nowrap transition-colors hover:text-fg">
+                  {ui.nav.gallery[lang]}
+                </Link>
+              </li>
             </ul>
             {/* <a> ไม่ใช่ <Link>: [lang] คือ root layout — client navigation ต้อง re-render <html>/<head> ทั้งก้อน
                 (script ใน head ไม่รันซ้ำ + scroll-smooth เลื่อนค้าง) ทำให้ดูเหมือนกดไม่ติด; หน้าเป็น static โหลดเต็มหน้าก็เร็ว */}

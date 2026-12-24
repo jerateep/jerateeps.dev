@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { locales, profile, type Locale } from "@/content/profile";
 import { ui } from "@/content/ui";
@@ -135,7 +136,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* Projects */}
       <Section id="projects" title={ui.sections.projects[lang]}>
-        <p className="mb-8 max-w-2xl text-muted">{ui.projectsLead[lang]}</p>
+        <p className="max-w-2xl text-muted">{ui.projectsLead[lang]}</p>
+        <Link
+          href={`/${lang}/work`}
+          className="mt-4 mb-8 inline-block rounded-lg border border-border px-4 py-2 text-sm transition-colors hover:border-accent/50"
+        >
+          {ui.galleryCta[lang]} →
+        </Link>
         <div className="grid gap-4 sm:grid-cols-2">
           {profile.projects
             .filter((project) => !project.compact)

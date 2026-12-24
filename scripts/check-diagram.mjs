@@ -11,6 +11,7 @@
  */
 
 import { profile } from "../content/profile.ts";
+import { systems } from "../content/systems.ts";
 
 /** ความกว้างของกล่อง/ตัวอักษร ต้องตรงกับ components/PipelineDiagram.tsx */
 const BOX_W = 176;
@@ -65,6 +66,29 @@ for (const [key, value] of Object.entries(diagram)) {
         `  ${key} (${lang}) ≈ ${Math.round(w)}u เกินงบ ${budget}u — "${text}"`,
       );
     }
+  }
+}
+
+// แผนภาพในหน้า /work ใช้กล่องและป้ายชุดเดียวกัน (components/FlowDiagram.tsx)
+for (const system of systems) {
+  const { nodes = [], edges = [] } = system.diagram ?? {};
+  const at = new Set(nodes.map((n) => `${n.at}`));
+  const texts = [
+    ...nodes.flatMap((n) => [
+      [n.title, TITLE_PX, false, BOX_W - LEFT_PAD - RIGHT_PAD],
+      [n.sub, SUB_PX, true, BOX_W - LEFT_PAD - RIGHT_PAD],
+    ]),
+    ...edges.filter((e) => e.label).map((e) => [e.label, LABEL_PX, true, EDGE_GAP - 12]),
+  ];
+  for (const [value, px, mono, budget] of texts) {
+    for (const [lang, text] of Object.entries(value)) {
+      const w = estimate(text, px, mono);
+      if (w > budget) problems.push(`  ${system.slug} (${lang}) ≈ ${Math.round(w)}u เกินงบ ${budget}u — "${text}"`);
+    }
+  }
+  for (const e of edges) {
+    if (!at.has(`${e.from}`) || !at.has(`${e.to}`)) problems.push(`  ${system.slug}: เส้น ${e.from} → ${e.to} ไม่มีกล่องปลายทาง`);
+    if (e.from[0] !== e.to[0] && e.from[1] !== e.to[1]) problems.push(`  ${system.slug}: เส้น ${e.from} → ${e.to} เฉียง`);
   }
 }
 

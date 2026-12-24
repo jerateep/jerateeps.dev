@@ -20,10 +20,10 @@ import type { L, Locale } from "@/content/profile";
 
 type Dict = Record<string, L>;
 
-const W = 176; // ความกว้างกล่อง
-const H = 72;
-const COL = [24, 296, 568, 840, 1112]; // ห่างกัน 272 → ช่องระหว่างกล่อง 96 พอสำหรับป้าย ~10 ตัวอักษร
-const ROW = [36, 200];
+export const W = 176; // ความกว้างกล่อง
+export const H = 72;
+export const COL = [24, 296, 568, 840, 1112]; // ห่างกัน 272 → ช่องระหว่างกล่อง 96 พอสำหรับป้าย ~10 ตัวอักษร
+export const ROW = [36, 200];
 const VIEW_W = 1312;
 const LEGEND_Y = 304;
 const VIEW_H = 352;
@@ -31,8 +31,8 @@ const VIEW_H = 352;
 const LABEL_PX = 12.5;
 const GAP = 8; // ระยะห่างป้ายจากเส้น
 
-const cx = (c: number) => COL[c] + W / 2;
-const cy = (r: number) => ROW[r] + H / 2;
+export const cx = (c: number) => COL[c] + W / 2;
+export const cy = (r: number) => ROW[r] + H / 2;
 
 /** ประมาณความกว้างป้าย — สระบน/ล่างของไทยไม่กินที่ */
 function labelWidth(text: string) {
@@ -41,9 +41,9 @@ function labelWidth(text: string) {
   return n * LABEL_PX * 0.62 + 12;
 }
 
-type Kind = "step" | "core" | "external" | "store";
+export type Kind = "step" | "core" | "external" | "store";
 
-function Node({
+export function Node({
   c,
   r,
   tag,
@@ -137,7 +137,7 @@ function Label({ x, y, text, side, accent }: { x: number; y: number; text: strin
 }
 
 /** เส้นตรงแนวนอนหรือแนวตั้งเท่านั้น */
-function Edge({
+export function Edge({
   from,
   to,
   label,
@@ -146,7 +146,7 @@ function Edge({
 }: {
   from: [number, number];
   to: [number, number];
-  label: string;
+  label?: string;
   accent?: boolean;
   dashed?: boolean;
 }) {
@@ -165,7 +165,7 @@ function Edge({
         strokeDasharray={dashed ? "5 4" : undefined}
         markerEnd={accent ? "url(#pd-arrow-accent)" : "url(#pd-arrow)"}
       />
-      {horizontal ? (
+      {!label ? null : horizontal ? (
         <Label x={mx} y={my} text={label} side="above" accent={accent} />
       ) : (
         <Label x={mx} y={my} text={label} side="right" accent={accent} />
@@ -179,11 +179,14 @@ export function PipelineDiagram({
   lang,
   caption,
   scrollHint,
+  className = "lg:-mx-10 xl:-mx-28",
 }: {
   t: Dict;
   lang: Locale;
   caption?: string;
   scrollHint?: string;
+  /** ค่าเริ่มต้นหักล้าง padding ของการ์ดใบเด่นบนหน้าแรก */
+  className?: string;
 }) {
   const s = (key: string) => t[key]?.[lang] ?? "";
   const right = (c: number) => COL[c] + W;
@@ -198,8 +201,7 @@ export function PipelineDiagram({
   ];
 
   return (
-    // ดึงกลับไปกินความกว้างเต็มการ์ด หักล้าง padding ที่การ์ดใบเด่นดันเข้ามา
-    <figure className="mt-6 lg:-mx-10 xl:-mx-28">
+    <figure className={`mt-6 ${className}`}>
       {/* fade ขอบขวาบอกว่ายังมีต่อ — scrollbar บน macOS เป็น overlay จึงไม่เห็น affordance */}
       <div className="overflow-x-auto rounded-lg border border-border bg-bg [mask-image:linear-gradient(to_right,#000_92%,transparent)] xl:[mask-image:none]">
         <svg

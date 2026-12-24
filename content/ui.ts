@@ -6,6 +6,7 @@ export const ui = {
     about: { th: "เกี่ยวกับ", en: "About" },
     experience: { th: "ประสบการณ์", en: "Experience" },
     projects: { th: "ผลงาน", en: "Work" },
+    gallery: { th: "ภาพระบบ", en: "Screens" },
     domains: { th: "ขอบเขตงาน", en: "Coverage" },
     ai: { th: "AI", en: "AI" },
     skills: { th: "ทักษะ", en: "Skills" },
@@ -35,9 +36,17 @@ export const ui = {
     en: "A node-and-link diagram showing how notes in the knowledge base connect.",
   },
   projectsLead: {
-    th: "ผลงานส่วนใหญ่เป็นระบบภายใน จึงไม่เปิดเผยชื่อและภาพหน้าจอ แต่อธิบายตามหน้าที่ของระบบ ยกเว้นเว็บไซต์องค์กรที่เปิดให้บุคคลภายนอกเข้าชม และยินดีลงรายละเอียดในการสัมภาษณ์",
-    en: "Most of these are internal systems, so they are described by function, not name. The corporate website is the exception, as it is public. Happy to discuss details in an interview.",
+    th: "ผลงานส่วนใหญ่เป็นระบบภายใน หน้านี้จึงอธิบายตามหน้าที่ของระบบ ส่วนภาพหน้าจอและ diagram ที่ปิดข้อมูลภายในแล้วอยู่ในหน้าภาพระบบ และยินดีลงรายละเอียดในการสัมภาษณ์",
+    en: "Most of these are internal systems, so they are described here by function. Screenshots and diagrams, with internal details removed, are on the Screens page. Happy to discuss details in an interview.",
   },
+  galleryCta: { th: "ดูภาพหน้าจอและ diagram", en: "See screenshots and diagrams" },
+  galleryTitle: { th: "ภาพหน้าจอและ diagram ของระบบ", en: "Screenshots and diagrams" },
+  galleryLead: {
+    th: "จัดกลุ่มตามระบบ ปิดโลโก้ ข้อมูลส่วนบุคคล และข้อมูลภายในแล้ว ภาพ IAM และ Memo Online ถ่ายจากหน้าจอจริงของระบบโดยใช้ข้อมูลสมมติ ส่วน diagram เป็นภาพเชิง concept",
+    en: "Grouped by system. Logos, personal data and internal details are covered. The IAM and Memo Online shots show the real interface filled with made-up data, and the diagrams are conceptual.",
+  },
+  galleryJump: { th: "ไปยังระบบ", en: "Jump to a system" },
+  galleryOpen: { th: "เปิดภาพขนาดเต็ม", en: "Open full-size image" },
   education: { th: "การศึกษา", en: "Education" },
   // เป็นคอร์สและ badge ที่เรียนเพื่อประเมินว่าเอามาใช้กับงานได้ไหม ไม่ใช่ certification ที่สอบ — ห้ามเรียกว่าใบรับรอง
   certifications: { th: "การอบรมและ badge", en: "Training & badges" },
@@ -54,8 +63,8 @@ export const ui = {
   verifyAt: { th: "ตรวจสอบได้ที่", en: "Verify at" },
   languages: { th: "ภาษา", en: "Languages" },
   domainsLead: {
-    th: "ทั้งระบบที่รับผิดชอบโดยตรงและระบบที่สนับสนุนในองค์กรเดียว ชื่อระบบเป็นข้อมูลภายใน จึงระบุตามลักษณะงาน",
-    en: "Systems I own and systems I support, all within one organisation. The names are confidential, so they are listed by function.",
+    th: "ทั้งระบบที่รับผิดชอบโดยตรงและระบบที่สนับสนุนในองค์กรเดียว ระบุตามลักษณะงาน",
+    en: "Systems I own and systems I support, all within one organisation, listed by function.",
   },
   diagramCaption: {
     th: "ภาพรวมเชิง concept ไม่ใช่ topology จริงของระบบ",
