@@ -129,10 +129,11 @@ export const systems: System[] = [
       th: "หน้า sign-in กลางของระบบ back-office ใช้บัญชี Microsoft Entra แล้วพาเข้าระบบปลายทางพร้อมสิทธิ์เมนูของแต่ละคน",
       en: "The shared sign-in for the back-office systems. It uses Microsoft Entra accounts and opens each system with that person's menu permissions.",
     },
-    stack: [".NET 6", "Entity Framework Core", "Microsoft Entra ID", "Microsoft Graph", "SOAP", "SQL Server"],
+    stack: [".NET 6", "Entity Framework Core", "Microsoft Entra ID", "Microsoft Graph", "SOAP", "SQL Server", "Power Automate", "Dataverse"],
     shots: [
       { file: "sso-login.webp", width: 1600, height: 706, caption: { th: "หน้า sign-in ก่อนเข้าระบบปลายทาง", en: "Sign-in page shown before the target system opens" } },
       { file: "sso-home.webp", width: 1600, height: 706, caption: { th: "หน้ารวมระบบ รายการในภาพเป็นตัวอย่าง", en: "System launcher, with an example list" } },
+      { file: "flow-app-list.webp", width: 1008, height: 983, caption: { th: "Flow ที่หน้ารวมระบบเรียกผ่าน HTTP อ่านรายการระบบจาก Dataverse แล้วส่งกลับเป็น JSON (ภาพจากชุดพัฒนา)", en: "The launcher calls this flow over HTTP. It reads the system list from Dataverse and returns JSON (development copy shown)" } },
     ],
     diagram: {
       nodes: [
@@ -142,6 +143,7 @@ export const systems: System[] = [
         { at: [3, 0], tag: "APP", title: same("Back-office"), sub: { th: "หลายระบบ", en: "many systems" } },
         { at: [1, 1], tag: "IDP", title: same("Entra ID"), sub: same("Microsoft 365"), kind: "external" },
         { at: [2, 1], tag: "RULE", title: { th: "กฎสิทธิ์", en: "Access rules" }, sub: { th: "จาก IAM", en: "from IAM" }, kind: "store" },
+        { at: [3, 1], tag: "FLOW", title: { th: "รายการระบบ", en: "System list" }, sub: same("Power Automate"), icon: "power-automate" },
       ],
       edges: [
         { from: [0, 0], to: [1, 0], label: same("OPEN") },
@@ -149,6 +151,7 @@ export const systems: System[] = [
         { from: [2, 0], to: [3, 0], label: same("SESSION") },
         { from: [1, 0], to: [1, 1], label: same("SIGN IN"), dashed: true },
         { from: [2, 0], to: [2, 1], label: same("RULES") },
+        { from: [3, 1], to: [3, 0], label: same("LIST") },
       ],
     },
   },
