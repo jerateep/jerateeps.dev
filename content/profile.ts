@@ -269,8 +269,8 @@ export const profile = {
         en: "The largest system I look after. It handles customer-facing documents (invoices, credit notes, receipts) end to end: a robot retrieves the data, the print image is parsed into structured form, documents are rendered, and the results go to partner billing systems. Before this, each document had to be printed one by one from the ERP.",
       },
       role: {
-        th: "ออกแบบ architecture, เลือก JasperReports มาแทนขั้นตอนเดิมที่ต้องวางข้อความลง Excel แล้วสั่งพิมพ์ PDF ทีละฉบับ และวางวิธี verify ความถูกต้อง",
-        en: "Architecture, choosing JasperReports to replace the old step of pasting text into Excel and printing each PDF by hand, and the correctness verification strategy",
+        th: "ออกแบบและพัฒนาเอง เลือก JasperReports มาแทนขั้นตอนเดิมที่ต้องวางข้อความลง Excel แล้วสั่งพิมพ์ PDF ทีละฉบับ และวางวิธี verify ความถูกต้อง",
+        en: "Design and development, choosing JasperReports to replace the old step of pasting text into Excel and printing each PDF by hand, and the correctness verification strategy",
       },
       confidential: true,
       featured: true,
@@ -398,8 +398,8 @@ export const profile = {
         en: "The authentication service every back-office system shares. One sign-in returns the user's identity, the menus they may use and their approval-delegation chain, so no application reads the permission tables itself.",
       },
       role: {
-        th: "ดูแลต่อเนื่อง และ integrate ระบบใหม่เข้ากับ service นี้",
-        en: "Ongoing maintenance, and integrating new systems onto it",
+        th: "พัฒนาเอง ย้ายแอปเข้ามาใช้ และดูแลต่อเนื่อง",
+        en: "Built it, moved applications onto it, and maintain it",
       },
       confidential: true,
       year: "2024–2026",

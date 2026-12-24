@@ -53,7 +53,7 @@ export default async function WorkDetail({ params }: PageProps<"/[lang]/work/[sl
   const pipeline = profile.projects.find((p) => p.slug === system.pipelineOf)?.diagram;
   const next = workItems[(index + 1) % workItems.length];
   const facts: [string, string | undefined][] = [
-    [ui.factRole[lang], project?.role[lang]],
+    [ui.factRole[lang], (project?.role ?? system.role)?.[lang]],
     [ui.factYear[lang], project?.year],
     [ui.factStack[lang], system.stack.join(", ")],
   ];
