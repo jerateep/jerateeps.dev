@@ -203,7 +203,7 @@ export const systems: System[] = [
     stack: [".NET 6", "Entity Framework Core", "Microsoft Entra ID", "Microsoft Graph", "SOAP", "SQL Server", "Power Automate", "Dataverse"],
     shots: [
       { file: "sso-login.webp", width: 1600, height: 706, caption: { th: "หน้า sign-in ก่อนเข้าระบบปลายทาง", en: "Sign-in page shown before the target system opens" } },
-      { file: "sso-home.webp", width: 1600, height: 706, caption: { th: "หน้ารวมระบบ รายการในภาพเป็นตัวอย่าง", en: "System launcher, with an example list" } },
+      { file: "sso-home.webp", width: 1600, height: 706, caption: { th: "หน้ารวมระบบที่เปิดใช้งานได้จากที่เดียว", en: "System launcher that opens every system from one place" } },
       { file: "flow-app-list.webp", width: 1008, height: 983, caption: { th: "Flow ที่หน้ารวมระบบเรียกผ่าน HTTP อ่านรายการระบบจาก Dataverse แล้วส่งกลับเป็น JSON", en: "The launcher calls this flow over HTTP. It reads the system list from Dataverse and returns JSON" } },
     ],
     diagram: {
@@ -230,8 +230,8 @@ export const systems: System[] = [
     slug: "memo-online",
     name: "Memo Online",
     summary: {
-      th: "ระบบขออนุมัติงบประมาณ ตรวจงบคงเหลือตั้งแต่ตอนกรอก และสร้างสายอนุมัติให้อัตโนมัติ (ภาพจากเวอร์ชันที่เขียนใหม่ด้วย Next.js)",
-      en: "Budget requests and approval. It checks the remaining budget as the form is filled in and builds the approval line automatically. Shots are from the Next.js rewrite.",
+      th: "ระบบขออนุมัติงบประมาณ ตรวจงบคงเหลือตั้งแต่ตอนกรอก และสร้างสายอนุมัติให้อัตโนมัติ",
+      en: "Budget requests and approval. It checks the remaining budget as the form is filled in and builds the approval line automatically.",
     },
     stack: [".NET 10", "Dapper", "Next.js", "SQL Server"],
     shots: [
@@ -790,6 +790,8 @@ export const systems: System[] = [
     shots: [
       { file: "intranet-home.webp", width: 1520, height: 622, caption: { th: "หน้าแรกและทางเข้าระบบงาน", en: "Home page and app launcher" } },
       { file: "intranet-calendar.webp", width: 1520, height: 510, caption: { th: "ปฏิทินองค์กร", en: "Company calendar" } },
+      { file: "intranet-regulation.webp", width: 1512, height: 738, caption: { th: "หน้าระเบียบบริษัท แยกตามหมวด เปิดเอกสารได้ทั้งไทยและอังกฤษ", en: "Company regulations by category, with documents in Thai and English" } },
+      { file: "intranet-downloads.webp", width: 1512, height: 770, caption: { th: "Download Center รวมไฟล์แบรนด์และ template ที่ใช้ร่วมกัน", en: "Download Center for shared brand files and templates" } },
     ],
     diagram: {
       nodes: [
