@@ -52,6 +52,7 @@ export default async function WorkDetail({ params }: PageProps<"/[lang]/work/[sl
   const project = profile.projects.find((p) => p.slug === workItems[index]?.project);
   const pipeline = profile.projects.find((p) => p.slug === system.pipelineOf)?.diagram;
   const details = system.notes ?? project?.impact;
+  const galleries = [[ui.workDrawings, system.drawings], [ui.workShots, system.shots]] as const;
   const next = workItems[(index + 1) % workItems.length];
 
   return (
@@ -99,10 +100,10 @@ export default async function WorkDetail({ params }: PageProps<"/[lang]/work/[sl
         </Block>
       )}
 
-      {system.shots && (
-        <Block title={ui.workShots[lang]}>
-          <div className={`grid items-start gap-x-6 gap-y-8 ${system.shots.length > 1 ? "sm:grid-cols-2" : ""}`}>
-            {system.shots.map((shot) => (
+      {galleries.map(([title, shots]) => shots && (
+        <Block key={title.en} title={title[lang]}>
+          <div className={`grid items-start gap-x-6 gap-y-8 ${shots.length > 1 ? "sm:grid-cols-2" : ""}`}>
+            {shots.map((shot) => (
               // max-w กันภาพเล็กถูกขยายจนแตก
               <figure key={shot.file} className={`min-w-0 ${shot.wide ? "sm:col-span-2" : ""}`} style={{ maxWidth: shot.width }}>
                 <a
@@ -116,10 +117,10 @@ export default async function WorkDetail({ params }: PageProps<"/[lang]/work/[sl
                     src={`/work/${shot.file}`}
                     width={shot.width}
                     height={shot.height}
-                    sizes={(system.shots?.length ?? 0) > 1 && !shot.wide ? "(min-width: 1024px) 476px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 976px, 100vw"}
+                    sizes={shots.length > 1 && !shot.wide ? "(min-width: 1024px) 476px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 976px, 100vw"}
                     alt={`${system.name}: ${shot.caption[lang]}`}
                     // ภาพแนวตั้งครอปให้สูงเท่ากันในแถว กดดูภาพเต็มได้
-                    className={`w-full ${(system.shots?.length ?? 0) > 1 && shot.height > shot.width ? "aspect-[4/3] object-cover object-top" : "h-auto"}`}
+                    className={`w-full ${shots.length > 1 && shot.height > shot.width ? "aspect-[4/3] object-cover object-top" : "h-auto"}`}
                   />
                 </a>
                 <figcaption className="mt-2 text-sm text-muted">{shot.caption[lang]}</figcaption>
@@ -127,7 +128,7 @@ export default async function WorkDetail({ params }: PageProps<"/[lang]/work/[sl
             ))}
           </div>
         </Block>
-      )}
+      ))}
 
       {details && (
         <Block title={ui.workNotes[lang]}>

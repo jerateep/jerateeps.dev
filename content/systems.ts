@@ -29,6 +29,8 @@ export type System = {
   uses?: { name: L; text: L }[];
   /** ไฟล์ใน public/work ; wide = กินเต็มแถว */
   shots?: { file: string; width: number; height: number; caption: L; wide?: boolean }[];
+  /** แผนภาพละเอียดเป็นไฟล์ภาพ รูปแบบเดียวกับ shots */
+  drawings?: System["shots"];
   diagram?: Flow;
   /** แสดงกราฟของคลังความรู้ (content/graph.json) */
   vaultGraph?: boolean;
@@ -478,13 +480,18 @@ export const systems: System[] = [
       en: "Corporate asset management. The diagram shows a holder transfer, where the new holder must accept before anything is posted.",
     },
     stack: ["ASP.NET Web Forms", "SQL Server", "Oracle", "SAP", "SOAP"],
+    drawings: [
+      { file: "ams-workflow.webp", width: 2544, height: 1432, wide: true, caption: { th: "Workflow: สถานะของใบย้ายทรัพย์สิน ใบขอโอน และใบรับโอน", en: "Workflow: states of the movement, transfer request and transfer acceptance documents" } },
+      { file: "ams-architecture.webp", width: 1920, height: 1368, wide: true, caption: { th: "Architecture: SAP Web Service ดึงทรัพย์สินจาก SAP ตามเวลา ส่วน AMS ลงบัญชีกลับไปที่ SAP", en: "Architecture: SAP Web Service pulls assets from SAP on a schedule, and AMS posts back to SAP" } },
+      { file: "ams-db-schema.webp", width: 2360, height: 1840, wide: true, caption: { th: "Database schema: เอกสารทุกประเภทอ้างอิงทะเบียนทรัพย์สินตารางเดียว", en: "Database schema: every document type refers to one asset register" } },
+    ],
     diagram: {
       nodes: [
         { at: [0, 0], tag: "REQ", title: { th: "ขอโอน", en: "Request" }, sub: { th: "เลือกทรัพย์สิน", en: "pick assets" } },
         { at: [1, 0], tag: "APPR", title: { th: "อนุมัติปล่อย", en: "Release" }, sub: { th: "สายอนุมัติต้นทาง", en: "sender approval" } },
         { at: [2, 0], tag: "USER", title: { th: "ผู้รับยืนยัน", en: "Acceptance" }, sub: { th: "ผู้ถือครองใหม่", en: "new holder" }, kind: "core" },
         { at: [3, 0], tag: "APPR", title: { th: "อนุมัติรับ", en: "Final approval" }, sub: { th: "สายอนุมัติปลายทาง", en: "receiver approval" } },
-        { at: [2, 1], tag: "DB", title: { th: "ทะเบียนทรัพย์สิน", en: "Asset register" }, sub: { th: "sync รายวัน", en: "daily sync" }, kind: "store" },
+        { at: [2, 1], tag: "DB", title: { th: "ทะเบียนทรัพย์สิน", en: "Asset register" }, sub: { th: "sync ตามเวลา", en: "scheduled sync" }, kind: "store" },
         { at: [3, 1], tag: "ERP", title: same("SAP"), sub: { th: "ลงบัญชี", en: "posting" }, kind: "external", icon: "sap" },
       ],
       edges: [

@@ -45,6 +45,7 @@ export const ui = {
   workUses: { th: "ใช้ทำอะไรบ้าง", en: "What I use it for" },
   workHow: { th: "การทำงาน", en: "How it works" },
   workNotes: { th: "รายละเอียด", en: "Details" },
+  workDrawings: { th: "แผนภาพระบบ", en: "System diagrams" },
   workShots: { th: "ภาพหน้าจอ", en: "Screenshots" },
   workGraph: { th: "คลังความรู้", en: "Knowledge base" },
   workNext: { th: "ระบบถัดไป", en: "Next" },
