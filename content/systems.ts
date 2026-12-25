@@ -756,32 +756,6 @@ export const systems: System[] = [
     },
   },
   {
-    slug: "erm",
-    name: "ERM",
-    summary: {
-      th: "ทะเบียนความเสี่ยงองค์กรรายไตรมาส มีรอบทบทวน แผนจัดการ และรายงาน risk map",
-      en: "Quarterly enterprise risk register with a review cycle, treatment plans and risk-map reports.",
-    },
-    stack: [".NET Framework", "SQL Server"],
-    diagram: {
-      nodes: [
-        { at: [0, 0], tag: "OWNER", title: { th: "เจ้าของ", en: "Risk owner" }, sub: { th: "ประเมิน, วางแผน", en: "assess and plan" } },
-        { at: [1, 0], tag: "RISK", title: { th: "ทะเบียน", en: "Risk register" }, sub: { th: "รายไตรมาส", en: "quarterly" }, kind: "core" },
-        { at: [2, 0], tag: "REVIEW", title: { th: "ทบทวน", en: "Review" }, sub: { th: "ผู้ดูแลหน่วยงาน", en: "administrators" } },
-        { at: [3, 0], tag: "NEXT", title: { th: "ไตรมาสถัดไป", en: "Next quarter" }, sub: { th: "ยกยอดอัตโนมัติ", en: "carried forward" } },
-        { at: [0, 1], tag: "MAIL", title: { th: "แจ้งเตือน", en: "Reminders" }, sub: { th: "ตามรอบ", en: "each period" } },
-        { at: [1, 1], tag: "REPORT", title: { th: "รายงาน", en: "Reports" }, sub: same("risk map, KRI") },
-      ],
-      edges: [
-        { from: [0, 1], to: [0, 0], label: same("REMIND") },
-        { from: [0, 0], to: [1, 0], label: same("RECORD") },
-        { from: [1, 0], to: [2, 0], label: same("SUBMIT") },
-        { from: [2, 0], to: [3, 0], label: same("APPROVE") },
-        { from: [1, 0], to: [1, 1] },
-      ],
-    },
-  },
-  {
     slug: "express-net",
     name: "Express.Net",
     summary: {

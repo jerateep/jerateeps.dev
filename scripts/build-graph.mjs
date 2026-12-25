@@ -44,7 +44,6 @@ const TOPICS = {
   ams: "Asset management",
   "power-automate": "Power Automate",
   intranet: "Intranet",
-  erm: "Risk management",
   edi: "EDI and logistics",
   mailcenter: "Mail center",
 };

@@ -49,7 +49,6 @@ export const workGroups: { id: string; title: L; items: WorkItem[] }[] = [
       { slug: "ams", project: "asset-management", line: { th: "ทรัพย์สินองค์กร ทั้งย้าย โอน ยืม และคืน", en: "Company assets: moves, transfers, loans and returns" } },
       { slug: "edi", project: "logistics-inventory", line: { th: "คลังสินค้าและขนส่ง จนถึงวางบิลและปิดเดือน", en: "Warehouse and logistics, through to billing and month end" } },
       { slug: "arm", line: { th: "ติดตามลูกหนี้รายเดือนและส่งเมลแจ้ง", en: "Monthly receivables follow-up with email notices" } },
-      { slug: "erm", line: { th: "ทะเบียนความเสี่ยงองค์กรรายไตรมาส", en: "Quarterly corporate risk register" } },
       { slug: "express-net", line: { th: "รับแจ้งการชำระเงินจากธนาคารแล้วส่งต่อระบบที่เกี่ยวข้อง", en: "Takes payment notices from banks and passes them on" } },
     ],
   },
