@@ -129,7 +129,7 @@ export const systems: System[] = [
       { th: "หลังจบงาน: ทุก commit มีการเตือนให้จดสิ่งที่เจอลงคลัง ส่วนสรุปรายสัปดาห์ใช้โมเดลที่รันในเครื่องผ่าน Ollama", en: "Afterwards: each commit comes with a reminder to note what was learned, and the weekly summary is written by a model running locally through Ollama." },
     ],
     shots: [
-      { file: "ai-hooks.webp", width: 1600, height: 600, caption: { th: "Hook ตอบกลับเมื่อเจอรหัสผ่านใน commit, push ที่ยังไม่ผ่านการตรวจ และ catch ที่ว่างเปล่า", en: "Hooks responding to a password in a commit, a push that has not been reviewed and an empty catch" } },
+      { file: "ai-hooks.webp", width: 1600, height: 600, caption: { th: "ด่านตรวจอัตโนมัติ 3 จุด: เตือนเมื่อเจอรหัสผ่าน บล็อกการอัปโหลดที่ยังไม่ผ่านการตรวจความปลอดภัย และหยุดโค้ดที่ซ่อนข้อผิดพลาด", en: "Three automated guardrails: warning on leaked passwords, blocking unreviewed uploads, and stopping code that hides errors" } },
     ],
     vaultGraph: true,
     diagram: {

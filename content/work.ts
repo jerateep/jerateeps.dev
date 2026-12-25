@@ -27,7 +27,6 @@ export const workGroups: { id: string; title: L; items: WorkItem[] }[] = [
       { slug: "sap-document", project: "sap-doc-pipeline", home: true, coverLeft: true, line: { th: "ออกใบแจ้งหนี้ ใบลดหนี้ และใบเสร็จจาก SAP อัตโนมัติ", en: "Issues invoices, credit notes and receipts from SAP automatically" } },
       { slug: "rpa", home: true, line: { th: "สั่งและติดตามงาน robot ที่ทำงานใน SAP", en: "Submits and tracks robot jobs that run in SAP" } },
       { slug: "sap-webservice", project: "sap-middleware", line: { th: "REST API กลางระหว่าง SAP กับระบบอื่น", en: "Shared REST API between SAP and other systems" } },
-      { slug: "sap-lsmw", line: { th: "โหลด master data จำนวนมากเข้า SAP พร้อมตรวจผล", en: "Bulk-loads master data into SAP and checks the result" } },
     ],
   },
   {
@@ -80,6 +79,7 @@ export const workGroups: { id: string; title: L; items: WorkItem[] }[] = [
       { slug: "ai-development", line: { th: "ใช้ Claude Code กับ Obsidian, hook และ skill ในงานประจำวัน", en: "Claude Code with Obsidian, hooks and skills in daily work" } },
       { slug: "servicenow-change", line: { th: "ร่าง change จากสิ่งที่แก้จริง แล้วเปิดเป็น draft ใน ServiceNow", en: "Drafts change records from the real diff and opens them in ServiceNow" } },
       { slug: "backoffice-mcp", line: { th: "ให้ AI ค้นและอ่านฐานข้อมูลภายในได้โดยแก้ไขไม่ได้", en: "Lets AI search and read internal databases, never change them" } },
+      { slug: "sap-lsmw", line: { th: "ให้ AI agent ตรวจไฟล์ โหลด master data จำนวนมากเข้า SAP และตรวจผล", en: "Uses an AI agent to check files, bulk-load master data into SAP and verify the result" } },
     ],
   },
 ];
